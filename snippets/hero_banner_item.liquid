@@ -25,8 +25,22 @@
     if section.index == 1 and forloop.first
       assign disableLazySizes = true
     endif
+    assign slide_link = blank
+    assign slide_tag = 'div'
+    if configurable_slide_link
+      case block.settings.slide_link_source
+        when 'button_1'
+          assign slide_link = block.settings.link
+        when 'button_2'
+          assign slide_link = block.settings.link2
+        when 'custom'
+          assign slide_link = block.settings.slide_link_custom
+      endcase
+    elsif block.settings.button == blank and block.settings.button2 == blank and block.settings.link != blank
+      assign slide_tag = 'a'
+    endif
   -%}
-  {{ '<' }}{% if block.settings.button == blank and block.settings.button2 == blank and block.settings.link != blank %}a href="{{block.settings.link}}"{% else %}div{% endif %} class="slide tint-{{block.settings.tint_type}} flex {% if section.settings.layout_mobile contains 'below' %}column-reverse{% else %}direction-column{% endif %} flex-1 no-highlight-hover"{{ '>' }}
+  <{{ slide_tag }}{% if slide_tag == 'a' %} href="{{ block.settings.link | escape }}"{% endif %} class="slide{% if slide_link != blank %} has-slide-link{% endif %} tint-{{block.settings.tint_type}} flex {% if section.settings.layout_mobile contains 'below' %}column-reverse{% else %}direction-column{% endif %} flex-1 no-highlight-hover">
     {%- if block.settings.video_mp4_mobile != blank or block.settings.video_iframe_mobile != blank -%}
       <div class="media-wrap video hide medium-down--show" data-autoplay-mobile="{{ block.settings.video_autoplay_mobile | default: true, allow_false: true }}">
         {%- if block.settings.video_mp4_mobile != blank -%}
@@ -128,5 +142,9 @@
         </div>
       </div>
     {%- endif -%}
-  {{ '</' }}{% if block.settings.button == blank and block.settings.button2 == blank and block.settings.link != blank %}a{% else %}div{% endif %}{{ '>' }}
+    {%- if slide_link != blank -%}
+      {%- assign slide_link_label = block.settings.title | strip_html | strip | default: block.settings.image_desktop.alt | default: slide_link -%}
+      <a class="slide-link" href="{{ slide_link | escape }}" aria-label="{{ slide_link_label | escape }}"></a>
+    {%- endif -%}
+  </{{ slide_tag }}>
 </div>

@@ -1,3 +1,4 @@
+{%- assign currentYear = 'now' | date: '%Y' -%}
 <style>
   {%- for block in section.blocks -%}
     .block-{{block.id}} {
@@ -143,10 +144,10 @@
                       assign linklistFilterHandle = block.settings[linklistFilter] | handle 
                     -%}
                     {%- if block.settings[title] != blank and block.settings[title] != "" -%}
-                      <h2 class="footer-title {{section.settings.top_title_style}}">{{block.settings[title]}}</h2>
+                      <h2 class="footer-title {{section.settings.top_title_style}}">{{block.settings[title] | replace: '[year]', currentYear}}</h2>
                     {%- endif -%}
                     {%- if block.settings[text] != blank and block.settings[text] != '<p></p>' -%}
-                      <div class="text module {{section.settings.top_text_size | prepend: 'p'}}">{{block.settings[text]}}</div>
+                      <div class="text module {{section.settings.top_text_size | prepend: 'p'}}">{{block.settings[text] | replace: '[year]', currentYear}}</div>
                     {%- endif -%}
                     {%- if block.settings[button] != blank -%}
                       {%- liquid assign linkIcon = blank -%}
@@ -154,12 +155,13 @@
                         {%- capture linkIcon -%}{%- render 'icons', icon: settings.links_arrow -%}{%- endcapture -%}
                       {%- endif -%}
                       <div class="button module">
-                        <a class="{{block.settings[ctaStyle]}}" href="{{block.settings[buttonLink]}}">{{block.settings[button]}}{{linkIcon}}</a>
+                        <a class="{{block.settings[ctaStyle]}}" href="{{block.settings[buttonLink]}}">{{block.settings[button] | replace: '[year]', currentYear}}{{linkIcon}}</a>
                       </div>
                     {%- endif -%}
                     {%- if block.settings[image] != blank -%}
                       <div class="module">
-                        {% render 'img_simple_overlay', imageLink: block.settings[imageLink], image: block.settings[image], text: block.settings[imageText], textShadow: block.settings[imageTextShadow], textPosition: block.settings[imageTextPosition] %}
+                        {%- assign image_caption = block.settings[imageText] | replace: '[year]', currentYear -%}
+                        {% render 'img_simple_overlay', imageLink: block.settings[imageLink], image: block.settings[image], text: image_caption, textShadow: block.settings[imageTextShadow], textPosition: block.settings[imageTextPosition] %}
                       </div>
                     {%- endif -%}
                     {%- if block.settings[linklist] != blank -%}
@@ -210,7 +212,6 @@
     <div class="container">
       <div class="wrap {{section.settings.bottom_text_size | prepend: 'p'}} flex flex-wrap align-items-center medium-down--column-reverse medium-down--align-items-start {% if section.settings.bottom_border == 'container' %}scheme-border-top{% endif %}">
         <div class="flex-1 left-column flex flex-wrap align-items-center medium-down--one-whole medium-down--justify-content-between">
-          {%- assign currentYear = 'now' | date: "%Y" -%}
           <div class="copy">{{ 'general.copyright' | t: year: currentYear, name: shop.name }}</div>
           {%- if section.settings.payment_types -%}
             <div class="payment-types flex">

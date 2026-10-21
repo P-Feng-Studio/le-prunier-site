@@ -3,6 +3,11 @@
 .hero-banner .container {height: 100%;}
 .hero-banner .slide-wrapper {flex: 1 0 50%;}
 .hero-banner .slide {position: relative;}
+.hero-banner .slide-link {position: absolute; inset: 0; z-index: 1;}
+.hero-banner .slide-link:focus-visible {outline: 2px solid currentColor; outline-offset: -2px;}
+.hero-banner .has-slide-link .overlay {pointer-events: none;}
+.hero-banner .has-slide-link .overlay a,
+.hero-banner .has-slide-link .overlay button {pointer-events: auto;}
 .hero-banner .overlay {position: relative; z-index: 2;}
 .hero-banner .captions {width: 100%; max-width: var(--text-width); position: relative; padding: var(--text-padding) 0; box-sizing: content-box;}
 .hero-banner .captions > * {position: relative; z-index: 2;}

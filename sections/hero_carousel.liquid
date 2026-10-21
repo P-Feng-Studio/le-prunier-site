@@ -1,4 +1,4 @@
-{%- render 'section_banner_structure', section: section, richtext_title: true -%}
+{%- render 'section_banner_structure', section: section, richtext_title: true, configurable_slide_link: true -%}
 
 {% schema %}
   {
@@ -362,6 +362,29 @@
             "unit": "p",
             "label": "Additional text size",
             "default": 3
+          },
+          {
+            "type": "header",
+            "content": "Media"
+          },
+          {
+            "type": "select",
+            "id": "slide_link_source",
+            "label": "Slide link",
+            "options": [
+              {"value": "none", "label": "None"},
+              {"value": "button_1", "label": "Button 1"},
+              {"value": "button_2", "label": "Button 2"},
+              {"value": "custom", "label": "Custom"}
+            ],
+            "default": "none",
+            "info": "Button options use the corresponding button URL. An empty URL leaves the slide unlinked."
+          },
+          {
+            "type": "url",
+            "id": "slide_link_custom",
+            "label": "Custom slide link",
+            "visible_if": "{{ block.settings.slide_link_source == 'custom' }}"
           },
           {
             "type": "header",
