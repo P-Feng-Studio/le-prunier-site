@@ -16,7 +16,7 @@
           "type": "slide",
           "settings": {
             "eyebrow": "Introducing Plum Helix™ C Serum",
-            "title": "The Future of Vitamin C,\nCarefully Cultivated.",
+            "title": "<p>The Future of Vitamin C, Carefully Cultivated.</p>",
             "is_h1": false,
             "title_size": 1,
             "text": "<p>Powered by our proprietary PlumHelix™ Bioactive technology, this next-evolution brightening serum pairs natural, Camu Camu-derived Vitamin C with smart encapsulation.</p>",
@@ -56,7 +56,7 @@
           "type": "slide",
           "settings": {
             "eyebrow": "AWARD WINNING BEAUTY",
-            "title": "The Cult-Favorite Oil, Now an Allure Best of Beauty Winner",
+            "title": "<p>The Cult-Favorite Oil, Now an Allure Best of Beauty Winner</p>",
             "is_h1": false,
             "title_size": 1,
             "text": "<p>This month, all orders $100+ receive a free Plumtox 15ml and if you spend $150+ you will also receive a free Plumbody 15ml.</p>",
@@ -97,7 +97,7 @@
           "disabled": true,
           "settings": {
             "eyebrow": "CERTIFIED GENTLE",
-            "title": "Eczema-Friendly, \nExpert Approved",
+            "title": "<p>Eczema-Friendly,  Expert Approved</p>",
             "is_h1": false,
             "title_size": 1,
             "text": "<p>Discover our collection of National Eczema Association Seal-approved products.</p>",
@@ -138,7 +138,7 @@
           "disabled": true,
           "settings": {
             "eyebrow": "",
-            "title": "Celebrating National Wellness Month",
+            "title": "<p>Celebrating National Wellness Month</p>",
             "is_h1": false,
             "title_size": 1,
             "text": "<p>For a limited time, receive a complimentary <br/>Organic Plum Beauty Oil 60mL ($126 value) <br/>with any order $250+.</p>",
@@ -179,7 +179,7 @@
           "disabled": true,
           "settings": {
             "eyebrow": "MEMORIAL DAY WEEKEND EVENT",
-            "title": "Enjoy 20% Off <br>Subscriptions",
+            "title": "<p>Enjoy 20% Off <br>Subscriptions</p>",
             "is_h1": false,
             "title_size": 1,
             "text": "<p>For a limited time, receive your<br/>first subscription order at 20% off<br/>then 10% off every order after.</p>",
@@ -220,7 +220,7 @@
           "disabled": true,
           "settings": {
             "eyebrow": "THE HOLIDAY EVENT",
-            "title": "Enjoy 20% Off<br>Sitewide",
+            "title": "<p>Enjoy 20% Off<br>Sitewide</p>",
             "is_h1": false,
             "title_size": 0,
             "text": "",
@@ -261,7 +261,7 @@
           "disabled": true,
           "settings": {
             "eyebrow": "YOUR 2PM RESET",
-            "title": "Shake. Spritz. Glow.",
+            "title": "<p>Shake. Spritz. Glow.</p>",
             "is_h1": false,
             "title_size": 1,
             "text": "<p>High-powered hydration meets light-as-air texture in our NEW! Plum Spritz™ Dual-Phase Barrier Mist.</p>",
@@ -302,7 +302,7 @@
           "disabled": true,
           "settings": {
             "eyebrow": "BUY ONE, GET ONE FREE",
-            "title": "Double the<br>\nGoodness",
+            "title": "<p>Double the<br> Goodness</p>",
             "is_h1": false,
             "title_size": 1,
             "text": "<p>For a limited time, buy one bag of <br/>Organic Dried Plums, get another free.</p>",
@@ -343,7 +343,7 @@
           "disabled": true,
           "settings": {
             "eyebrow": "",
-            "title": "Discover the Power of Plum[r]",
+            "title": "<p>Discover the Power of Plum[r]</p>",
             "is_h1": false,
             "title_size": 1,
             "text": "<p>Award-winning, innovative skincare inspired by the Power of Plum[r] – grown, harvested and pressed on our 100-year-old farm in California. </p>",
@@ -384,7 +384,7 @@
           "disabled": true,
           "settings": {
             "eyebrow": "new! from the orchard",
-            "title": "Plum Cleanse<small style=\"font-size:24px;vertical-align:top;\">™</small>",
+            "title": "<p>Plum Cleanse™</p>",
             "is_h1": false,
             "title_size": 0,
             "text": "<p>A Biome Balancing Cleansing Oil inspired by the Plum Beauty Oil you know and love.</p>",

@@ -1,4 +1,4 @@
-{%- render 'section_banner_structure', section: section -%}
+{%- render 'section_banner_structure', section: section, richtext_title: true -%}
 
 {% schema %}
   {
@@ -254,10 +254,10 @@
             "default": "Lorem ipsum"
           },
           {
-            "type": "liquid",
+            "type": "richtext",
             "id": "title",
             "label": "Title",
-            "default": "Lorem ipsum"
+            "default": "<p>Lorem ipsum</p>"
           },
           {
             "type": "checkbox",

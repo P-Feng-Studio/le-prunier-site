@@ -95,7 +95,7 @@
                 assign showNav = true
               endif -%}
 
-              {%- render 'hero_banner_item', section: section, block: block, spv: spv, forloop: forloop -%}
+              {%- render 'hero_banner_item', section: section, block: block, spv: spv, forloop: forloop, richtext_title: richtext_title -%}
 
               {%- liquid if forloop.last
                 assign conditionalClose = '</div>'

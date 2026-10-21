@@ -84,8 +84,12 @@
               <div class="{% if block.settings.title_size < 3 %}subheading{% else %}small-label{% endif %}">{{ block.settings.eyebrow }}</div>
             {%- endif -%}
             {%- if block.settings.title != blank -%}
+              {%- assign banner_title = block.settings.title -%}
+              {%- if richtext_title -%}
+                {%- assign banner_title = banner_title | replace: '</p><p>', '<br>' | remove: '<p>' | remove: '</p>' -%}
+              {%- endif -%}
               {{ '<' }}{% if block.settings.is_h1 %}h1{% else %}h2{% endif %} class="title {{block.settings.title_size | replace: 0, '1-xl' | replace: -1, '1-xxl' | prepend: 'h' }}"{{ '>' }}
-                {{ block.settings.title | replace: '[r]', '<sup class="registered">®</sup>' | replace: '[br]', '<br/>' | replace: '[hi]', '<span class="highlight">' | replace: '[/hi]', '</span>' |  replace: '[hi2]', '<span class="highlight2">' | replace: '[/hi2]', '</span>' }}
+                {{ banner_title | replace: '[r]', '<sup class="registered">®</sup>' | replace: '[br]', '<br/>' | replace: '[hi]', '<span class="highlight">' | replace: '[/hi]', '</span>' |  replace: '[hi2]', '<span class="highlight2">' | replace: '[/hi2]', '</span>' }}
               {{ '</' }}{% if block.settings.is_h1 %}h1{% else %}h2{% endif %}{{ '>' }}
             {%- endif -%}
             {%- if hasTextField -%}
