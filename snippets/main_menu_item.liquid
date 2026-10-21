@@ -1,0 +1,46 @@
+<div class="item {% if link.active %}active{% endif %}{% if link.links != blank %} has-dropdown{% endif %}" data-parent="{{link.handle}}">
+  {{ '<' }}{%- if link.url != '#' -%}a href="{{ link.url }}" {% if link.url contains 'http' %}target="_blank"{% endif %}{%- else -%}button type="button"{%- endif %} {% if link.links != blank %} aria-expanded="false"{% endif %} class="nav-1 {{section.settings.menu_font_style}}"{{ '>' }}
+    {%- assign titlePart = link.title | split: '**' -%}
+    <div class="flex flex-wrap align-items-center">
+      <span>{{ titlePart[0] | strip }}</span> {%- if titlePart.size > 1 -%}<span class="badge smaller {{titlePart[1] | handle}}">{{titlePart[1] | strip}}</span>{%- endif -%}
+    </div>
+    {%- if link.links != blank or megaMenuTriggers contains link.handle -%}
+      {% render 'icons', icon: 'chevron-down' %}
+    {%- endif -%}
+  {{ '</' }}{%- if link.url != '#' -%}a{%- else -%}button{%- endif -%}{{ '>' }}
+  {%- unless link.links == blank or megaMenuTriggers contains link.handle -%}
+    <div class="submenu scheme color-{{section.settings.submenu_color_scheme}} expandable">
+      <div class="submenu-inner">
+        {%- for level2_link in link.links -%}
+          <div class="item {% if level2_link.active %}active{% endif %} {% if level2_link.links != blank %}has-dropdown{% endif %}">
+            {{ '<' }}{%- if level2_link.url != '#' -%}a href="{{ level2_link.url }}" {% if level2_link.url contains 'http' %}target="_blank"{% endif %}{%- else -%}button type="button"{%- endif %} {% if level2_link.links != blank %}aria-expanded="false"{% endif %} class="nav-2"{{ '>' }}
+              {%- assign titlePart = level2_link.title | split: '**' -%}
+              <div class="flex align-items-center">
+                <span>{{ titlePart[0] | strip }}</span> {%- if titlePart.size > 1 -%}<span class="badge smaller {{titlePart[1] | handle}}">{{titlePart[1] | strip}}</span>{%- endif -%}
+              </div>
+              {%- if level2_link.links != blank -%}
+                {% render 'icons', icon: 'chevron-right' %}
+              {%- endif -%}
+            {{ '</' }}{%- if level2_link.url != '#' -%}a{%- else -%}button{%- endif -%}{{ '>' }}
+            {%- if level2_link.links != blank -%}
+              <div class="submenu scheme color-{{section.settings.submenu_color_scheme}} expandable">
+                <div class="submenu-inner">
+                  {%- for level3_link in level2_link.links -%}
+                    <div class="item {% if level3_link.active %}active{% endif %}">
+                      {{ '<' }}{%- if level3_link.url != '#' -%}a href="{{ level3_link.url }}" {% if level3_link.url contains 'http' %}target="_blank"{% endif %}{%- else -%}div{%- endif %} class="nav-3"{{ '>' }}
+                        {%- assign titlePart = level3_link.title | split: '**' -%}
+                        <div class="flex align-items-center">
+                          <span>{{ titlePart[0] | strip }}</span> {%- if titlePart.size > 1 -%}<span class="badge smaller {{titlePart[1] | handle}}">{{titlePart[1] | strip}}</span>{%- endif -%}
+                        </div>
+                      {{ '</' }}{%- if level3_link.url != '#' -%}a{%- else -%}div{%- endif -%}{{ '>' }}
+                    </div>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endunless -%}
+</div>

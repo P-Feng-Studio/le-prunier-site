@@ -1,0 +1,30 @@
+{%- comment -%}REF: PROMOTIONS LOOP{%- endcomment -%}
+{%- for i in (1..10) -%}
+  {%- assign promoKey = 'promo_name_' | append: i -%}
+  {%- assign collectionKey = 'promo_condition_required_collection_' | append: i-%}
+  {%- assign col = settings[collectionKey] -%}
+  {%- assign excludeTagKey = 'promo_exclude_tag_' | append: i-%}
+  {%- assign excludeTagProperty = settings[excludeTagKey] -%}
+  {%- if settings[promoKey] != blank -%}
+    {%- if col != blank or excludeTagProperty != blank -%}
+      $s.AutoAddRemoveProductsCart.itemsToExclude[{{settings[promoKey] | json}}] = [];
+      {%- for item in cart.items -%}
+        {%- if item.properties._promo != blank -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- if col != blank -%}
+          {%- unless item.product.collections contains col -%}
+            $s.AutoAddRemoveProductsCart.itemsToExclude[{{settings[promoKey] | json}}].push({{item.id}});
+            {%- continue -%}
+          {%- endunless -%}
+        {%- endif -%}
+        {%- if excludeTagProperty != blank -%}
+          {%- if item.product.tags contains excludeTagProperty or item.properties[excludeTagProperty] != blank -%}
+            $s.AutoAddRemoveProductsCart.itemsToExclude[{{settings[promoKey] | json}}].push({{item.id}});
+          {%- continue -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}

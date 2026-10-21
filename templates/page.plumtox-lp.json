@@ -1,0 +1,204 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page_hero": {
+      "type": "page_hero",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "title": "[Page Title]",
+            "title_size": 0
+          }
+        },
+        "richtext_UdYcaz": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>Join our rapidly growing Inc 5000 luxury skincare startup. </p>",
+            "text_style": "normal",
+            "text_size": 2
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "richtext_UdYcaz"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".title {text-transform: uppercase;}"
+      ],
+      "settings": {
+        "show_image": true,
+        "image": "shopify://shop_images/1_desktop_8d6262c4-1071-46b5-834e-17e7a4243724.jpg",
+        "image_mobile": "shopify://shop_images/1_mobile_63ee5bba-8348-4e8d-9abe-3709525dc0c5.jpg",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "medium",
+        "image_height_mobile": "medium",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_width_mobile": 30,
+        "text_position_mobile": "center",
+        "text_align_mobile": "center",
+        "text_border_radius": 0,
+        "background_image_desktop": true,
+        "background_image_mobile": true,
+        "text_color": "#ffffff",
+        "tint_type": "full",
+        "tint_color": "#000000",
+        "tint_opacity": 20,
+        "tint_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "center",
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "page_main": {
+      "type": "page_main",
+      "disabled": true,
+      "settings": {
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 100,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": false,
+        "content_vertical_alignment": "start",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 0,
+        "text_padding_mobile": 0,
+        "section_padding_top": 100,
+        "section_padding_bottom": 100
+      }
+    },
+    "banner_PtHDEm": {
+      "type": "banner",
+      "blocks": {
+        "content_text_4MDeUy": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>Coming Soon...</p>",
+            "text_style": "subheading",
+            "text_size": 3
+          }
+        },
+        "content_title_Ncem9f": {
+          "type": "content_title",
+          "settings": {
+            "title": "YOUR 3-in-1 RESET",
+            "is_h1": false,
+            "title_size": 1
+          }
+        },
+        "content_text_qnX8FC": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>LAUNCHES MARCH 11TH</p>",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        },
+        "content_liquid_VYLEnN": {
+          "type": "content_liquid",
+          "settings": {
+            "liquid": "<div class=\"klaviyo-form-XSrer7\"></div>"
+          }
+        }
+      },
+      "block_order": [
+        "content_text_4MDeUy",
+        "content_title_Ncem9f",
+        "content_text_qnX8FC",
+        "content_liquid_VYLEnN"
+      ],
+      "settings": {
+        "video_iframe_desktop": "",
+        "image_desktop": "shopify://shop_images/JvP_011725_0707_sRGB_810aaea0-f6fe-4297-a3f1-93236d44efbd.jpg",
+        "video_iframe_mobile": "",
+        "content_color_scheme_desktop": "scheme-1",
+        "content_color_scheme_mobile": "scheme-1",
+        "custom_background_desktop": "#999999",
+        "custom_background_mobile": "",
+        "section_color_scheme": "",
+        "tint_type": "full",
+        "tint_color": "#000000",
+        "tint_opacity": 0,
+        "tint_border_radius": 0,
+        "text_width": 40,
+        "text_padding": 80,
+        "text_position_desktop": "justify-content-start align-items-center",
+        "text_align_desktop": "text-left",
+        "text_width_mobile": 30,
+        "text_padding_mobile": 100,
+        "text_position_mobile": "justify-content-center align-items-center",
+        "text_align_mobile": "text-center",
+        "section_height": "first_image",
+        "layout_mobile": "mobile-image-above",
+        "section_height_mobile": "medium",
+        "full_width": true,
+        "full_width_mobile": true,
+        "border_radius": 0,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "17395776694fb9150f": {
+      "type": "apps",
+      "blocks": {
+        "instafeed_app_block_tgUY43": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "Follow Us",
+            "title_color": "#000000",
+            "alignment": "left",
+            "background_color": "#ffffff",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_tgUY43"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "page_hero",
+    "page_main",
+    "banner_PtHDEm",
+    "17395776694fb9150f"
+  ]
+}

@@ -1,0 +1,41 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "cart_content": {
+      "type": "cart_content",
+      "settings": {
+        "color_scheme": "scheme-69860fa0-4129-45cd-9f64-d86ce54f9d3f",
+        "payment_terms": false,
+        "extras_color_scheme": "scheme-cd7b7d83-0344-415e-a0a4-2b87e2fda4d9",
+        "extras_border": false,
+        "extras_border_radius": 0
+      }
+    },
+    "shipping_calculator": {
+      "type": "shipping_calculator",
+      "disabled": true,
+      "settings": {
+        "shipping_calculator_heading": "Shipping Rates Calculator",
+        "shipping_calculator_default_country": "United States",
+        "shipping_calculator_submit_button_label": "Calculate",
+        "shipping_calculator_submit_button_label_disabled": "Calculating...",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "border_radius": 0,
+        "border": false
+      }
+    }
+  },
+  "order": [
+    "cart_content",
+    "shipping_calculator"
+  ]
+}

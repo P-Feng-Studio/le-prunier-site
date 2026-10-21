@@ -1,0 +1,290 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection_hero": {
+      "type": "collection_hero",
+      "blocks": {
+        "breadcrumb": {
+          "type": "breadcrumb",
+          "disabled": true,
+          "settings": {
+            "placement": "outside",
+            "color_scheme": "",
+            "text_align": "start",
+            "over_first_section": true,
+            "padding_top": 1.5,
+            "padding_bottom": 1.5,
+            "border_top": false,
+            "border_bottom": false,
+            "color_scheme_mobile": "",
+            "text_align_mobile": "start",
+            "hide_mobile": false,
+            "over_first_section_mobile": false,
+            "padding_top_mobile": 1.5,
+            "padding_bottom_mobile": 1.5,
+            "border_top_mobile": false,
+            "border_bottom_mobile": false
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "title": "Subscribe & Save 10% Off",
+            "title_size": 0
+          }
+        },
+        "richtext_rbjVUh": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>Enjoy 10% off every order. Cancel anytime. </p><p>Already subscribed?<a href=\"/apps/retextion/\" target=\"_blank\" title=\"My subscriptions\"><strong> MANAGE YOUR SUBSCRIPTION</strong></a></p>",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        },
+        "quantity": {
+          "type": "quantity",
+          "disabled": true,
+          "settings": {
+            "text_style": "subheading",
+            "text_size": 4
+          }
+        },
+        "subcategories": {
+          "type": "subcategories",
+          "disabled": true,
+          "settings": {
+            "menu": "main-menu",
+            "cards_color_scheme": "",
+            "cards_border": false,
+            "cards_border_radius": 0,
+            "images_border": false,
+            "images_border_radius": 50,
+            "items_spacing_desktop": 20,
+            "items_spacing_mobile": 15,
+            "slides_per_view_desktop": 6,
+            "slides_per_view_tablet": 6.2,
+            "slides_per_view_mobile": 4.5
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumb",
+        "title",
+        "richtext_rbjVUh",
+        "quantity",
+        "subcategories"
+      ],
+      "disabled": true,
+      "settings": {
+        "show_image": false,
+        "image": "shopify://shop_images/20250812-Subscription-Promo-PLP-Decktop-1440x300_1.jpg",
+        "image_mobile": "shopify://shop_images/20250812-Subscription-Promo-Homepage-Mobile-600x600.jpg",
+        "section_color_scheme": "scheme-2",
+        "content_color_scheme": "scheme-2",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 63,
+        "image_height": "cover",
+        "image_height_mobile": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "text_width": 35,
+        "text_position": "center",
+        "text_align": "center",
+        "text_width_mobile": 30,
+        "text_position_mobile": "center",
+        "text_align_mobile": "center",
+        "text_border_radius": 0,
+        "background_image_desktop": false,
+        "background_image_mobile": false,
+        "text_color": "#ffffff",
+        "tint_type": "full",
+        "tint_color": "#000000",
+        "tint_opacity": 20,
+        "tint_border_radius": 0,
+        "content_vertical_alignment": "center",
+        "full_width": true,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "banner_NN7J63": {
+      "type": "banner",
+      "blocks": {
+        "content_text_EpC9yp": {
+          "type": "content_text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>MEMORIAL DAY WEEKEND EVENT</p>",
+            "text_style": "normal",
+            "text_size": 4
+          }
+        },
+        "content_title_CQV98M": {
+          "type": "content_title",
+          "disabled": true,
+          "settings": {
+            "title": "20% Off Your First Subscription Order",
+            "is_h1": false,
+            "title_size": 0
+          }
+        },
+        "content_text_MzpcKc": {
+          "type": "content_text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>Plus 10% on every order that follows.<br/>Automatically applied at checkout.</p>",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        },
+        "content_title_Ui9Czm": {
+          "type": "content_title",
+          "settings": {
+            "title": "Subscribe & Save 10% Off",
+            "is_h1": false,
+            "title_size": 1
+          }
+        },
+        "content_text_YcrwJ4": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>Enjoy 10% off every order. Cancel anytime.</p><p>Already subscribed?<a href=\"/apps/retextion\" target=\"_blank\" title=\"My subscriptions\"><strong> MANAGE YOUR SUBSCRIPTION</strong></a></p>",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        }
+      },
+      "block_order": [
+        "content_text_EpC9yp",
+        "content_title_CQV98M",
+        "content_text_MzpcKc",
+        "content_title_Ui9Czm",
+        "content_text_YcrwJ4"
+      ],
+      "name": "Banner",
+      "settings": {
+        "video_iframe_desktop": "",
+        "image_desktop": "shopify://shop_images/20260519-MDW-Sale-Promo-Hero-Desktop-1400x800.png",
+        "video_iframe_mobile": "",
+        "image_mobile": "shopify://shop_images/Collections-Subscribel-Save-Mobile.jpg",
+        "content_color_scheme_desktop": "scheme-1",
+        "content_color_scheme_mobile": "",
+        "custom_background_desktop": "#999999",
+        "custom_background_mobile": "",
+        "section_color_scheme": "",
+        "tint_type": "shadow",
+        "tint_color": "#000000",
+        "tint_opacity": 17,
+        "tint_border_radius": 0,
+        "text_width": 36,
+        "text_padding": 80,
+        "text_position_desktop": "justify-content-start align-items-center",
+        "text_align_desktop": "text-left",
+        "text_width_mobile": 30,
+        "text_padding_mobile": 50,
+        "text_position_mobile": "justify-content-center align-items-center",
+        "text_align_mobile": "text-center",
+        "section_height": "first_image",
+        "layout_mobile": "mobile-image-above",
+        "section_height_mobile": "large",
+        "full_width": true,
+        "full_width_mobile": true,
+        "border_radius": 0,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "collection_subcategories": {
+      "type": "collection_subcategories",
+      "disabled": true,
+      "settings": {
+        "menu": "main-menu",
+        "eyebrow": "",
+        "title": "",
+        "is_h1": false,
+        "title_size": 3,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "items_per_view_desktop": 9,
+        "items_per_view_tablet": 6.5,
+        "items_per_view_mobile": 3.5,
+        "show_dots": false,
+        "show_arrows": false,
+        "arrows_position": "top",
+        "carousel_width": "left",
+        "carousel_width_mobile": "left",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "cards_border": false,
+        "cards_border_radius": 0,
+        "images_border": false,
+        "images_border_radius": 50,
+        "cards_color_scheme": "",
+        "full_width": false,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "carousel",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 50,
+        "text_padding_mobile": 50,
+        "section_padding_top": 50,
+        "section_padding_bottom": 0
+      }
+    },
+    "collection_main": {
+      "type": "collection_main",
+      "custom_css": [],
+      "settings": {
+        "content_color_scheme": "",
+        "cards_color_scheme": "",
+        "utils_show": true,
+        "utils_sticky": true,
+        "pagination_mode": "load_more",
+        "product_count_label": "none",
+        "page_size": 12,
+        "items_per_row": 3,
+        "items_per_row_tablet": 3,
+        "items_per_row_mobile": 2,
+        "grid_align": "flex-start",
+        "filters": false,
+        "filters_allowed_storefront_tags": "15-30, 30-45, 45-60, Men, Women",
+        "filters_layout": "sidebar",
+        "filters_default_state": "collapsed",
+        "filters_accordion_border_position": "below_items",
+        "filters_color_scheme": "scheme-673367b0-537b-4fae-8fcb-7d263696b209",
+        "filters_border_radius": 0,
+        "filters_border": false,
+        "section_padding_top": 100,
+        "section_padding_bottom": 100,
+        "section_padding_top_mobile": 100,
+        "section_padding_bottom_mobile": 100
+      }
+    }
+  },
+  "order": [
+    "collection_hero",
+    "banner_NN7J63",
+    "collection_subcategories",
+    "collection_main"
+  ]
+}

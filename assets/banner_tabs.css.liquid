@@ -1,0 +1,22 @@
+.banner-tabs .banner-tabs-container {position: relative; height: var(--height); padding-top: var(--section-padding-top); padding-bottom: var(--section-padding-bottom);}
+.banner-tabs .banner-tabs-container .container {height: 100%; max-width: 87.6rem;}
+.banner-tabs .banner-tabs-container .content {height: 100%; position: relative; padding: var(--text-padding); padding-left: 0; padding-right: 0;}
+
+.banner-tabs .media-wrap {position: absolute; width: 100%; height: 100%; overflow: hidden; top: 0; left: 0;}
+.banner-tabs .media-wrap img, .banner-tabs .media-wrap video, .banner-tabs .media-wrap iframe {position: absolute; width: 100%; height: 100%; top: 0; left: 0; object-fit: cover;}
+.banner-tabs .overlay {background: var(--tint); position: absolute; width: 100%; height: 100%; top: 0; left: 0;}
+
+.banner-tabs .tabs {margin-top: auto;}
+.banner-tabs .tabs-wrap {gap: 2.4rem;}
+.banner-tabs .util-tab {opacity: 0.5;}
+.banner-tabs .util-tab[aria-selected=true] {font-weight: 500; -webkit-text-stroke: unset; opacity: 1;}
+.banner-tabs .util-tab[aria-selected=true]::before { content: '●'; font-size: 0.6em; margin-right: 0.7em;}
+
+.banner-tabs .controls {position: absolute; bottom: 3rem; right: 3rem; z-index: 2;}
+
+
+@media (max-width: {{settings.breakpoint_tablet}}){
+  .banner-tabs .tabs-wrap {gap: 1rem;}
+  .banner-tabs .controls {bottom: 1rem; right: 1rem;}
+}
+

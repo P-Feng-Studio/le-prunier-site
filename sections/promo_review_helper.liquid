@@ -1,0 +1,396 @@
+{% capture newline %}
+{% endcapture %}
+{%- liquid
+  assign activePromos = ''
+  assign promosHtml = ''
+  assign expandFirst = false
+-%}
+<style>
+  #promotions-review .font-code {font-family: monospace;}
+  #promotions-review {display: none; padding: 1em; width: 55em; max-width: 90vw; background: {{settings.color_background}}; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.875); max-height: 100vh; overflow-y: auto; z-index: 99999999; box-shadow: 0px 0px 8px 3px #e1e1e1;}
+  .tingle-modal #promotions-review {display: block; }
+  #promotions-review .copy {position: relative;}
+  #promotions-review .copy button {position: absolute; top: 0; left: 100.5%; transform: scale(1.5);}
+  #promotions-review .copy button path {stroke-width: 0px;}
+  #promotions-review .inner {padding: 1em;}
+  #promotions-review .title {padding-right: 4em;}
+  #promotions-review .promo {position: relative;}
+  #promotions-review .status {position: absolute; top: 1.25em; right: 3em;}
+  #promotions-review util-accordion .accordion-icon {top: 0.5em;}
+  #promotions-review .badge {padding: 0.5em 0.75em; width: max-content; font-size: 0.875em; line-height: 1; border-radius: 0.5em; background: #eee; color: #000;}
+  #promotions-review .badge:before {border: 1px solid var(--scheme-borders-color);}
+  #promotions-review .status.enabled {background-color: #c4e9c4; }
+  #promotions-review .status.disabled {background-color: #ccc; }
+  #promotions-review .status.incomplete {background-color: rgba(255,0,0,0.4); }
+  #promotions-review .error {color: #f00;}
+  #promotions-review .label {font-weight: 600;}
+  #promotions-review .products-list {max-height: 6em; overflow-y: auto;}
+  #promotions-review .value-wrapper {padding: 0 2em 1em;}
+  #promotions-review textarea {padding: 2px; margin-bottom: 1em; height: 8em;}
+  #promotions-review textarea[readonly] {background-color: #eee;}
+  #promotions-review .general {padding-bottom: 1em}
+  #promotions-review  input[type="number"] {padding: 0.5em; width: 100%; margin-right: 0.5em;}
+  #promotions-review .generator-grid {max-height: 40vh; overflow: auto; --grid-gap: 4rem;}
+  #promotions-review .generator-grid .grid-item {display: flex; align-items: center;}
+  #promotions-review .generator-grid .variant-title,
+  #promotions-review .generator-grid .variant-sku {white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+  #promotions-review .generator-grid .product-title {width: 100%; font-weight: 600; margin-top: 0.5em;}
+  #promotions-review .generator-grid .variant-title {flex-grow: 1; width: 41%;}
+  #promotions-review .generator-grid .variant-sku {width: 33%;}
+  #promotions-review .generator-grid .variant-select {width: 9%;}
+  #promotions-review .generator-grid .variant-quantity {width: 17%;}
+  #promotions-review .generator-grid .checkbox-custom {position: static;}
+  #promotions-review .grid-outer {border: 1px solid; padding: 0.5rem;}
+</style>
+{%- assign extensionJsonConfig = '' -%}
+{%- assign extensionMessages = '' -%}
+{%- comment -%}REF: PROMOTIONS LOOP{%- endcomment -%}
+{%- for i in (1..10) -%}
+  {%- assign promoKey = 'promo_name_' | append: i -%}
+    {%- liquid 
+      assign minAmountKey = 'promo_condition_min_amount_' | append: i
+      assign maxAmountKey = 'promo_condition_max_amount_' | append: i
+      assign discountCode = 'promo_condition_required_discount_code_' | append: i
+      assign startDate = 'promo_start_date_' | append: i
+      assign endDate = 'promo_end_date_' | append: i
+      assign requiredProductsKey = 'promo_condition_required_products_' | append: i
+      assign requiredVariantsKey = 'promo_condition_required_variant_ids_' | append: i
+      assign requiredMinQuantityKey = 'promo_condition_required_products_min_quantity_' | append: i
+      assign promoVariantsIdsKey = 'promo_action_variants_id_' | append: i
+      assign promoOneByProductKey = 'promo_action_one_line_by_product_' | append: i
+      assign maxUses = 'promo_action_max_uses_' | append: i
+      assign collectionKey = 'promo_condition_required_collection_' | append: i
+      assign excludeTagKey = 'promo_exclude_tag_' | append: i
+      assign samplesCollectionKey = 'promo_action_samples_collection_' | append: i
+      assign maxSamplesKey = 'promo_action_max_samples_' | append: i
+    -%}
+  {%- capture activePromos -%}
+    {{activePromos}}
+    {%- if settings[promoKey] != blank -%}
+      <li {% if settings[promoVariantsIdsKey] == blank %}class="error"{% endif %}>{{i}} - {{settings[promoKey]}}</li>
+    {%- endif -%}
+  {%- endcapture -%}
+  {%- capture promosHtml -%}
+    {{promosHtml }}
+    {%- assign itemId = 'promo-' | append: i -%}
+    <div class="panel promo accordion scheme-border-bottom {% if expandFirst %}open{% endif %}" data-index="{{i}}">
+      <button type="button" aria-expanded="{% if expandFirst %}true{% else %}false{% endif %}" class="accordion-trigger" aria-controls="panel-{{itemId}}" id="button-{{itemId}}">
+        <span class="accordion-title">
+          <h2 class="h4">Promo {{i}}</h2>
+        </span>
+        <span class="accordion-icon {{settings.accordions_icon}}"><i></i></span>
+        {%- if settings[promoKey] != blank -%}
+          {%- if settings[promoVariantsIdsKey] != blank -%}
+          <div class="badge status enabled">Active</div>
+          {%- else -%}
+          <div class="badge status incomplete">Incomplete</div>
+          {%- endif -%}
+        {%- else -%}
+          <div class="badge status disabled">Draft</div>
+        {%- endif -%}
+      </button>
+      <div id="panel-{{itemId}}" role="region" aria-labelledby="button-{{itemId}}" class="accordion-panel expandable {% if expandFirst %}expandable-default-open{% endif %}">
+        {%- if settings[promoKey] != blank -%}
+          <div><span class="label">Name: </span><span class="value">{{settings[promoKey]}}</span></div>
+        {%- endif -%}
+
+        {%- if settings[startDate] != blank -%}
+        <div><span class="label">Promo start date/time: </span><span class="value">{{settings[startDate]}}</span></div>
+        {%- endif -%}
+        {%- if settings[endDate] != blank -%}
+        <div><span class="label">Promo end date/time: </span><span class="value">{{settings[endDate]}}</span></div>
+        {%- endif -%}
+        {%- if settings[startDate] != blank or settings[endDate] != blank -%}
+          <div class="badge"><span class="label">current time: </span><span class="value">{{ "now" | date: "%Y-%m-%d %H:%M %Z" }}</span></div>
+        {%- endif -%}
+        {%- if settings[discountCode] != blank -%}
+        <div><span class="label">Discount code: </span><span class="value">{{settings[discountCode] | upcase}}</span></div>
+        {%- endif -%}
+        {%- if settings[minAmountKey] != blank -%}
+        <div><span class="label">Min amount: </span><span class="value">${{settings[minAmountKey]}} ({{shop.currency}})</span></div>
+        {%- endif -%}
+        {%- if settings[maxAmountKey] > 0 -%}
+          <div><span class="label">Max amount: </span><span class="value">&lt; ${{settings[maxAmountKey]}} ({{shop.currency}})</span></div>
+        {%- endif -%}
+        {%- if settings[requiredMinQuantityKey] != blank -%}
+        <div><span class="label">Min products quantity: </span><span class="value">{{settings[requiredMinQuantityKey]}}</span></div>
+        {%- endif -%}
+        {%- if settings[collectionKey] != blank -%}
+        <div><span class="label">Products in collection: </span><span class="value">{{settings[collectionKey].title}}</span></div>
+        {%- elsif settings[requiredProductsKey] != blank -%}
+        <div><span class="label">Specific products: </span><span class="value"><ul class="products-list"><li>{{settings[requiredProductsKey] | map: 'title' | join: '</li><li>'}}</li></ul></span></div>
+        {%- elsif settings[requiredVariantsKey] != blank -%}
+        <div><span class="label">Specific variant IDs: </span><span class="value">{{settings[requiredVariantsKey]}}</span></div>
+        {%- endif -%}
+        {%- if settings[excludeTagKey] != blank -%}
+        <div><span class="label">Exclude tag/property: </span><span class="value">{{settings[excludeTagKey]}}</span></div>
+        {%- endif -%}
+
+        <div><span class="label {% if settings[promoVariantsIdsKey] == blank %}error{% endif %}">Products to add (product IDS_variant IDs): </span>
+          <div class="value-wrapper">
+            <textarea readonly="readonly" class="value variants-to-add">{{settings[promoVariantsIdsKey]}}</textarea>
+          </div>
+        </div>
+
+        {%- if settings[promoOneByProductKey] != blank -%}
+          <div><span class="label">Limit to one variant by product: </span><span class="value">true</span></div>
+        {%- endif -%}
+        {%- if settings[maxUses] != blank -%}
+        <div><span class="label">Max uses: </span><span class="value">{% if settings[maxUses] == 0 %}No limit{% else %}{{settings[maxUses]}}{% endif %}</span></div>
+        {%- endif -%}
+        {%- if settings[samplesCollectionKey] != blank -%}
+        <div><span class="label">Free samples collection: </span><span class="value">{{settings[samplesCollectionKey]}}</span>
+          <div class="value-wrapper">
+            Product/Variant IDs in the collection: (can copy+paste into the 'Product IDs_Variant IDs' setting)
+            {%- assign currentCollection = settings[samplesCollectionKey] -%}
+            {%- paginate currentCollection.products by 200 -%}
+              {%- assign productList = currentCollection.products  | where: 'available', true -%}
+              {%- assign freeSamplesProductVariantsIDs = '' -%}
+              {%- assign freeSamplesProductVariants = '' -%}
+              {%- for currentProduct in productList limit: 50 -%}
+                {%- for currentVariant in currentProduct.variants -%}
+                  {%- if currentVariant.available -%}
+                    {%- capture freeSamplesProductVariantsIDs -%}{{- freeSamplesProductVariantsIDs -}},{{- currentProduct.id -}}_{{- currentVariant.id -}}{%- endcapture -%}
+                    {%- capture freeSamplesProductVariants -%}{{ freeSamplesProductVariants }}{{- currentProduct.title -}}: {{- currentVariant.title -}}<br>{%- endcapture -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endfor -%}
+            {%- endpaginate -%}
+            <div class="copy">
+              <textarea readonly="readonly">
+                {{- freeSamplesProductVariantsIDs | remove_first: ',' -}}
+              </textarea>
+            </div>
+            List of available variants of sample products: 
+            <textarea wrap="off" readonly="readonly">{{ freeSamplesProductVariants | remove_first: ',' | replace: '<br>', newline }}</textarea>
+          </div>
+        </div>
+        {%- endif -%}
+        {%- if settings[maxSamplesKey] != blank and settings[samplesCollectionKey] != blank -%}
+        <div><span class="label {% if settings[maxSamplesKey] <= 0 %}error{% endif %}">Max free samples allowed: </span><span class="value">{{settings[maxSamplesKey]}}</span></div>
+        {%- endif -%}
+
+        {%- capture prodsToAddIds -%}
+          {%- assign prodsVarsIdsArray = settings[promoVariantsIdsKey] | split: ',' -%}
+          {%- for prodVarIds in prodsVarsIdsArray -%}
+            {%- if forloop.index > 1 -%},{%- endif -%}
+            {{- prodVarIds | split: '_' | first -}}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- assign uniqueProdsToAddIds = prodsToAddIds | split: ',' | uniq | join: ',' -%}
+
+        {%- if settings[promoKey] != blank and settings[promoVariantsIdsKey] != blank -%}
+          {%- capture extensionJsonConfig -%}
+          {{- extensionJsonConfig -}} , {"promo_name": {{ settings[promoKey] | json }}, "promo_property_name": {{ settings.promo_property_name | json }}, "start_date": "{{ settings[startDate] }}", "end_date": "{{ settings[endDate] }}", "max_uses_per_order": "{{ settings[maxUses] }}", "discount_code": {{ settings[discountCode] | json }}, "min_amount": "{{ settings[minAmountKey] }}", "max_amount": "{{ settings[maxAmountKey] }}", "min_quantity": "{{ settings[requiredMinQuantityKey] }}", "product_tags": "{% if settings[collectionKey] != blank %}you must fix this value{% endif %}", "product_ids": "{{ settings[requiredProductsKey] | map: 'id' | join: ',' }}", "product_variant_ids": "{{ settings[requiredVariantsKey] }}", "tag_property_exclude": "{{ settings[excludeTagKey] }}", "variant_ids_to_add": "{{ settings[promoVariantsIdsKey] }}", "free_samples_collection": "{{ settings[samplesCollectionKey] }}", "max_free_samples": "{{ settings[maxSamplesKey] }}", "free_editable_products": "{% if settings[promoOneByProductKey] %}{{ uniqueProdsToAddIds }}{% endif %}", "promo_compare_amount_mode": "{{ settings.promo_compare_amount_mode }}"}
+          {%- endcapture -%}
+          {%- capture extensionMessages -%}
+            {{ extensionMessages}}
+            {% if settings[collectionKey] != blank %}
+              <div class="error"><b>Action required:</b> The setting "Products in collection" is not compatible with the checkout UI extension. Instead, you'll have to manually complete the "product_tags" value of the json config, entering the tag (or tags) of the products allowed for the promotion. The collection must contain products with the same tag.</div>
+            {% endif %}
+          {%- endcapture -%}
+        {% endif %}
+
+      </div>
+    </div>
+  {%- endcapture -%}
+{%- endfor -%}
+<div id="promotions-review" class="scheme color-scheme-1">
+  <div class="inner">
+    <div class="title h3">Promotions Helper</div>
+    <div class="panel general scheme-border-bottom" data-index="0">
+      <div class="h4">Promos enabled:</div>
+      {%- if activePromos != blank -%}
+      <ul>
+        {{activePromos}}
+      </ul>
+      {%- else -%}
+        <p>None</p>
+      {%- endif -%}
+    </div>
+    <util-accordion data-expand-multiple="">
+      <div class="panel accordion scheme-border-bottom">
+        {%- assign itemId = 'variant-generator-panel' -%}
+        <button type="button" aria-expanded="false" class="accordion-trigger" aria-controls="panel-{{itemId}}" id="button-{{itemId}}">
+          <span class="accordion-title">
+            <h2 class="h4">Product IDs_Variant IDs generator</h2>
+          </span>
+          <span class="accordion-icon {{settings.accordions_icon}}"><i></i></span>
+        </button>
+        <div id="panel-{{itemId}}" role="region" aria-labelledby="button-{{itemId}}" class="accordion-panel expandable">
+          <p>
+            <button class="btn" type="button" id="promo_review_import_variants">Import existing variants from promo</button>
+            <br />(only works for products selected in the 'Specific products or collection' setting)
+          </p>
+
+          <div class="flex justify-content-between">
+            <div class="h5">Specific {% if section.settings.collection.products %}collection{% else %}products{% endif %}</div>
+            <div>
+              <input type="checkbox" class="checkbox-custom check-all" value="1" id="promo_prods_select_All"><label for="promo_prods_select_All" class="checkbox-custom-label">Select all products</label>
+            </div>
+          </div>
+          <div class="grid-outer">
+            <div class="grid generator-grid">
+            {%- assign prods = section.settings.collection.products | default: section.settings.product_list -%}
+            {%- for prod in prods -%}
+              {% assign j = forloop.index %}
+              <div class="grid-item product-title">{{ prod.title }}</div>
+              {%- for variant in prod.variants -%}
+                <div class="grid-item variant-title">{% if variant.available == false %}<span class="error-msg">soldout -&nbsp;</span> {% endif %}{{ variant.title }}</div>
+                <div class="grid-item variant-sku">{{ variant.sku }}</div>
+                <div class="grid-item variant-select"> <input type="checkbox" class="checkbox-custom" value="{{ prod.id }}_{{ variant.id }}" id="promo_review_check_{{j}}_{{forloop.index}}"><label for="promo_review_check_{{j}}_{{forloop.index}}" class="checkbox-custom-label"></label></div>
+                <div class="grid-item variant-quantity"> <input type="number" min="1" value="1"> </div>
+              {%- endfor -%}
+            {% else %}
+              <p class="grid-item">No products selected, use the section setting in the customizer.</p>
+            {%- endfor -%}
+            </div>
+          </div>
+          <p></p>
+          <p>Export (manually copy into *** Products to add *** -&gt; Product IDs_Variant IDs field)</p>
+          <div class="copy">
+            <textarea readonly="readonly" class="value" id="promo-review-variants-output"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel accordion scheme-border-bottom">
+        {%- assign itemId = 'extension-json-panel' -%}
+        <button type="button" aria-expanded="false" class="accordion-trigger" aria-controls="panel-{{itemId}}" id="button-{{itemId}}">
+          <span class="accordion-title">
+            <h2 class="h4">Checkout UI extension configuration</h2>
+          </span>
+          <span class="accordion-icon {{settings.accordions_icon}}"><i></i></span>
+        </button>
+        <div id="panel-{{itemId}}" role="region" aria-labelledby="button-{{itemId}}" class="accordion-panel expandable">
+          <br>
+          <div><span class="label">JSON config for Promotions addon <b>checkout UI extension</b> </span>
+            <div class="value-wrapper">
+              {{ extensionMessages }}
+              <div class="copy">
+                <textarea class="value font-code" id="gwp_extension_json_config" style="height: 12em">[{{ extensionJsonConfig | remove_first: ','}}]</textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {{promosHtml}}
+    </util-accordion>
+  </div>
+</div>
+
+<script type="module">
+  var section = document.getElementById('promotions-review');
+  section.querySelector('.generator-grid').addEventListener('input', refreshGeneratorExport);
+  section.querySelector('.generator-grid').addEventListener('change', refreshGeneratorExport);
+  var output = section.querySelector('#promo-review-variants-output');
+  var chks = section.querySelectorAll('.variant-select [type="checkbox"]');
+  var chkAll = section.querySelector('.check-all');
+  chkAll.addEventListener('change', ()=>{
+    chks.forEach(chk=>chk.checked = chkAll.checked);
+    refreshGeneratorExport();
+  })
+  var btnImport = section.querySelector('#promo_review_import_variants');
+  btnImport.addEventListener('click', async function() {
+    var data = prompt('Enter promo number (e.g., 5)');
+    if (data===null) {
+      return;
+    }
+    var panelPromo = section.querySelector('.panel.promo[data-index="'+data+'"]')
+    var variantsToAdd = panelPromo ? panelPromo.querySelector('.variants-to-add').value : '';
+    var variantIds = variantsToAdd ? variantsToAdd.split(',').map(x=>{var parts = x.split(':'); return parts[0]}): [];
+    var variantQuantities = variantsToAdd ? variantsToAdd.split(',').map(x=>{var parts = x.split(':'); return parts[1] ? parts[1] : '1'}): [];
+
+    chks.forEach(chk=>{
+      var quantity = chk.parentNode.nextElementSibling.querySelector('[type="number"]');
+      var selectedVariantIndex = variantIds.indexOf(chk.value);
+      if (selectedVariantIndex>-1) {
+        chk.checked = true;
+        if (quantity) {
+          quantity.value = variantQuantities[selectedVariantIndex];
+        }
+      } else {
+        chk.checked = false;
+        if (quantity) {
+          quantity.value = '1';
+        }
+      }
+      
+    })
+    refreshGeneratorExport();
+  });
+
+  function refreshGeneratorExport() {
+    output.value = '';
+    chks.forEach(chk=>{
+      if (chk.checked) {
+        var quantity = chk.parentNode.nextElementSibling.querySelector('[type="number"]');
+        quantity = quantity && quantity.value.trim() ? quantity.value.trim() : '1';
+        output.value += (output.value ? ',':'') + chk.value + ':' + quantity;
+      }
+    })
+  }
+
+  function copyButtons() {
+    var copyContainers = section.querySelectorAll('.copy');
+    copyContainers.forEach(container=>{
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" class="NI35u" focusable="false" aria-hidden="true"><path fill="currentColor" d="M7 1C6.44772 1 6 1.44772 6 2C6 2.55228 6.44772 3 7 3H9C9.55228 3 10 2.55228 10 2C10 1.44772 9.55228 1 9 1H7ZM4 2C4.55228 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4H10C10.5523 4 11 3.55228 11 3C11 2.44772 11.4477 2 12 2C12.5523 2 13 2.44772 13 3V13C13 14.1046 12.1046 15 11 15H5C3.89543 15 3 14.1046 3 13V3C3 2.44772 3.44772 2 4 2Z" fill="#6D7175"></path></svg>';
+      container.appendChild(btn);
+      btn.addEventListener('click', function(event) {
+        const input = container.querySelector('input, textarea');
+        if (input.value.indexOf('you must fix this value')>-1) {
+          alert('Warning: you still have to update the "product_tags" value');
+        }
+        input.select();
+        document.execCommand("copy");
+      })
+    })
+  }
+  copyButtons();
+  
+  (function(){
+    var section = document.getElementById('shopify-section-{{section.id}}');
+    var modal;
+    section.addEventListener('shopify:section:select', async (e)=>{
+      var content = section.querySelector('#promotions-review');
+      modal = $s.openModal(content, 'promo-review-modal', {closeMethods: []});
+    });
+    section.addEventListener('shopify:section:deselect', (e)=>{
+      if (modal) {
+        modal.close();
+      }
+    });
+  })();
+
+</script>
+
+{{ 'util_accordion.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'util_accordion.js' | asset_url }}" defer="defer"></script>
+
+
+{% schema %}
+{
+  "name": "Promotions Helper",
+  "class": "type_Promo_Review_Helper",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Product IDs_Variant IDs generator"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Products in specific collection",
+      "info": "Max 50 products"
+    },
+    {
+      "type": "product_list",
+      "id": "product_list",
+      "label": "Or specific products"
+    }
+  ]
+}
+{% endschema %}

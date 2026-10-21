@@ -1,0 +1,46 @@
+{%- if settings.promo_enable_discount_code_on_cart -%}
+{%- liquid
+  assign discountCode = ''
+  for lineItem in cart.items
+      for discount in lineItem.line_level_discount_allocations
+      if discount.discount_application.type == 'discount_code'
+        unless discountCode contains discount.discount_application.title
+          assign discountCode = discountCode | append: ',' | append: discount.discount_application.title
+        endunless
+      endif
+    endfor
+  endfor
+  if discountCode != ''
+    assign discountCode = discountCode | remove_first: ','
+  else
+    assign discountCode = nil
+  endif
+-%}
+
+<cart-discount-code>
+  <div class="field flex-1" {% if discountCode %}style="display: none;"{% endif %}>
+    <input id="cart-discount-code" placeholder="{{ 'cart.discount_code.discount_code_label' | t | escape }}" type="text" aria-required="true" aria-label="{{ 'cart.discount_code.discount_code_label' | t | escape }}" autocomplete="off" />
+    <label for="cart-discount-code">{{ 'cart.discount_code.discount_code_label' | t }}</label>
+    {%- unless discountCode -%}
+      <button class="btn apply" type="button" aria-label="{{ 'cart.discount_code.apply_caption' | t | escape }}">{{ 'cart.discount_code.apply_button' | t }}</button>
+    {%- endunless -%}
+  </div>
+  {%- if discountCode -%}
+    <div class="discount-code-wrapper flex align-items-center justify-content-between">
+      <div class="flex align-items-center">
+        <div class="discount-code-inner-title">{{ 'cart.discount_code.inner_title' | t }}</div>
+        {%- assign codes = discountCode | split: ',' -%}
+        {%- for code in codes -%}
+          <div class="discount-code-value">
+            {{ code }}
+          </div>
+        {%- endfor -%}
+      </div>
+      <button class="remove-discount" type="button" aria-label="{{ 'cart.discount_code.remove_caption' | t | escape }}">{%- render 'icons', icon: 'close' -%}</button>
+    </div>
+    <div class="discount-code-disclaimer">
+      {{ 'cart.discount_code.disclaimer' | t }}
+    </div>
+  {%- endif -%}
+</cart-discount-code>
+{%- endif -%}

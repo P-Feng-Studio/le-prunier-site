@@ -1,0 +1,305 @@
+<style>
+  .scrolling-text-wrapper {display:flex; white-space: nowrap; overflow: hidden; position: relative; bottom: 0;}
+  .scrolling-text-wrapper.paused .scrolling-text-group {animation-play-state: paused;}
+  .scrolling-text-group {display:flex; flex-shrink: 0; align-items: center; animation-name: scrolling-text; white-space: nowrap; animation-iteration-count: infinite; animation-timing-function: linear;}
+  .scrolling-text-group svg {font-size: 1em; height: 1em;}
+  .scrolling-text-group .item {flex-shrink: 0;}
+  @keyframes scrolling-text {0% { transform: translate3d(0, 0, 0);} 100% {transform: translate3d(-100%, 0, 0);}}
+
+  #shopify-section-{{ section.id }} .scrolling-text-section {--items-spacing: {{section.settings.items_spacing_desktop}}em; position: relative; text-align: center; line-height: 1.2; margin: 0; text-transform: {{ section.settings.text_transform }}; letter-spacing: {{section.settings.letter_spacing | divided_by: 10.00}}em;}
+  #shopify-section-{{ section.id }} .scrolling-text-group {animation-duration: {{section.settings.animation_duration_desktop}}s;}
+  #shopify-section-{{ section.id }} .scrolling-text-group .separator {padding: 0 var(--items-spacing);}
+  #shopify-section-{{ section.id }} .scrolling-text-group .item img {max-width: {{section.settings.images_width}}em; border-radius: {{section.settings.images_border_radius}}em;}
+  #shopify-section-{{ section.id }} .scrolling-text-group .text,
+  #shopify-section-{{ section.id }} .scrolling-text-group .item {display: flex; align-items: center; column-gap: calc(var(--items-spacing) / 2);}
+  
+  @media (min-width: {{ settings.breakpoint_tablet | plus: 0.001}}em) {
+    #shopify-section-{{ section.id }} .scrolling-text-section {padding: calc(var(--global-sections-padding) * {{section.settings.text_padding | divided_by: 100.00}}) 0; font-size: {{section.settings.font_size}}%; }
+  }
+  @media (max-width: {{ settings.breakpoint_tablet }}) {
+    #shopify-section-{{ section.id }} .scrolling-text-section {--items-spacing: {{section.settings.items_spacing_mobile}}em; padding: calc(var(--global-sections-padding) * {{section.settings.text_padding_mobile | divided_by: 100.00}}) 0; font-size: {{section.settings.font_size_mobile}}%; }
+    #shopify-section-{{ section.id }} .scrolling-text-group {animation-duration: {{section.settings.animation_duration_mobile}}s;}
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scrolling-text-group {animation: none;}
+  }
+</style>
+{%- capture scrollingTextGroup -%}
+  <div class="scrolling-text-group">
+    {%- for block in section.blocks -%}
+    <div class="item">
+      {%- if block.settings.image != blank -%}
+        <img alt="{{block.settings.image.alt}}" class="lazyload" data-sizes="auto" src="{% render 'image_placeholder', image: block.settings.image %}" data-srcset="{% render 'lazy_src', image: block.settings.image %}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" {% if block.settings.image.presentation.focal_point != blank %}style="object-position: {{block.settings.image.presentation.focal_point}};"{% endif %} />
+      {%- endif -%}
+      <div class="text">
+        {{block.settings.text}}
+      </div>
+    </div>
+    <div class="separator"></div>
+    {%- endfor -%}
+  </div>
+{%- endcapture -%}
+<div class="scrolling-text-section scheme color-{{section.settings.color_scheme}} {{section.settings.font_style}} {% if section.settings.border %}scheme-border-top scheme-border-bottom{% endif %}">
+  <div class="scrolling-text-wrapper">
+    {{scrollingTextGroup}}
+  </div>
+</div>
+<script type="module">
+  var container = document.querySelector('#shopify-section-{{ section.id }} .scrolling-text-wrapper');
+  function init() {
+    if (container.querySelector('.lazyloading')) {
+      setTimeout(init, 10);
+      return;
+    }
+    container.querySelectorAll('.separator').forEach(sep=>{
+      sep.innerHTML = {{ section.settings.separator | json}}
+    });
+    var html = container.innerHTML;
+    function layout() {
+      var repeat = window.innerWidth > 768 ? 7 : 3;
+      try {
+        var width = container.querySelector('.scrolling-text-group').offsetWidth || container.offsetWidth;
+        repeat = Math.ceil(Math.max(repeat, 1 + container.offsetWidth / width));
+      } catch (e) {
+        console.warn(e);
+      }
+      container.innerHTML = html.repeat(repeat);
+    }
+    $s.resizeWidthHandle(layout);
+  }
+  init();
+
+  {%- if section.settings.pause_hover %}
+    container.addEventListener('mouseover', function(){
+      this.classList.add('paused');
+    });
+    container.addEventListener('mouseout', function(){
+      this.classList.remove('paused');
+    });
+  {% endif -%}
+</script>
+
+{% schema %}
+  {
+    "name": "Scrolling Text (Marquee)",
+    "class": "type_Scroling_Text_Marquee",
+    "tag": "section",
+    "presets": [
+      {
+        "name": "Scrolling Text (Marquee)",
+        "blocks": [
+          {
+            "type": "content",
+            "settings": {
+              "text": "Lorem"
+            }
+          },
+          {
+            "type": "content",
+            "settings": {
+              "text": "Ipsum"
+            }
+          },
+          {
+            "type": "content",
+            "settings": {
+              "text": "Dolor"
+            }
+          }
+        ]
+      }
+    ],
+    "settings": [
+      {
+        "type": "text",
+        "id": "separator",
+        "label": "Separator character or HTML (e.g. SVG)",
+        "default": "·"
+      },
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "label": "Color scheme",
+        "default": "scheme-2"
+      },
+      {
+        "type": "select",
+        "id": "font_style",
+        "label": "Font style",
+        "options": [
+          {"value": "body-font", "label": "Match body"},
+          {"value": "heading-font", "label": "Match headings"},
+          {"value": "subheading", "label": "Match sub-headings"}
+        ],
+        "default": "body-font"
+      },
+      {
+        "type": "range",
+        "id": "font_size",
+        "min": 80,
+        "max": 500,
+        "step": 5,
+        "unit": "%",
+        "label": "Font size",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "font_size_mobile",
+        "min": 80,
+        "max": 500,
+        "step": 5,
+        "unit": "%",
+        "label": "Font size (Mobile)",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "letter_spacing",
+        "min": -0.5,
+        "max": 2,
+        "step": 0.1,
+        "unit": "em",
+        "label": "Letter Spacing",
+        "default": 0,
+        "info": "This value will be divided by 10, so 0.5 is 0.05em."
+      },
+      {
+        "type": "select",
+        "id": "text_transform",
+        "label": "Capitalization",
+        "options": [
+          {
+            "value": "none",
+            "label": "Natural"
+          },
+          {
+            "value": "uppercase",
+            "label": "Uppercase"
+          }
+        ],
+        "default": "none"
+      },
+      {
+        "type": "header",
+        "content": "Section settings"
+      },
+      {
+        "type": "range",
+        "id": "items_spacing_desktop",
+        "min": 0.5,
+        "max": 5,
+        "step": 0.5,
+        "unit": "em",
+        "label": "Items spacing (Desktop)",
+        "default": 1
+      },
+      {
+        "type": "range",
+        "id": "items_spacing_mobile",
+        "min": 0.5,
+        "max": 5,
+        "step": 0.5,
+        "unit": "em",
+        "label": "Items spacing (Mobile)",
+        "default": 1
+      },
+      {
+        "type": "range",
+        "id": "text_padding",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "%",
+        "label": "Inner padding (Desktop)",
+        "default": 15
+      },
+      {
+        "type": "range",
+        "id": "text_padding_mobile",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "%",
+        "label": "Inner padding (Mobile)",
+        "default": 15
+      },
+      {
+        "type": "checkbox",
+        "id": "border",
+        "label": "Border",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "animation_duration_desktop",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "s",
+        "label": "Animation Duration (Destkop)",
+        "default": 8
+      },
+      {
+        "type": "range",
+        "id": "animation_duration_mobile",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "s",
+        "label": "Animation Duration (Mobile)",
+        "default": 8
+      },
+      {
+        "type": "checkbox",
+        "id": "pause_hover",
+        "label": "Pause on hover",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Images"
+      },
+      {
+        "type": "range",
+        "id": "images_width",
+        "min": 0,
+        "max": 5,
+        "step": 0.1,
+        "unit": "em",
+        "label": "Width",
+        "default": 2
+      },
+      {
+        "type": "range",
+        "id": "images_border_radius",
+        "min": 0,
+        "max": 5,
+        "step": 0.2,
+        "unit": "em",
+        "label": "Border radius",
+        "default": 0
+      }
+    ],
+    "blocks": [
+      {
+        "type": "content",
+        "name": "Content",
+        "settings": [
+          {
+            "type": "liquid",
+            "id": "text",
+            "label": "Text or HTML",
+            "default": "Lorem ipsum"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image",
+            "info": "Width and border radius can be edited on the Section settings."
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

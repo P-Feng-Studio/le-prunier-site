@@ -1,0 +1,50 @@
+{%- comment -%}
+    Renders image urls for data-srcset and data-bgset
+
+    Accepts:
+    - image: {Object} Image Liquid object
+    - small_image: {Object} Image Liquid object. USE ONLY FOR BACKGROUNDS
+    - medium_image: {Object} Image Liquid object. USE ONLY FOR BACKGROUNDS
+
+    Usage:
+    <img class="lazyload" alt="{{section.settings.image.alt}}" data-sizes="auto" data-srcset="{% render 'lazy_src', image: section.settings.image %}" />
+    <div class="lazyload" data-bgset="{% render 'lazy_src', image: section.settings.image, small_image: section.settings.image_mobile %}"></div>
+{%- endcomment -%}
+
+{%- if image != blank -%}
+  {%- if small_image != blank -%}
+    {%- capture smallSizes -%}
+      {%- if small_image.width >= 300 -%},{{ small_image | image_url: width: 300 }} 300w {{ 300 | divided_by: small_image.aspect_ratio | round }}h{%- endif -%}
+      {%- if small_image.width >= 450 -%},{{ small_image | image_url: width: 450 }} 450w {{ 450 | divided_by: small_image.aspect_ratio | round }}h{%- endif -%}
+      {%- if small_image.width >= 600 -%},{{ small_image | image_url: width: 600 }} 600w {{ 600 | divided_by: small_image.aspect_ratio | round }}h{%- endif -%}
+    {%- endcapture -%}
+    {% comment %} {{ smallSizes | remove_first: ',' }} [(max-width: 600px)] |  {% endcomment %}
+    {{ smallSizes }} 
+  {%- else -%}
+    {%- if image.width >= 300 -%}{{ image | image_url: width: 300 }} 300w {{ 300 | divided_by: image.aspect_ratio | round }}h,{%- endif -%}
+    {%- if image.width >= 450 -%}{{ image | image_url: width: 450 }} 450w {{ 300 | divided_by: image.aspect_ratio | round }}h,{%- endif -%}
+    {%- if image.width >= 600 -%}{{ image | image_url: width: 600 }} 600w {{ 600 | divided_by: image.aspect_ratio | round }}h,{%- endif -%}
+  {%- endif -%}
+
+  {%- if medium_image != blank -%}
+    {%- capture mediumSizes -%}
+      {%- if medium_image.width >= 900 -%},{{ medium_image | image_url: width: 900 }} 900w {{ 900 | divided_by: medium_image.aspect_ratio | round }}h{%- endif -%}
+    {%- endcapture -%}
+    {% comment %} {{ mediumSizes | remove_first: ',' }} [(max-width: 900px)] |  {% endcomment %}
+    {{ mediumSizes }}
+  {%- else -%}
+    {%- if image.width >= 900 -%}{{ image | image_url: width: 900 }} 900w {{ 900 | divided_by: image.aspect_ratio | round }}h,{%- endif -%}
+  {%- endif -%}
+
+  {%- unless small_image != blank or medium_image != blank -%}
+  {%- assign sizes = '1080, 1300, 1800, 2500, 4100' | split: ', ' -%}
+  {%- for s in sizes -%}
+    {%- assign size = s | times: 1 -%}
+    {%- if image.width >= size -%}{{ image | image_url: width: size }} {{size}}w {{ size | divided_by: image.aspect_ratio | round }}h,{%- endif -%}
+  {%- endfor -%}
+    {{ image | image_url }} {{ image.width }}w {{ image.height }}h    
+  {%- endunless -%}
+
+{%- else -%}
+  {{- 'placeholder_image.svg' | asset_url -}}
+{%- endif -%}

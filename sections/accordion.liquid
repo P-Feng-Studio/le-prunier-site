@@ -1,0 +1,542 @@
+{{ 'util_accordion.css' | asset_url | stylesheet_tag }}
+
+{%- capture contentHtml -%}
+  {%- assign expandFirst = section.settings.expand_first -%}
+  <util-accordion data-expand-multiple="{% if section.settings.expand_multiple %}true{% else %}{% endif %}">
+    {%- liquid
+      assign categoryId = ''
+      assign hideCategory = false
+      assign categoryOptions = ''
+    -%}
+    {%- capture blocksHtml -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'heading' -%}
+          {%- if block.settings.title != blank -%}
+            {%- assign title2Tag = section.settings.is_h1 | replace: true, 'h2' | replace: false, 'h3' -%}
+            {%- assign title2Size = section.settings.title_size | plus: 1 | replace: 0, 1 | prepend: 'h' -%}
+
+            {%- if section.settings.category_dropdown -%}
+
+              {%- liquid
+                if categoryId != blank
+                  assign hideCategory = true
+                endif
+                assign expandFirst = section.settings.expand_first
+                assign categoryId = block.id | handleize
+              -%}
+              {%- capture categoryOptions -%}
+                {{categoryOptions}}
+                <option value="{{categoryId}}">{{block.settings.title}}</option>
+              {%- endcapture -%}
+              <{{title2Tag}} class="category-title hide">{{block.settings.title}}</{{title2Tag}}>
+
+            {%- else -%}
+              {%- assign categoryId = block.id | handleize -%}
+              <{{title2Tag}} class="category-title {{title2Size}}" {{ block.shopify_attributes }}>{{block.settings.title}}</{{title2Tag}}>
+            {%- endif -%}
+
+          {%- endif -%}
+        {%- else -%}
+          {%- liquid 
+            if block.settings.custom_items
+              assign items = block.settings.custom_items
+            else
+              assign items = block.settings.title | append: '|_|' | append: block.settings.content
+            endif 
+            assign items = items | split : '|__|'
+          -%}
+          {% for item in items %}
+            {%- liquid
+              assign itemParts = item | split: '|_|'
+              assign title = itemParts[0] | strip
+              assign content = itemParts[1] | strip
+              if title == blank or content == blank
+                continue
+              endif
+            -%}
+            <div class="accordion scheme-border-bottom {% if expandFirst %}open{% endif %}" data-category="{{categoryId}}" {% if hideCategory %}style="display: none"{% endif %} {{ block.shopify_attributes }}>
+              <button type="button" aria-expanded="{% if expandFirst %}true{% else %}false{% endif %}" class="accordion-trigger" aria-controls="panel-{{section.id}}-{{block.id}}-{{forloop.index}}" id="button-{{section.id}}-{{block.id}}-{{forloop.index}}">
+                <span class="accordion-title">
+                  {{title}}
+                </span>
+                <span class="accordion-icon {{settings.accordions_icon}}"><i></i></span>
+              </button>
+              <div id="panel-{{section.id}}-{{block.id}}-{{forloop.index}}" role="region" aria-labelledby="button-{{section.id}}-{{block.id}}-{{forloop.index}}" class="accordion-panel {{section.settings.text_size | prepend: 'p'}} expandable {% if expandFirst %}expandable-default-open{% endif %}">
+                {{content}}
+              </div>
+            </div>
+            {%- if expandFirst -%}
+              {%- assign expandFirst = false -%}
+            {%- endif -%}
+          {% endfor %}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    
+    {%- if section.settings.category_dropdown -%}
+      <div class="field">
+        <select class="category-filter" aria-label="{{ 'accordion.filter_content_label' | t | escape }}">
+          {{categoryOptions}}
+        </select>
+        {%- render 'icons', icon: 'chevron-down' -%}
+      </div>
+    {%- endif -%}
+
+    {{blocksHtml}}
+    
+  </util-accordion>
+{%- endcapture -%}
+
+{%- render 'section_image_text_structure', section: section, textColumnHtml: contentHtml -%}
+
+<script src="{{ 'util_accordion.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+  {
+    "name": "Accordion",
+    "class": "type_Accordion",
+    "tag": "section",
+  	"presets": [
+      {
+        "name":"Accordion",
+        "blocks": [
+          {
+            "type": "heading",
+            "settings": {
+              "title": "Category A"
+            }
+          },
+          {
+            "type": "item",
+            "settings": {
+              "title": "Item 1",
+              "content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ut tellus nec mi tincidunt imperdiet eget vitae sapien. Integer massa velit, commodo at magna eget, semper vehicula quam. Morbi laoreet tellus at neque blandit, eu congue sem congue. Mauris dapibus est ut ipsum malesuada tincidunt. Curabitur tempus commodo suscipit. Sed eu blandit urna, at porttitor ligula. In maximus lobortis tellus.</p>"
+            }
+          },
+          {
+            "type": "item",
+            "settings": {
+              "title": "Item 2",
+              "content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ut tellus nec mi tincidunt imperdiet eget vitae sapien. Integer massa velit, commodo at magna eget, semper vehicula quam. Morbi laoreet tellus at neque blandit, eu congue sem congue. Mauris dapibus est ut ipsum malesuada tincidunt. Curabitur tempus commodo suscipit. Sed eu blandit urna, at porttitor ligula. In maximus lobortis tellus.</p>"
+            }
+          },
+          {
+            "type": "heading",
+            "settings": {
+              "title": "Category B"
+            }
+          },
+          {
+            "type": "item",
+            "settings": {
+              "title": "Item 3",
+              "content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ut tellus nec mi tincidunt imperdiet eget vitae sapien. Integer massa velit, commodo at magna eget, semper vehicula quam. Morbi laoreet tellus at neque blandit, eu congue sem congue. Mauris dapibus est ut ipsum malesuada tincidunt. Curabitur tempus commodo suscipit. Sed eu blandit urna, at porttitor ligula. In maximus lobortis tellus.</p>"
+            }
+          }
+        ]
+      }
+	  ],
+	  "settings": [
+      {
+        "type": "header",
+        "content": "Accordion settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "category_dropdown",
+        "label": "Filter categories with dropdown"
+      },
+      {
+        "type": "checkbox",
+        "id": "expand_multiple",
+        "label": "Allow multiple panels expanded at once",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "expand_first",
+        "label": "Expand first item by default",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Content"
+      },
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+      	"default": "Lorem ipsum dolor"
+      },
+      {
+        "type": "checkbox",
+        "id": "is_h1",
+        "label": "This is the first title of the page (H1)"
+      },
+      {
+        "type": "range",
+        "id": "title_size",
+        "min": -1,
+        "max": 5,
+        "step": 1,
+        "unit": "h",
+        "label": "Title size",
+        "default": 1,
+        "info": "Equivalent to the heading tags."
+      },
+      {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text"
+      },
+      {
+        "type": "range",
+        "id": "text_size",
+        "min": 1,
+        "max": 5,
+        "step": 1,
+        "unit": "p",
+        "label": "Text size",
+        "default": 3
+      },
+      {
+        "type": "text",
+        "id": "button",
+        "label": "Button"
+      },
+      {
+        "type": "url",
+        "id": "link",
+        "label": "Link"
+      },
+      {
+        "type": "header",
+        "content": "Desktop Media"
+      },
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Image"
+      },
+      {
+        "type": "video",
+        "id": "video_mp4",
+        "label": "Video (MP4)"
+      },
+      {
+        "type": "video_url",
+        "id": "video_iframe",
+        "label": "Video (Youtube/Vimeo)",
+        "accept": ["youtube", "vimeo"]
+      },
+      {
+        "type": "header",
+        "content": "Mobile Media"
+      },
+      {
+        "type": "image_picker",
+        "id": "image_mobile",
+        "label": "Image",
+        "info": "If left blank, Mobile inherits what was set up for Desktop."
+      },
+      {
+        "type": "video",
+        "id": "video_mp4_mobile",
+        "label": "Video (MP4)"
+      },
+      {
+        "type": "video_url",
+        "id": "video_iframe_mobile",
+        "label": "Video (Youtube/Vimeo)",
+        "accept": ["youtube", "vimeo"]
+      },
+      {
+        "type": "header",
+        "content": "Colors"
+      },
+      {
+        "type": "color_scheme",
+        "id": "section_color_scheme",
+        "label": "Section color scheme",
+        "default": "scheme-1",
+        "info": "Only visible when the section is not full width, or the section top/bottom paddings are enabled."
+      },
+      {
+        "type": "color_scheme",
+        "id": "content_color_scheme",
+        "label": "Content color scheme",
+        "default": "scheme-1",
+        "info": "The color behind the image and text."
+      },
+      {
+        "type": "header",
+        "content": "Media Settings"
+      },
+      {
+        "type": "select",
+        "id": "image_position",
+        "label": "Media Position (Desktop)",
+        "options": [
+          {"value": "normal", "label": "Left"},
+          {"value": "row-reverse", "label": "Right"}
+        ],
+        "default": "row-reverse"
+      },
+      {
+        "type": "select",
+        "id": "image_position_mobile",
+        "label": "Media Position (Mobile)",
+        "options": [
+          {"value": "normal", "label": "Top"},
+          {"value": "column-reverse", "label": "Bottom"}
+        ],
+        "default": "normal"
+      },
+      {
+        "type": "range",
+        "id": "image_width",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "%",
+        "label": "Media Width",
+        "default": 50
+      },
+      {
+        "type": "radio",
+        "id": "image_height",
+        "label": "Media Height (Desktop)",
+        "options": [
+          {"value": "auto", "label": "Auto (media natural height)"},
+          {"value": "cover", "label": "Cover the height of the text column"}
+        ],
+        "default": "auto"
+      },
+      {
+        "type": "range",
+        "id": "image_border_radius",
+        "min": 0,
+        "max": 10,
+        "step": 0.2,
+        "unit": "em",
+        "label": "Border radius",
+        "default": 0
+      },
+      {
+        "type": "checkbox",
+        "id": "image_padding",
+        "label": "Padding"
+      },
+      {
+        "type": "header",
+        "content": "Video specific"
+      },
+      {
+        "type": "range",
+        "id": "video_height",
+        "min": 50,
+        "max": 150,
+        "step": 1,
+        "unit": "%",
+        "label": "Video natural height",
+        "default": 56
+      },
+      {
+        "type": "checkbox",
+        "id": "video_autoplay",
+        "label": "Video autoplay"
+      },
+      {
+        "type": "header",
+        "content": "Text Settings"
+      },
+      {
+        "type": "range",
+        "id": "text_width",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "em",
+        "label": "Width",
+        "default": 50
+      },
+      {
+        "type": "select",
+        "id": "text_position",
+        "label": "Position (Desktop)",
+        "options": [
+          {"value": "start", "label": "Left"},
+          {"value": "center", "label": "Center"},
+          {"value": "end", "label": "Right"}
+        ],
+        "default": "center",
+        "info": "Within the Text column"
+      },
+      {
+        "type": "select",
+        "id": "text_align",
+        "label": "Alignment (Desktop)",
+        "options": [
+          {"value": "left", "label": "Left"},
+          {"value": "center", "label": "Center"},
+          {"value": "right", "label": "Right"}
+        ],
+        "default": "left"
+      },
+      {
+        "type": "select",
+        "id": "text_position_mobile",
+        "label": "Position (Mobile)",
+        "options": [
+          {"value": "start", "label": "Left"},
+          {"value": "center", "label": "Center"},
+          {"value": "end", "label": "Right"}
+        ],
+        "default": "center",
+        "info": "Within the Text column"
+      },
+      {
+        "type": "select",
+        "id": "text_align_mobile",
+        "label": "Alignment (Mobile)",
+        "options": [
+          {"value": "left", "label": "Left"},
+          {"value": "center", "label": "Center"},
+          {"value": "right", "label": "Right"}
+        ],
+        "default": "left"
+      },
+      {
+        "type": "range",
+        "id": "text_border_radius",
+        "min": 0,
+        "max": 10,
+        "step": 0.2,
+        "unit": "em",
+        "label": "Border radius",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Section Settings"
+      },
+      {
+        "type": "select",
+        "id": "content_vertical_alignment",
+        "label": "Content vertical alignment (Desktop)",
+        "options": [
+          {"value": "start", "label": "Top"},
+          {"value": "center", "label": "Center"},
+          {"value": "end", "label": "Bottom"}
+        ],
+        "default": "center"
+      },
+      {
+        "type": "checkbox",
+        "id": "full_width",
+        "label": "Full Width",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "column_gap",
+        "label": "Column gap"
+      },
+      {
+        "type": "checkbox",
+        "id": "text_overlaps_media",
+        "label": "Text overlaps media",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "text_padding",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "unit": "%",
+        "label": "Inner padding (Desktop)",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "text_padding_mobile",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "unit": "%",
+        "label": "Inner padding (Mobile)",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "section_padding_top",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "unit": "%",
+        "label": "Outer padding top",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "section_padding_bottom",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "unit": "%",
+        "label": "Outer padding bottom",
+        "default": 0
+      }
+    ],
+	  "blocks": [
+      {
+        "type": "heading",
+        "name": "Heading",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Category Title",
+            "default": "Category"
+          }
+        ]
+      },
+      {
+        "type": "item",
+        "name": "Item",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "Lorem ipsum dolor sit amet?"
+          },
+          {
+            "type": "richtext",
+            "id": "content",
+            "label": "Content",
+            "default": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ut tellus nec mi tincidunt imperdiet eget vitae sapien. Integer massa velit, commodo at magna eget, semper vehicula quam. Morbi laoreet tellus at neque blandit, eu congue sem congue. Mauris dapibus est ut ipsum malesuada tincidunt. Curabitur tempus commodo suscipit. Sed eu blandit urna, at porttitor ligula. In maximus lobortis tellus.</p>"
+          }
+        ]
+      },
+      {
+        "type": "custom_items_data",
+        "name": "Custom Items Data",
+        "settings": [
+          {
+            "type": "liquid",
+            "id": "custom_items",
+            "label": "Custom items",
+            "info": "Dynamically generate a string with items separated by |__| and each of them must contain the title and content separated by |_|. For example:   question1|_|answer1|__|question2|_|answer2"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

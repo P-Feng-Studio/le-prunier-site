@@ -1,0 +1,270 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "404": {
+      "type": "404",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-2",
+        "border": false,
+        "padding_bottom": true
+      }
+    },
+    "search_main": {
+      "type": "search_main",
+      "disabled": true,
+      "settings": {
+        "heading_color_scheme": "",
+        "text_align": "center",
+        "heading_border": false,
+        "heading_padding": true,
+        "content_color_scheme": "",
+        "cards_color_scheme": "",
+        "pagination_mode": "pager",
+        "product_count_label": "filters",
+        "page_size": 24,
+        "items_per_row": 4,
+        "items_per_row_tablet": 3,
+        "items_per_row_mobile": 2,
+        "grid_align": "flex-start",
+        "utils_show": true,
+        "utils_sticky": true,
+        "filters": true,
+        "filters_allowed_storefront_tags": "15-30, 30-45, 45-60, Men, Women",
+        "filters_layout": "sidebar",
+        "filters_default_state": "collapsed",
+        "filters_accordion_border_position": "below_items",
+        "filters_color_scheme": "",
+        "filters_border_radius": 0,
+        "filters_border": false,
+        "no_results_title": "Sorry, there are no results for \"[search_term]\".",
+        "show_next_section_if_no_results": true,
+        "section_padding_top": 100,
+        "section_padding_bottom": 100,
+        "section_padding_top_mobile": 100,
+        "section_padding_bottom_mobile": 100
+      }
+    },
+    "image_text_daBAMk": {
+      "type": "image_text",
+      "blocks": {
+        "content_text_ig8gRe": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>Oops! Page Not Found</p>",
+            "text_style": "subheading",
+            "text_size": 3
+          }
+        },
+        "content_title_mjYYk6": {
+          "type": "content_title",
+          "settings": {
+            "title": "404 Error",
+            "is_h1": false,
+            "title_size": -1
+          }
+        },
+        "content_text_Fc3ijP": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>The page you are looking for cannot be found.</p>",
+            "text_style": "normal",
+            "text_size": 2
+          }
+        },
+        "content_button_TWEmWj": {
+          "type": "content_button",
+          "settings": {
+            "button": "go back",
+            "link": "shopify://collections/all",
+            "cta_style": "btn v2",
+            "button_2": "take me home",
+            "link_2": "/",
+            "cta_style2": "btn"
+          }
+        }
+      },
+      "block_order": [
+        "content_text_ig8gRe",
+        "content_title_mjYYk6",
+        "content_text_Fc3ijP",
+        "content_button_TWEmWj"
+      ],
+      "custom_css": [
+        ".subheading {font-size: 0.875em; font-weight: 500;}",
+        ".title {text-transform: uppercase;}",
+        "@media (max-width: 66em) {.btn-wrap {display: inline-flex; width: 100%; } a.btn {padding: 1.4em 0; }}"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/404-Section-1_1.jpg",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-69860fa0-4129-45cd-9f64-d86ce54f9d3f",
+        "image_position": "normal",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "17395792144ff0fc3b": {
+      "type": "apps",
+      "blocks": {
+        "instafeed_app_block_yaKUcW": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "Follow Us",
+            "title_color": "#000000",
+            "alignment": "left",
+            "background_color": "#ffffff",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_yaKUcW"
+      ],
+      "settings": {}
+    },
+    "info_cards_UnEtna": {
+      "type": "info_cards",
+      "blocks": {
+        "item_mEmWWN": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Email.svg",
+            "title": "contact us",
+            "subtitle": "",
+            "text": "<p>We would love to hear from you!</p><p><a href=\"mailto:info@leprunier.com\" title=\"mailto:info@leprunier.com\">info@leprunier.com</a></p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_4wijNQ": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Question.svg",
+            "title": "check our faqs",
+            "subtitle": "",
+            "text": "<p>Visit our FAQ for common questions.</p><p><a href=\"/pages/faqs\" title=\"/pages/faqs\">faqs</a></p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_Y7iMrM": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Star.svg",
+            "title": "Shop Our Best Sellers",
+            "subtitle": "",
+            "text": "<p>Explore our top-rated products.</p><p><a href=\"/collections/bestsellers\" title=\"Bestsellers\">Shop Now</a></p>",
+            "button": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_mEmWWN",
+        "item_4wijNQ",
+        "item_Y7iMrM"
+      ],
+      "custom_css": [
+        ".title {font-family: var(--body-font-family); font-size: 0.75em; text-transform: uppercase; font-weight: 500;}",
+        "p a {text-transform: uppercase; font-weight: 500;}"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "title": "",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "card_expandable": false,
+        "cards_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "card_text_align": "left",
+        "card_title_size": 5,
+        "title_at_top": false,
+        "card_text_size": 4,
+        "cta_style": "btn",
+        "cta_size": "normal",
+        "cta_spacing": 0,
+        "card_border_radius": 0,
+        "card_border": false,
+        "card_padding_desktop": 10,
+        "card_padding_mobile": 10,
+        "image_position": "left",
+        "image_height": "auto",
+        "image_width": 7,
+        "image_offset": 0,
+        "image_border_radius": 0,
+        "image_padding": true,
+        "image_border": false,
+        "image_shadow": false,
+        "items_per_view_desktop": 3,
+        "items_per_view_tablet": 3,
+        "items_per_view_mobile": 1,
+        "show_dots": true,
+        "show_arrows": true,
+        "arrows_position": "top",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "grid",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 250,
+        "text_align": "left",
+        "section_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "content_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "404",
+    "search_main",
+    "image_text_daBAMk",
+    "17395792144ff0fc3b",
+    "info_cards_UnEtna"
+  ]
+}

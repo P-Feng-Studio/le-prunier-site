@@ -1,0 +1,934 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page_hero": {
+      "type": "page_hero",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "title": "[Page Title]",
+            "title_size": 0
+          }
+        },
+        "richtext_iz4zwF": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>Preserving the planet for future generations through eco-friendly farming, zero-waste practices, and conscious beauty.</p>",
+            "text_style": "normal",
+            "text_size": 2
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "richtext_iz4zwF"
+      ],
+      "disabled": true,
+      "settings": {
+        "show_image": true,
+        "image": "shopify://shop_images/1_desktop_73f63ef5-0402-411b-9ddb-d7ac8778e764.jpg",
+        "image_mobile": "shopify://shop_images/1_mobile_a62b624d-de0f-4873-8476-0f58ec4f418c.jpg",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_height_mobile": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "text_width": 30,
+        "text_position": "start",
+        "text_align": "left",
+        "text_width_mobile": 30,
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "background_image_desktop": true,
+        "background_image_mobile": true,
+        "text_color": "#ffffff",
+        "tint_type": "full",
+        "tint_color": "#000000",
+        "tint_opacity": 20,
+        "tint_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "center",
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "page_main": {
+      "type": "page_main",
+      "disabled": true,
+      "settings": {
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 100,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": false,
+        "content_vertical_alignment": "start",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 0,
+        "text_padding_mobile": 0,
+        "section_padding_top": 100,
+        "section_padding_bottom": 100
+      }
+    },
+    "image_text_tzQi9k": {
+      "type": "image_text",
+      "blocks": {
+        "content_title_GmcEcd": {
+          "type": "content_title",
+          "settings": {
+            "title": "Discover The <br> Power of Plum[r]",
+            "is_h1": true,
+            "title_size": 1
+          }
+        },
+        "content_text_3NT4cE": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>Learn more about nature's secret to radiant and youthful skin. Packed with antioxidants, essential fatty acids, and vitamins, dried plums are the key ingredient behind our skincare working to restore your  natural glow while defending against environmental damage. </p>",
+            "text_style": "normal",
+            "text_size": 4
+          }
+        }
+      },
+      "block_order": [
+        "content_title_GmcEcd",
+        "content_text_3NT4cE"
+      ],
+      "custom_css": [
+        "@media (min-width: 66em) {.richtext-wrap .title {margin-bottom: 1em; } .richtext-wrap .text p {margin-bottom: 3em; }}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_1",
+        "image": "shopify://shop_images/Plums-Section-1.jpg",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "scheme-1",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "image_text_6KrGUd": {
+      "type": "image_text",
+      "blocks": {
+        "content_title_p34nfA": {
+          "type": "content_title",
+          "settings": {
+            "title": "The Ultimate Superfood",
+            "is_h1": false,
+            "title_size": 1
+          }
+        },
+        "content_text_gqhfcp": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>Dried plums are rich in antioxidants and vitamins which help protect the skin from free radical damage, reducing the appearance of fine lines and promoting a more youthful complexion. Our Plum Beauty Oil is deeply hydrating thanks to its high content of essential fatty acids which helps lock in moisture and maintain skin’s natural barrier. </p><p><br/>Additionally, dried plums are known for their nourishing properties helping to soothe irritated skin while promoting an even and glowing skin tone. Whether used to combat dryness, enhance elasticity, or protect against environmental stressors, our proprietary blend of Plum Beauty Oil is a powerful and natural ingredient that leaves your skin feeling nourished, soft, and radiant.</p>",
+            "text_style": "normal",
+            "text_size": 4
+          }
+        }
+      },
+      "block_order": [
+        "content_title_p34nfA",
+        "content_text_gqhfcp"
+      ],
+      "custom_css": [
+        ".richtext-wrap .title {margin-bottom: 1em;}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_1",
+        "image": "shopify://shop_images/Plums-Section-2.jpg",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "image_position": "normal",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "info_cards_QjJgiJ": {
+      "type": "info_cards",
+      "blocks": {
+        "item_VmcDAa": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Checkmark.svg",
+            "title": "HEART HEALTH",
+            "subtitle": "",
+            "text": "<p>Soluble fiber, including pectin, have been shown to decrease blood cholesterol levels.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_eWHVp3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Checkmark.svg",
+            "title": "IMPROVED DIGESTION",
+            "subtitle": "",
+            "text": "<p>A single serving (4 to 5 dried plums) has 3 grams of fiber, to help you maintain good digestive health.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_Lyjpnj": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Checkmark.svg",
+            "title": "BONE HEALTH",
+            "subtitle": "",
+            "text": "<p>Dried plums can reverse bone loss and preserve bone structure, reducing the risk of osteoporotic fracture.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_t7r6Xt": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Checkmark.svg",
+            "title": "REDUCE THE RISK OF COLON CANCER",
+            "subtitle": "",
+            "text": "<p>Dried plums are able to beneficially alter the colonic environment directly, or through their effect on the metabolism of the microbiota present there. </p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_a8xnWG": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Checkmark.svg",
+            "title": "DIABETES",
+            "subtitle": "",
+            "text": "<p>Dried Plums have bioactive compounds that can potentially fight-off obesity-related diabetes and cardiovascular disease.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_Kn4Mp9": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Checkmark.svg",
+            "title": "CHOLESTEROL MANAGEMENT",
+            "subtitle": "",
+            "text": "<p>Fiber and other compounds in dried plums can help maintain healthy cholesterol levels.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_gXJ6U7": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Checkmark.svg",
+            "title": "TASTY NUTRITION",
+            "subtitle": "",
+            "text": "<p>Dried plums are a nutrition powerhouse that includes B vitamins, potassium, magnesium and boron.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_wHErBf": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Checkmark.svg",
+            "title": "ANTIOXIDANTS",
+            "subtitle": "",
+            "text": "<p>Dried plums have phenolic compounds that promote good health.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_6UMHWU": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Checkmark.svg",
+            "title": "BLOOD SUGAR CONTROL",
+            "subtitle": "",
+            "text": "<p>Dried plums can help maintain healthy blood sugar levels. </p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_BCYAzX": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Checkmark.svg",
+            "title": "A PERFECT FIT FOR HEALTHFUL DIETS",
+            "subtitle": "",
+            "text": "<p>Dried plums promote satiety and have only 100 calories per serving (4 to 5 dried plums)</p>",
+            "button": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_VmcDAa",
+        "item_eWHVp3",
+        "item_Lyjpnj",
+        "item_t7r6Xt",
+        "item_a8xnWG",
+        "item_Kn4Mp9",
+        "item_gXJ6U7",
+        "item_wHErBf",
+        "item_6UMHWU",
+        "item_BCYAzX"
+      ],
+      "custom_css": [
+        ".custom-card .title {font-family: var(--heading-font); font-weight: 500;}",
+        ".richtext-wrap .title {margin-bottom: 1em;}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "press_section",
+        "eyebrow": "",
+        "title": "Bioactive Beauty in Every Bite",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "",
+        "text_size": 4,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "card_expandable": false,
+        "cards_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "card_text_align": "left",
+        "card_title_size": 6,
+        "title_at_top": false,
+        "card_text_size": 4,
+        "cta_style": "btn",
+        "cta_size": "normal",
+        "cta_spacing": 0,
+        "card_border_radius": 0,
+        "card_border": false,
+        "card_padding_desktop": 10,
+        "card_padding_mobile": 10,
+        "image_position": "left",
+        "image_height": "auto",
+        "image_width": 8,
+        "image_offset": 0,
+        "image_border_radius": 0,
+        "image_padding": true,
+        "image_border": false,
+        "image_shadow": false,
+        "enable_custom_items": false,
+        "items_per_view_desktop": 5,
+        "items_per_view_tablet": 5,
+        "items_per_view_mobile": 2,
+        "show_dots": false,
+        "show_arrows": false,
+        "arrows_position": "top",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "grid",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "content_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "image_text_multi_4jdAxM": {
+      "type": "image_text_multi",
+      "blocks": {
+        "tab_content_VwaMWQ": {
+          "type": "tab_content",
+          "disabled": true,
+          "repeater": "{{ product.metafields.custom.ingredients_tabs.value }}",
+          "settings": {
+            "title": "{{ block.repeater.tab.value }}",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "{{ block.repeater.text | metafield_tag }}",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "{{ block.repeater.image.value }}",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        },
+        "tab_content_3zMpgY": {
+          "type": "tab_content",
+          "settings": {
+            "title": "PLUM SUPERFRUIT COMPLEX®",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p>Our patented leading active ingredient, exclusive to Le Prunier, sinks into the skin and defends against environmental stressors. Plumscreen® is the first and only SPF 30+ to utilize the all-natural Power Of Plum® by way of our patented Plum Superfruit Complex® to provide clinically demonstrated skin benefits.</p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Plums-Section-4.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        },
+        "tab_content_pwJBn3": {
+          "type": "tab_content",
+          "settings": {
+            "title": "MIDNIGHT MUIR®",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p>A rare, patented plum extract rich in Vitamins A, C, & E, and Niacin (B3), inspired by the Muir Beauty plum varietal on our family farm. This powerhouse works to help visibly decrease redness, dryness and hyperpigmentation while fighting free radicals and improving skin elasticity. Our optimized extraction process ensures bioactives are retained and is proudly 18x more powerful than standard plum extract containing Vitamin A.</p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Plums-Section-4.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        },
+        "tab_content_cwpBhK": {
+          "type": "tab_content",
+          "settings": {
+            "title": "PLUM BEAUTY OIL",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p>Our heroic ingredient, rich in antioxidants, vitamins, and omega fatty acids imparts our cult-favorite, delicate marzipan scent. A natural powerhouse clinically proven to protect the skin from environmental stressors while improving skin elasticity and enhancing radiance.</p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Plums-Section-4.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        },
+        "tab_content_JDqDNM": {
+          "type": "tab_content",
+          "disabled": true,
+          "settings": {
+            "title": "ERAGROSTIS TEF EXTRACT",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p>With its ability to improve collagen production after only 72 hours, this powerful extract promotes skin rejuvenation, reducing the appearance of neck lines and firming the look of skin.</p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Plums-Section-4.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        },
+        "tab_content_qGbbVY": {
+          "type": "tab_content",
+          "disabled": true,
+          "settings": {
+            "title": "ZONARIA TOURNEFORTII EXTRACT",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p>A hand-harvested seaweed from the pristine clear waters of the Azorean sea. This reef-safe ingredient hydrates skin while helping defend against environmental pollutants that can cause wrinkles and hyperpigmentation.</p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Plums-Section-4.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        }
+      },
+      "block_order": [
+        "tab_content_VwaMWQ",
+        "tab_content_3zMpgY",
+        "tab_content_pwJBn3",
+        "tab_content_cwpBhK",
+        "tab_content_JDqDNM",
+        "tab_content_qGbbVY"
+      ],
+      "custom_css": [
+        "strong {font-weight: 500;}",
+        ".tabs-outer {margin: 5rem 0 6.5rem;}",
+        "@media (max-width: 66em) {h2 {font-size: 4rem; } .tabs-outer {margin: 1rem 0 2rem; } .image-text {padding-bottom: 2rem; }}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_tabs_1",
+        "tab_style": "v3",
+        "tabs_one_line_desktop": false,
+        "tabs_one_line_mobile": false,
+        "eyebrow_image": "shopify://shop_images/Sustainability-Stamp-White_1.svg",
+        "eyebrow": "",
+        "title": "Our Signature Ingredients",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "",
+        "text_size": 4,
+        "button": "",
+        "link": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "video_orientation": "landscape",
+        "image_padding": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 90,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0,
+        "custom_class": ""
+      }
+    },
+    "image_text_multi_RMiiMi": {
+      "type": "image_text_multi",
+      "blocks": {
+        "tab_content_YwJnKC": {
+          "type": "tab_content",
+          "source": "{{ metaobjects.image_tab_content[\"test-entry\"] }}",
+          "settings": {
+            "title": "{{ metaobjects.image_tab_content[\"test-entry\"].tab.value }}",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "",
+            "table_1": "<p>{{ metaobjects.image_tab_content[\"test-entry\"].text | metafield_tag }}</p>",
+            "button": "",
+            "link": "",
+            "image": "{{ metaobjects.image_tab_content[\"test-entry\"].image.value }}",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        },
+        "tab_content_VPeqRd": {
+          "type": "tab_content",
+          "source": "{{ metaobjects.image_tab_content[\"community-results\"] }}",
+          "settings": {
+            "title": "{{ metaobjects.image_tab_content[\"community-results\"].tab.value }}",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "",
+            "table_1": "{{ metaobjects.image_tab_content[\"community-results\"].text | metafield_tag }}",
+            "button": "",
+            "link": "",
+            "image": "{{ metaobjects.image_tab_content[\"community-results\"].image.value }}",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        }
+      },
+      "block_order": [
+        "tab_content_YwJnKC",
+        "tab_content_VPeqRd"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_tabs_1",
+        "tab_style": "v3",
+        "tabs_one_line_desktop": false,
+        "tabs_one_line_mobile": false,
+        "eyebrow": "",
+        "title": "",
+        "is_h1": false,
+        "title_size": 2,
+        "text": "",
+        "text_size": 4,
+        "button": "",
+        "link": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "column-reverse",
+        "image_width": 60,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "video_orientation": "landscape",
+        "image_padding": false,
+        "text_width": 35,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": false,
+        "content_vertical_alignment": "start",
+        "column_gap": true,
+        "text_overlaps_media": false,
+        "text_padding": 0,
+        "text_padding_mobile": 30,
+        "section_padding_top": 100,
+        "section_padding_bottom": 100,
+        "custom_class": "clinical-studies"
+      }
+    },
+    "info_cards_bmeDN6": {
+      "type": "info_cards",
+      "blocks": {
+        "item_MLTzdn": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Plums-Section-5-1.jpg",
+            "title": "NATURAL ANTIOXIDANT",
+            "subtitle": "",
+            "text": "<p>Potent antioxidants protect the skin from environmental stressors like pollution and UV exposure, helping to preserve skin’s natural radiance.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_qR4BrF": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Plum-Section-UPDATE.png",
+            "title": "SKIN NOURISHMENT",
+            "subtitle": "",
+            "text": "<p>Plum Beauty Oil also deeply nourishes and hydrates, improving skin elasticity leaving it soft, smooth, and plump.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_KKVeVP": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Plums-Section-5-3.jpg",
+            "title": "GLOWING RESULTS",
+            "subtitle": "",
+            "text": "<p>When used regularly, helps to fortify the skin’s barrier and calms irritation, making it the ultimate skincare.</p>",
+            "button": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_MLTzdn",
+        "item_qR4BrF",
+        "item_KKVeVP"
+      ],
+      "custom_css": [
+        ".custom-card .title {margin: 0; font-family: var(--heading-font); font-size: 0.875em; font-weight: 500;}",
+        ".custom-card .text {font-size: 0.875em; font-weight: 400;}",
+        "@media (max-width: 66em) {.custom-card .image-container .img {padding-top: 100%; }}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "press_section",
+        "eyebrow": "",
+        "title": "The Ultimate Beauty Booster",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "<p>Plums are a powerful antioxidant booster that revitalizes your skin with every drop.</p>",
+        "text_size": 4,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "card_expandable": false,
+        "cards_color_scheme": "scheme-1",
+        "card_text_align": "left",
+        "card_title_size": 5,
+        "title_at_top": false,
+        "card_text_size": 3,
+        "cta_style": "btn",
+        "cta_size": "normal",
+        "cta_spacing": 0,
+        "card_border_radius": 0,
+        "card_border": false,
+        "card_padding_desktop": 10,
+        "card_padding_mobile": 10,
+        "image_position": "top",
+        "image_height": "auto",
+        "image_width": 100,
+        "image_offset": 0,
+        "image_border_radius": 0,
+        "image_padding": true,
+        "image_border": false,
+        "image_shadow": false,
+        "enable_custom_items": false,
+        "items_per_view_desktop": 3,
+        "items_per_view_tablet": 2.4,
+        "items_per_view_mobile": 1.4,
+        "show_dots": false,
+        "show_arrows": false,
+        "arrows_position": "top",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "carousel_width": "container",
+        "carousel_width_mobile": "left",
+        "full_width": true,
+        "head_position": "left",
+        "head_width": 25,
+        "layout": "carousel",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "featured_products_m6RFYd": {
+      "type": "featured_products",
+      "settings": {
+        "collection": "bestsellers",
+        "collection_handle": "",
+        "custom_products": [],
+        "eyebrow": "",
+        "title": "Shop Best Sellers",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "Shop All",
+        "link": "shopify://collections/bestsellers",
+        "button_style": "btn v2",
+        "button_position": "bottom_mobile",
+        "items_per_view_desktop": 4,
+        "items_per_view_tablet": 4,
+        "items_per_view_mobile": 2,
+        "product_limit": 4,
+        "show_dots": false,
+        "show_arrows": true,
+        "arrows_position": "sides",
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "grid",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "cards_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "accordion_XWEWAp": {
+      "type": "accordion",
+      "blocks": {
+        "item_kViLYY": {
+          "type": "item",
+          "settings": {
+            "title": "What does Le Prunier mean?",
+            "content": "<p>Le Prunier means the “the plum tree” in French. It's pronounced \"le-prune-yay\".</p>"
+          }
+        },
+        "item_rjbDmW": {
+          "type": "item",
+          "settings": {
+            "title": "Where is Le Prunier made?",
+            "content": "<p>Our award-winning Plum Beauty Oil is grown, harvested and cold-pressed on our 4th generation family farm in Sutter County, California. This farm was founded in 1916 by our great-grandfather and operates today as the world’s largest organic grower and producer of plums. We are so proud to be continuing the family tradition with clean beauty!</p>"
+          }
+        },
+        "item_aVxn3p": {
+          "type": "item",
+          "settings": {
+            "title": "How is Le Prunier environmentally-sound, clean beauty?",
+            "content": "<p>Le Prunier is 100% <a href=\"/pages/sustainability\" title=\"Sustainability\">sustainable</a>. Our Plum Beauty Oil is created by cold-pressing upcycled plum kernels, which were previously a waste product on the farm. The remaining flesh of the fruit is then used to create juice, dried fruit, baby food, etc., so nothing goes to waste. Our farm has been 100% powered by solar for the last ten years and we’ve been committed to organic farming for over 30 years. From start to finish, Le Prunier products remain all natural, ethical, and eco-friendly</p>"
+          }
+        },
+        "item_d4LL4k": {
+          "type": "item",
+          "settings": {
+            "title": "Is Le Prunier USDA Certified Organic?",
+            "content": "<p>Yes, Le Prunier is 100% Certified Organic. </p>"
+          }
+        },
+        "item_WUgKyp": {
+          "type": "item",
+          "settings": {
+            "title": "Do all Le Prunier products smell like Plum Beauty Oil?",
+            "content": "<p>While our other products smell of our signature subtle marzipan, our Plum Beauty Oil is a single ingredient and smells the most potent of the entire line due to the additional ingredients. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_kViLYY",
+        "item_rjbDmW",
+        "item_aVxn3p",
+        "item_d4LL4k",
+        "item_WUgKyp"
+      ],
+      "custom_css": [
+        ".richtext-wrap .title {margin-bottom: 2em;}",
+        "util-accordion .accordion-title {font-size: 1.125em; font-weight: 400;}"
+      ],
+      "settings": {
+        "category_dropdown": false,
+        "expand_multiple": false,
+        "expand_first": false,
+        "eyebrow": "",
+        "title": "FAQs",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "",
+        "text_size": 4,
+        "button": "",
+        "link": "",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "scheme-cf1a57c9-bf93-4975-9047-a63a606eb8a5",
+        "content_color_scheme": "scheme-cf1a57c9-bf93-4975-9047-a63a606eb8a5",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 100,
+        "text_position": "center",
+        "text_align": "left",
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "content_vertical_alignment": "center",
+        "full_width": true,
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "1738678937ea7549d0": {
+      "type": "apps",
+      "blocks": {
+        "instafeed_app_block_UH6TfX": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "Follow Us",
+            "title_color": "#000000",
+            "title_size_v2": 0,
+            "alignment": "left",
+            "instafeed_margin_top": 0,
+            "instafeed_margin_bottom": 0,
+            "instafeed_margin_sides": 0,
+            "show_instagram_link": false,
+            "link_alignment": "left",
+            "link_color": "#000000",
+            "background_color": "#ffffff",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_UH6TfX"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "page_hero",
+    "page_main",
+    "image_text_tzQi9k",
+    "image_text_6KrGUd",
+    "info_cards_QjJgiJ",
+    "image_text_multi_4jdAxM",
+    "image_text_multi_RMiiMi",
+    "info_cards_bmeDN6",
+    "featured_products_m6RFYd",
+    "accordion_XWEWAp",
+    "1738678937ea7549d0"
+  ]
+}

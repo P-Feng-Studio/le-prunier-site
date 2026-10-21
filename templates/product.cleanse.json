@@ -1,0 +1,1210 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "product_main": {
+      "type": "product_main",
+      "blocks": {
+        "breadcrumb": {
+          "type": "breadcrumb",
+          "disabled": true,
+          "settings": {
+            "placement": "outside",
+            "color_scheme": "",
+            "text_align": "start",
+            "over_first_section": false,
+            "padding_top": 1.5,
+            "padding_bottom": 1.5,
+            "border_bottom": false,
+            "color_scheme_mobile": "",
+            "text_align_mobile": "start",
+            "hide_mobile": false,
+            "over_first_section_mobile": false,
+            "padding_top_mobile": 1,
+            "padding_bottom_mobile": 1,
+            "border_top_mobile": false,
+            "border_bottom_mobile": false
+          }
+        },
+        "okendo_star_rating_7M8NzY": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "custom_badges": {
+          "type": "custom_badges",
+          "disabled": true,
+          "settings": {
+            "alignment": "direction-row",
+            "top_position": 0
+          }
+        },
+        "vendor_type": {
+          "type": "vendor_type",
+          "disabled": true,
+          "settings": {
+            "vendor": false,
+            "type": true,
+            "margin_bottom": 1
+          }
+        },
+        "richtext_mAVHbG": {
+          "type": "richtext",
+          "settings": {
+            "text": "{{ product.metafields.custom.eyebrow | metafield_tag }}",
+            "color_scheme": "scheme-1",
+            "text_size": 4,
+            "margin_bottom": 0.5,
+            "border_radius": 0,
+            "border": false
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "margin_bottom": 1.5
+          }
+        },
+        "flair_product_badges_j7r7hD": {
+          "type": "shopify://apps/flair/blocks/product-badges/51d5ae10-f90f-4540-9ec6-f09f14107bf4",
+          "settings": {
+            "heading": "Flair badges",
+            "layout": "",
+            "product": "{{section.settings.featured_product}}"
+          }
+        },
+        "price": {
+          "type": "price",
+          "disabled": true,
+          "settings": {
+            "badges": true,
+            "payment_terms": false,
+            "margin_bottom": 3
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "text_size": 4,
+            "color_scheme": "",
+            "trunc_value": 30,
+            "margin_bottom": 2,
+            "border_radius": 0,
+            "border": false
+          }
+        },
+        "variants": {
+          "type": "variants",
+          "settings": {
+            "color_scheme": "",
+            "margin_bottom": 3,
+            "border_radius": 0,
+            "border": false
+          }
+        },
+        "stay_ai_subscription_buy_box_extended_cgXgYi": {
+          "type": "shopify://apps/stay-ai-subscription/blocks/buy-box-extended/896a3134-375a-4df4-8274-d37b95eafdee",
+          "disabled": true,
+          "settings": {
+            "product_form_id": ".main-product-info add-to-cart-form form[action*='/cart/add']",
+            "one_time_purchase_label": "One-Time Purchase",
+            "subscription_label": "Subscribe & Save",
+            "subscription_tag": "",
+            "subscription_details_type": "one-line",
+            "subscription_details": "<ul><li>Recurring savings on each order</li><li>Free shipping in the US</li><li>Cancel / pause anytime</li></ul>",
+            "icon_path_1": "",
+            "icon_path_2": "",
+            "icon_path_3": "",
+            "default_to_subscription": false,
+            "subscription_label_first": false,
+            "compare_at_price_first": true,
+            "widget_layout": "standard",
+            "include_custom_font": false,
+            "font_family": "work_sans_n6",
+            "text_color": "#000000",
+            "font_size": 15,
+            "border_color": "#e0e0e0",
+            "bg_color": "#fff",
+            "selected_bg_color": "#ffffff",
+            "selected_text_color": "#121212",
+            "accent_color": "#121212",
+            "border_width": 1,
+            "border_radius": 0,
+            "css_code": ".stayai-subscriptions {margin-top:-20px;}"
+          }
+        },
+        "selling_plans_ebF9iE": {
+          "type": "selling_plans",
+          "settings": {
+            "recharge": false,
+            "color_scheme": "scheme-1",
+            "margin_bottom": 3,
+            "border_radius": 0,
+            "border": true
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "buy_now": false,
+            "margin_bottom": 1.5
+          }
+        },
+        "afterpay_on_site_messaging_payments_messaging_wY3jFP": {
+          "type": "shopify://apps/afterpay-on-site-messaging/blocks/payments-messaging/f45a5524-d177-4475-bf59-281efd2215a8",
+          "settings": {
+            "text_align": "left",
+            "margin_top": 0,
+            "margin_bottom": 8,
+            "color": "",
+            "size": "xs",
+            "intro_text": "or",
+            "show_interest_free": true,
+            "payment_amount_is_bold": false,
+            "show_with": true,
+            "logo_type": "lockup",
+            "logo_theme": "black",
+            "modal_link_style": "circled-info-icon",
+            "modal_theme": "white",
+            "breakpoint": 749,
+            "text_align_mobile": "inherit",
+            "margin_top_mobile": 0,
+            "margin_bottom_mobile": 4,
+            "show_lower_limit": true,
+            "show_upper_limit": true,
+            "show_if_outside_limits": true,
+            "product": "{{product}}"
+          }
+        },
+        "richtext_hK8kmx": {
+          "type": "richtext",
+          "disabled": true,
+          "settings": {
+            "text": "<p><strong>FREE STANDARD SHIPPING</strong> & Returns on all U.S. orders</p>",
+            "color_scheme": "scheme-1",
+            "text_size": 4,
+            "margin_bottom": 4,
+            "border_radius": 0,
+            "border": false
+          }
+        },
+        "benefits_Xqp3PC": {
+          "type": "benefits",
+          "settings": {
+            "title": "KEY BENEFITS",
+            "margin_bottom": 4
+          }
+        },
+        "richtext_EbVJc3": {
+          "type": "richtext",
+          "settings": {
+            "text": "{{ product.metafields.custom.aditional_information | metafield_tag }}",
+            "color_scheme": "scheme-1",
+            "text_size": 4,
+            "margin_bottom": 4,
+            "border_radius": 0,
+            "border": false
+          }
+        },
+        "enhanced_description": {
+          "type": "enhanced_description",
+          "settings": {
+            "color_scheme": "",
+            "margin_bottom": 4,
+            "border_radius": 0,
+            "border": false,
+            "description_layout": "accordions",
+            "tab_style": "v1",
+            "accordions_expand_multiple": true,
+            "accordions_first_expanded": false
+          }
+        },
+        "separator": {
+          "type": "separator",
+          "disabled": true,
+          "settings": {
+            "border": true,
+            "margin_bottom": 3
+          }
+        },
+        "share": {
+          "type": "share",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "",
+            "margin_bottom": 3,
+            "border_radius": 0,
+            "border": false
+          }
+        },
+        "cross_sell_yfb4tf": {
+          "type": "cross_sell",
+          "settings": {
+            "title": "PAIR WITH",
+            "margin_bottom": 4.5
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumb",
+        "okendo_star_rating_7M8NzY",
+        "custom_badges",
+        "vendor_type",
+        "richtext_mAVHbG",
+        "title",
+        "flair_product_badges_j7r7hD",
+        "price",
+        "description",
+        "variants",
+        "stay_ai_subscription_buy_box_extended_cgXgYi",
+        "selling_plans_ebF9iE",
+        "button",
+        "afterpay_on_site_messaging_payments_messaging_wY3jFP",
+        "richtext_hK8kmx",
+        "benefits_Xqp3PC",
+        "richtext_EbVJc3",
+        "enhanced_description",
+        "separator",
+        "share",
+        "cross_sell_yfb4tf"
+      ],
+      "custom_css": [
+        ".main-description img {max-width: 70%;}",
+        ".main-description .generations-img {max-width: 18.929em;}"
+      ],
+      "settings": {
+        "featured_product": "",
+        "color_scheme": "",
+        "main_gallery_width": 50,
+        "desktop_gallery": "carousel_vertical",
+        "mobile_gallery": "dots",
+        "main_gallery_border_radius": 0,
+        "thumbnails_border_radius": 0,
+        "sticky_panel": "slide",
+        "sticky_panel_above_footer": true,
+        "section_padding_top": 100,
+        "section_padding_bottom": 0,
+        "section_padding_top_mobile": 30,
+        "section_padding_bottom_mobile": 0
+      }
+    },
+    "product_enhanced_description": {
+      "type": "product_enhanced_description",
+      "blocks": {
+        "default_content": {
+          "type": "default_content",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "default_content"
+      ],
+      "disabled": true,
+      "settings": {
+        "description_layout": "tabs",
+        "description_layout_mobile": "accordions",
+        "tab_style": "v2",
+        "accordions_expand_multiple": true,
+        "accordions_first_expanded": true,
+        "eyebrow": "",
+        "title": "",
+        "is_h1": false,
+        "title_size": 2,
+        "text": "",
+        "text_size": 4,
+        "text_width": 40,
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "info_cards_xF4bPR": {
+      "type": "info_cards",
+      "blocks": {
+        "item_MjcB4P": {
+          "type": "item",
+          "repeater": "{{ product.metafields.custom.press_section.value }}",
+          "settings": {
+            "image": "{{ block.repeater.image.value }}",
+            "title": "",
+            "subtitle": "",
+            "text": "<p>{{ block.repeater.description | metafield_tag }}</p>",
+            "button": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_MjcB4P"
+      ],
+      "custom_css": [
+        ".img {background-size: contain; padding-top: 25%;}",
+        ".custom-card .info {font-family: var(--heading-font-family);}",
+        "@media (max-width: 33em) {.image-container {width: 50%; }}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": true,
+        "metafield_key": "press_section",
+        "eyebrow": "",
+        "title": "",
+        "is_h1": false,
+        "title_size": 4,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "card_expandable": false,
+        "cards_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "card_text_align": "center",
+        "card_title_size": 5,
+        "title_at_top": false,
+        "card_text_size": 2,
+        "cta_style": "btn",
+        "cta_size": "normal",
+        "cta_spacing": 0,
+        "card_border_radius": 0,
+        "card_border": false,
+        "card_padding_desktop": 5,
+        "card_padding_mobile": 5,
+        "image_position": "top",
+        "image_height": "1.0",
+        "image_width": 30,
+        "image_offset": 0,
+        "image_border_radius": 0,
+        "image_padding": true,
+        "image_border": false,
+        "image_shadow": false,
+        "enable_custom_items": true,
+        "items_per_view_desktop": 3,
+        "items_per_view_tablet": 2,
+        "items_per_view_mobile": 1,
+        "show_dots": true,
+        "show_arrows": true,
+        "arrows_position": "top",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "carousel",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "center",
+        "section_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "content_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "border_radius": 0,
+        "text_padding": 60,
+        "text_padding_mobile": 60,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "recommended_products": {
+      "type": "recommended_products",
+      "disabled": true,
+      "settings": {
+        "custom_products": [],
+        "recommendation_intent": "related",
+        "eyebrow": "",
+        "title": "You may also like",
+        "is_h1": false,
+        "title_size": 2,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "items_per_view_desktop": 4,
+        "items_per_view_tablet": 2.4,
+        "items_per_view_mobile": 1.4,
+        "show_dots": true,
+        "show_arrows": true,
+        "arrows_position": "top",
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "carousel",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "cards_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "recently_viewed": {
+      "type": "recently_viewed",
+      "disabled": true,
+      "settings": {
+        "rv_mode": "display_record",
+        "eyebrow": "",
+        "title": "Recently Viewed",
+        "title_size": 2,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "items_per_view_desktop": 4,
+        "items_per_view_tablet": 2.4,
+        "items_per_view_mobile": 1.4,
+        "show_dots": true,
+        "show_arrows": true,
+        "arrows_position": "top",
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "carousel",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "cards_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "image_text_multi_RMiiMi": {
+      "type": "image_text_multi",
+      "blocks": {
+        "tab_content_YwJnKC": {
+          "type": "tab_content",
+          "repeater": "{{ product.metafields.custom.studies_tabs.value }}",
+          "settings": {
+            "title": "{{ block.repeater.tab.value }}",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "",
+            "table_1": "{{ block.repeater.text | metafield_tag }}",
+            "button": "",
+            "link": "",
+            "image": "{{ block.repeater.image.value }}",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        }
+      },
+      "block_order": [
+        "tab_content_YwJnKC"
+      ],
+      "custom_css": [
+        ".util-tab,.tabs-outer {display: none;}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_tabs_1",
+        "tab_style": "v3",
+        "tabs_one_line_desktop": false,
+        "tabs_one_line_mobile": false,
+        "eyebrow": "",
+        "title": "Clinical Studies",
+        "is_h1": false,
+        "title_size": 2,
+        "text": "",
+        "text_size": 4,
+        "button": "",
+        "link": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 58,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "video_orientation": "landscape",
+        "image_padding": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": false,
+        "content_vertical_alignment": "start",
+        "column_gap": true,
+        "text_overlaps_media": false,
+        "text_padding": 50,
+        "text_padding_mobile": 50,
+        "section_padding_top": 20,
+        "section_padding_bottom": 20,
+        "custom_class": "clinical-studies"
+      }
+    },
+    "image_text_multi_4jdAxM": {
+      "type": "image_text_multi",
+      "blocks": {
+        "tab_content_VwaMWQ": {
+          "type": "tab_content",
+          "repeater": "{{ product.metafields.custom.image_text_tabs_1.value }}",
+          "settings": {
+            "title": "{{ block.repeater.tab.value }}",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "{{ block.repeater.text | metafield_tag }}",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "{{ block.repeater.image.value }}",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        }
+      },
+      "block_order": [
+        "tab_content_VwaMWQ"
+      ],
+      "custom_css": [
+        "strong {font-weight: 500;}",
+        ".tabs-outer {margin: 5rem 0 6.5rem;}",
+        "@media (max-width: 66em) {h2 {font-size: 4rem; } .tabs-outer {margin: 1rem 0 2rem; } .image-text {padding-bottom: 2rem; }}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": true,
+        "metafield_key": "image_text_tabs_1",
+        "tab_style": "v3",
+        "tabs_one_line_desktop": false,
+        "tabs_one_line_mobile": false,
+        "eyebrow": "",
+        "title": "{{ product.metafields.custom.image_text_tabs_1_title.value }}",
+        "is_h1": false,
+        "title_size": 0,
+        "text": "",
+        "text_size": 4,
+        "button": "",
+        "link": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "cover",
+        "image_border_radius": 0,
+        "video_orientation": "landscape",
+        "image_padding": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 200,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0,
+        "custom_class": ""
+      }
+    },
+    "image_text_multi_UttHqX": {
+      "type": "image_text_multi",
+      "blocks": {
+        "tab_content_6XTNhN": {
+          "type": "tab_content",
+          "repeater": "{{ product.metafields.custom.image_text_tabs_2.value }}",
+          "settings": {
+            "title": "{{ block.repeater.tab.value }}",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "{{ block.repeater.text | metafield_tag }}",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "{{ block.repeater.image.value }}",
+            "video_mp4": "{{ block.repeater.video.value }}",
+            "video_iframe": "",
+            "video_autoplay": true
+          }
+        }
+      },
+      "block_order": [
+        "tab_content_6XTNhN"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": true,
+        "metafield_key": "image_text_tabs_2",
+        "tab_style": "v3",
+        "tabs_one_line_desktop": false,
+        "tabs_one_line_mobile": false,
+        "eyebrow_image": "shopify://shop_images/Sustainability-Stamp-White_1.svg",
+        "eyebrow": "",
+        "title": "{{ product.metafields.custom.image_text_tabs_2_title.value }}",
+        "is_h1": false,
+        "title_size": 0,
+        "text": "",
+        "text_size": 4,
+        "button": "Learn More",
+        "link": "shopify://pages/why-plums",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "image_position": "normal",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "cover",
+        "image_border_radius": 0,
+        "video_orientation": "landscape",
+        "image_padding": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 70,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0,
+        "custom_class": ""
+      }
+    },
+    "image_text_multi_m84tFL": {
+      "type": "image_text_multi",
+      "blocks": {
+        "tab_content_rjTLeY": {
+          "type": "tab_content",
+          "repeater": "{{ product.metafields.custom.image_text_tabs_3.value }}",
+          "settings": {
+            "title": "{{ block.repeater.tab.value }}",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "{{ block.repeater.text | metafield_tag }}",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "{{ block.repeater.image.value }}",
+            "video_mp4": "{{ block.repeater.video.value }}",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        }
+      },
+      "block_order": [
+        "tab_content_rjTLeY"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": true,
+        "metafield_key": "image_text_tabs_3",
+        "tab_style": "v3",
+        "tabs_one_line_desktop": false,
+        "tabs_one_line_mobile": false,
+        "eyebrow_image": "shopify://shop_images/Sustainability-Stamp-White_1.svg",
+        "eyebrow": "",
+        "title": "{{ product.metafields.custom.image_text_tabs_3_title.value }}",
+        "is_h1": false,
+        "title_size": 0,
+        "text": "",
+        "text_size": 4,
+        "button": "Learn More",
+        "link": "shopify://pages/why-plums",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "cover",
+        "image_border_radius": 0,
+        "video_orientation": "landscape",
+        "image_padding": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 70,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0,
+        "custom_class": ""
+      }
+    },
+    "richtext_ethyL9": {
+      "type": "richtext",
+      "blocks": {
+        "content_title_mrtNHC": {
+          "type": "content_title",
+          "settings": {
+            "title": "",
+            "is_h1": false,
+            "title_size": 2
+          }
+        },
+        "separator_mwhGfH": {
+          "type": "separator",
+          "settings": {
+            "border": false,
+            "padding": 1,
+            "padding_mobile": 0
+          }
+        },
+        "content_image_Ueg3tX": {
+          "type": "content_image",
+          "settings": {
+            "image": "{{ product.metafields.custom.how_to_use.value.image.value }}",
+            "link": "",
+            "width": 100,
+            "width_mobile": 100,
+            "border_radius": 0,
+            "border": false,
+            "caption": "",
+            "caption_position": "bottom",
+            "caption_style": "normal",
+            "caption_size": 4,
+            "caption_spacing": 1,
+            "caption_spacing_mobile": 1
+          }
+        },
+        "content_video_Wbtkbx": {
+          "type": "content_video",
+          "disabled": true,
+          "settings": {
+            "video_mp4": "{{ product.metafields.custom.how_to_use.value.video.value }}",
+            "video_iframe": "",
+            "video_orientation": "landscape",
+            "width": 100,
+            "width_mobile": 100,
+            "border_radius": 0,
+            "border": false,
+            "caption": "",
+            "caption_style": "normal",
+            "caption_size": 4,
+            "caption_spacing": 1,
+            "caption_spacing_mobile": 1
+          }
+        },
+        "content_image_jD8F3j": {
+          "type": "content_image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/JAS-20250617-Evergreen-Product-001-horizontal_1.jpg",
+            "link": "",
+            "width": 100,
+            "width_mobile": 100,
+            "border_radius": 0,
+            "border": false,
+            "caption": "",
+            "caption_position": "bottom",
+            "caption_style": "normal",
+            "caption_size": 4,
+            "caption_spacing": 1,
+            "caption_spacing_mobile": 1
+          }
+        }
+      },
+      "block_order": [
+        "content_title_mrtNHC",
+        "separator_mwhGfH",
+        "content_image_Ueg3tX",
+        "content_video_Wbtkbx",
+        "content_image_jD8F3j"
+      ],
+      "settings": {
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "text_width": 100,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "text_padding": 30,
+        "text_padding_mobile": 0,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0,
+        "hide_pdp": true
+      }
+    },
+    "media_feed_eHPyxM": {
+      "type": "media_feed",
+      "blocks": {
+        "item_WgFgGU": {
+          "type": "item",
+          "repeater": "{{ product.metafields.custom.media_feed_content.value }}",
+          "settings": {
+            "image": "{{ block.repeater.image.value }}",
+            "video_mp4": "{{ block.repeater.video.value }}",
+            "video_iframe": "",
+            "video_autoplay": false,
+            "video_orientation": "portrait",
+            "button": "{{ block.repeater.button_label.value }}",
+            "link": "{{ block.repeater.button_url.value }}",
+            "show_cta": true
+          }
+        }
+      },
+      "block_order": [
+        "item_WgFgGU"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": true,
+        "metafield_key": "media_feed_content",
+        "eyebrow": "",
+        "title": "How To Use",
+        "is_h1": false,
+        "title_size": 3,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "cards_color_scheme": "scheme-1",
+        "card_opacity": 100,
+        "card_border_radius": 0,
+        "card_border": false,
+        "card_padding": "4",
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "items_per_view_desktop": 4,
+        "items_per_view_tablet": 2.4,
+        "items_per_view_mobile": 1.4,
+        "show_dots": false,
+        "show_arrows": true,
+        "arrows_position": "sides",
+        "carousel_width": "container",
+        "carousel_width_mobile": "left",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "carousel",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 50,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 70,
+        "text_padding_mobile": 70,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "custom_code_CcfMAy": {
+      "type": "custom_code",
+      "name": "Custom Slider",
+      "settings": {
+        "code": "<link href=\"https://brandco-main.myshopify.com/cdn/shop/t/1/assets/swiper-12.0.3.min.css\" rel=\"stylesheet\">\n<style>\n.swiper-pagination {position:relative;bottom:0;margin-top:30px;}\n.swiper-pagination-bullet-active {background:black;}\n</style>\n<div style=\"max-width:1600px;margin:60px auto;padding:0 15px;\">\n    <h2 style=\"text-align:center;margin:30px 0 60px;font-style:italic;\">4 Steps, 1 Radiant Result</h2>\n    <div class=\"swiper cleanse-slider\">\n        <div class=\"swiper-wrapper\">\n            <div class=\"swiper-slide\">\n                <img src=\"https://cdn.shopify.com/s/files/1/1729/0541/files/Plum-Cleanse-PDP-Section-3-01.jpg?v=1767383513\" width=\"\" height=\"\" alt=\"\" loading=\"lazy\">\n                <p style=\"text-transform:uppercase;margin-top:15px;\"><strong>Step 1: Cleanse</strong></p>\n                <p>Plum Cleanse™ supports barrier health and hydration, leaving the skin clean, balanced, and luminous. No double cleanse needed.</p>\n            </div>\n            <div class=\"swiper-slide\">\n                <img src=\"https://cdn.shopify.com/s/files/1/1729/0541/files/Plum-Cleanse-PDP-Section-3-02.jpg?v=1767383513\" width=\"\" height=\"\" alt=\"\" loading=\"lazy\">\n                <p style=\"text-transform:uppercase;margin-top:15px;\"><strong>Step 2: Purify</strong></p>\n                <p>Plumtox™ exfoliates with botanical plum fruit acids, helping your complexion look plumper, brighter, and healthier.</p>\n            </div>\n            <div class=\"swiper-slide\">\n                <img src=\"https://cdn.shopify.com/s/files/1/1729/0541/files/Plum-Cleanse-PDP-Section-3-03.jpg?v=1767383513\" width=\"\" height=\"\" alt=\"\" loading=\"lazy\">\n                <p style=\"text-transform:uppercase;margin-top:15px;\"><strong>Step 3: Protect</strong></p>\n                <p>Antioxidant-rich Plumscreen® shields skin and protects collagen from pollution while defending against environmental stressors.</p>\n            </div>\n            <div class=\"swiper-slide\">\n                <img src=\"https://cdn.shopify.com/s/files/1/1729/0541/files/Plum-Cleanse-PDP-Section-3-04.jpg?v=1767383513\" width=\"\" height=\"\" alt=\"\" loading=\"lazy\">\n                <p style=\"text-transform:uppercase;margin-top:15px;\"><strong>Step 4: Glow</strong></p>\n                <p>Plum Beauty Oil seals in essential moisture with a weightless, fast-absorbing formula that soothes irritation and reduces the appearance of fine lines for a youthful glow.</p>\n            </div>\n        </div>\n        <div class=\"swiper-pagination\"></div>\n    </div>\n</div>\n<script defer src=\"https://brandco-main.myshopify.com/cdn/shop/t/1/assets/swiper-12.0.3.min.js\"></script> \n<script type=\"module\">\n    const cleanseSwiper = new Swiper('.cleanse-slider', {  \n        slidesPerView: 1,\n        spaceBetween: 15,\n        breakpoints: {\n            767: {slidesPerView: 3},\n            991: {slidesPerView: 4},\n        },\n        pagination: {\n            el: '.swiper-pagination',\n        },\n    });\n</script>",
+        "section_color_scheme": "",
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "featured_products_3wDykE": {
+      "type": "featured_products",
+      "settings": {
+        "collection": "build-your-ritual",
+        "collection_handle": "",
+        "custom_products": "{{ product.metafields.custom.featured_products.value }}",
+        "eyebrow": "",
+        "title": "Build Your Ritual",
+        "is_h1": false,
+        "title_size": 2,
+        "text": "<p>Formulated to work in harmony, choose the next steps of your routine to unlock the full Power of Plum™. </p>",
+        "text_size": 4,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "header_image": "shopify://shop_images/Plum-Cleanse-PDP-Section-4-01.jpg",
+        "items_per_view_desktop": 2,
+        "items_per_view_tablet": 2,
+        "items_per_view_mobile": 2,
+        "product_limit": 6,
+        "show_dots": false,
+        "show_arrows": true,
+        "arrows_position": "sides",
+        "carousel_width": "container",
+        "carousel_width_mobile": "left",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "full_width": true,
+        "head_position": "left",
+        "head_width": 50,
+        "layout": "carousel",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "cards_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 50,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "image_text_8qiM3X": {
+      "type": "image_text",
+      "blocks": {
+        "content_title_GcgCcQ": {
+          "type": "content_title",
+          "settings": {
+            "title": "{{ product.metafields.custom.image_text_1.value.title.value }}",
+            "is_h1": false,
+            "title_size": 1
+          }
+        },
+        "separator_9nNPqp": {
+          "type": "separator",
+          "settings": {
+            "border": false,
+            "padding": 2,
+            "padding_mobile": 2
+          }
+        },
+        "content_text_rtpcHi": {
+          "type": "content_text",
+          "settings": {
+            "text": "{{ product.metafields.custom.image_text_1.value.description | metafield_tag }}",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        }
+      },
+      "block_order": [
+        "content_title_GcgCcQ",
+        "separator_9nNPqp",
+        "content_text_rtpcHi"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": true,
+        "metafield_key": "image_text_1",
+        "image": "{{ product.metafields.custom.image_text_1.value.image.value }}",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "image_text_Dfhjyw": {
+      "type": "image_text",
+      "blocks": {
+        "content_image_b3Ci94": {
+          "type": "content_image",
+          "settings": {
+            "image": "shopify://shop_images/Sustainability-Stamp-White_1.svg",
+            "link": "",
+            "width": 15,
+            "width_mobile": 30,
+            "border_radius": 0,
+            "border": false,
+            "caption": "",
+            "caption_position": "bottom",
+            "caption_style": "normal",
+            "caption_size": 4,
+            "caption_spacing": 1,
+            "caption_spacing_mobile": 1
+          }
+        },
+        "content_title_8cCxHD": {
+          "type": "content_title",
+          "settings": {
+            "title": "{{ product.metafields.custom.image_text_2.value.title.value }}",
+            "is_h1": false,
+            "title_size": 1
+          }
+        },
+        "separator_pLGPFn": {
+          "type": "separator",
+          "settings": {
+            "border": false,
+            "padding": 2,
+            "padding_mobile": 2
+          }
+        },
+        "content_text_HRp6qV": {
+          "type": "content_text",
+          "settings": {
+            "text": "{{ product.metafields.custom.image_text_2.value.description | metafield_tag }}",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        },
+        "content_button_T9ahyB": {
+          "type": "content_button",
+          "settings": {
+            "button": "{{ product.metafields.custom.image_text_2.value.button_label.value }}",
+            "link": "{{ product.metafields.custom.image_text_2.value.button_url.value }}",
+            "cta_style": "btn v2",
+            "button_2": "",
+            "link_2": "",
+            "cta_style2": "btn"
+          }
+        }
+      },
+      "block_order": [
+        "content_image_b3Ci94",
+        "content_title_8cCxHD",
+        "separator_pLGPFn",
+        "content_text_HRp6qV",
+        "content_button_T9ahyB"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": true,
+        "metafield_key": "image_text_2",
+        "image": "{{ product.metafields.custom.image_text_2.value.image.value }}",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "image_position": "normal",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "17377417892a34a5c8": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_r9yCaY": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_r9yCaY"
+      ],
+      "custom_css": [
+        ".shopify-app-block {overflow: hidden; padding-top: 4em;}"
+      ],
+      "settings": {}
+    },
+    "custom_code_YJENDd": {
+      "type": "custom_code",
+      "settings": {
+        "code": "<script>\n  window.addEventListener('load', function() {\n  var _learnq = window._learnq || [];\n  function addedToCart() {\n   fetch(`${window.location.origin}/cart.js`)\n   .then(res => res.clone().json().then(data => {\n    var cart = {\n      total_price: data.total_price/100,\n      $value: data.total_price/100,\n      total_discount: data.total_discount,\n      original_total_price: data.original_total_price/100,\n      items: data.items\n    }\n    if (item !== 'undefined') {\n      cart = Object.assign(cart, item)\n    }\n    if (klAjax) {\n       _learnq.push(['track', 'Added to Cart', cart]);\n       klAjax = false;\n      }\n   }))\n  };\n  (function (ns, fetch) {\n    ns.fetch = function() {\n      const response = fetch.apply(this, arguments);\n      response.then(res => {\n        if (`${window.location.origin}/cart/add.js`\n          .includes(res.url) && res.url !== '') {\n              addedToCart()\n        }\n      });\n      return response\n     }\n  }(window, window.fetch));\n  var klAjax = true;\n  var atcButtons = document.querySelectorAll(\"form[action*='/cart/add'] button[type='submit']\");\n  for (var i = 0; i < atcButtons.length; i++) { \n    atcButtons[i].addEventListener(\"click\", function() {\n      if (klAjax) {\n        _learnq.push(['track', 'Added to Cart', item]);\n        klAjax = false;\n      }\n    })\n  }\n  });\n</script>",
+        "section_color_scheme": "",
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "1756024413fe715d38": {
+      "type": "apps",
+      "settings": {}
+    }
+  },
+  "order": [
+    "product_main",
+    "product_enhanced_description",
+    "info_cards_xF4bPR",
+    "recommended_products",
+    "recently_viewed",
+    "image_text_multi_RMiiMi",
+    "image_text_multi_4jdAxM",
+    "image_text_multi_UttHqX",
+    "image_text_multi_m84tFL",
+    "richtext_ethyL9",
+    "media_feed_eHPyxM",
+    "custom_code_CcfMAy",
+    "featured_products_3wDykE",
+    "image_text_8qiM3X",
+    "image_text_Dfhjyw",
+    "17377417892a34a5c8",
+    "custom_code_YJENDd",
+    "1756024413fe715d38"
+  ]
+}

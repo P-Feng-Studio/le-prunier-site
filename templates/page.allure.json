@@ -1,0 +1,378 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page_hero": {
+      "type": "page_hero",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "title": "[Page Title]",
+            "title_size": 2
+          }
+        }
+      },
+      "block_order": [
+        "title"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".title {text-transform: uppercase;}"
+      ],
+      "settings": {
+        "show_image": false,
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "medium",
+        "image_height_mobile": "medium",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "text_width": 50,
+        "text_position": "center",
+        "text_align": "left",
+        "text_width_mobile": 30,
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "background_image_desktop": false,
+        "background_image_mobile": false,
+        "text_color": "#ffffff",
+        "tint_type": "box",
+        "tint_color": "#000000",
+        "tint_opacity": 20,
+        "tint_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "center",
+        "text_padding": 50,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "page_main": {
+      "type": "page_main",
+      "disabled": true,
+      "custom_css": [
+        "p strong {font-weight: 500;}",
+        "a {color: var(--scheme-body-color);}"
+      ],
+      "settings": {
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "center",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "start",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 0,
+        "text_padding_mobile": 0,
+        "section_padding_top": 0,
+        "section_padding_bottom": 100
+      }
+    },
+    "image_text_C78x8h": {
+      "type": "image_text",
+      "blocks": {
+        "content_title_qWJwHM": {
+          "type": "content_title",
+          "settings": {
+            "title": "The Cult-Favorite Oil, Now an Allure Beauty Winner",
+            "is_h1": true,
+            "title_size": 1
+          }
+        },
+        "content_text_XtwqPY": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>Plum Beauty Oil has been named an Allure Best of Beauty winner, joining an exceptional group of products recognized for their standout performance and innovation in beauty. Loved by generations of beauty devotees, this iconic formula has earned its cult status—and now, one of beauty's most coveted honors.</p>",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        }
+      },
+      "block_order": [
+        "content_title_qWJwHM",
+        "content_text_XtwqPY"
+      ],
+      "name": "Image + Text",
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_1",
+        "image": "shopify://shop_images/20260908-Allure-Winner-LandingPage-01.jpg",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "normal",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "image_text_AdQMVJ": {
+      "type": "image_text",
+      "blocks": {
+        "content_title_Xa6KWY": {
+          "type": "content_title",
+          "settings": {
+            "title": "The Cult-Favorite Oil That Started It All",
+            "is_h1": false,
+            "title_size": 1
+          }
+        },
+        "content_text_apDXHN": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>A beauty ritual rooted in the power of plum. Plum Beauty Oil is a nourishing, antioxidant-rich oil designed to leave skin feeling soft, supple, and beautifully radiant. Loved by generations of beauty devotees, this iconic formula has earned its cult status—and now, one of beauty's most coveted honors.</p>",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        }
+      },
+      "block_order": [
+        "content_title_Xa6KWY",
+        "content_text_apDXHN"
+      ],
+      "name": "Image + Text",
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_1",
+        "image": "shopify://shop_images/20260908-Allure-Winner-LandingPage-02.jpg",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "image_text_cVk8pf": {
+      "type": "image_text",
+      "blocks": {
+        "content_title_Bm4L48": {
+          "type": "content_title",
+          "settings": {
+            "title": "Nature's Powerhouse",
+            "is_h1": false,
+            "title_size": 1
+          }
+        },
+        "content_text_N7VafF": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>At the heart of the formula is plum, a naturally nutrient-rich ingredient known for its nourishing and antioxidant properties. Plum seed oil is rich in essential fatty acids and naturally occurring antioxidants, helping support soft, smooth, healthy-looking skin while giving it that signature lit-from-within glow.</p>",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        }
+      },
+      "block_order": [
+        "content_title_Bm4L48",
+        "content_text_N7VafF"
+      ],
+      "name": "Image + Text",
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_1",
+        "image": "shopify://shop_images/20260908-Allure-Winner-LandingPage-03.jpg",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "normal",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "image_text_H7QAHV": {
+      "type": "image_text",
+      "blocks": {
+        "content_title_bq6tfw": {
+          "type": "content_title",
+          "settings": {
+            "title": "From Family Orchard to Beauty Icon",
+            "is_h1": false,
+            "title_size": 1
+          }
+        },
+        "content_text_WnfxnB": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>Born from a fourth-generation family farm, Le Prunier began when the Taylor sisters uncovered the extraordinary beauty benefits of the plum. Handcrafted from fruit grown in their sun-drenched orchards, the result is a precious, powerful oil rooted in generations of sustainable farming—and reimagined through a modern lens.</p><p>Today, they continue the farm's legacy through a fourth-generation perspective—bringing together generations of agricultural knowledge with modern beauty innovation.</p>",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        },
+        "content_image_XBwqMP": {
+          "type": "content_image",
+          "settings": {
+            "image": "shopify://shop_images/Xoxo-The-Taylor-Sisters.svg",
+            "link": "",
+            "width": 33,
+            "width_mobile": 46,
+            "border_radius": 0,
+            "border": false,
+            "caption": "",
+            "caption_position": "bottom",
+            "caption_style": "normal",
+            "caption_size": 4,
+            "caption_spacing": 1,
+            "caption_spacing_mobile": 1
+          }
+        }
+      },
+      "block_order": [
+        "content_title_bq6tfw",
+        "content_text_WnfxnB",
+        "content_image_XBwqMP"
+      ],
+      "name": "Image + Text",
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_1",
+        "image": "shopify://shop_images/20260908-Allure-Winner-LandingPage-04.jpg",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "apps_tTNKqN": {
+      "type": "apps",
+      "blocks": {
+        "instafeed_app_block_kpRXeG": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "Follow Us",
+            "title_color": "#000000",
+            "title_size_v2": 0,
+            "alignment": "left",
+            "instafeed_margin_top": 0,
+            "instafeed_margin_bottom": 0,
+            "instafeed_margin_sides": 0,
+            "show_instagram_link": false,
+            "link_alignment": "left",
+            "link_color": "#000000",
+            "background_color": "#ffffff",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_kpRXeG"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "page_hero",
+    "page_main",
+    "image_text_C78x8h",
+    "image_text_AdQMVJ",
+    "image_text_cVk8pf",
+    "image_text_H7QAHV",
+    "apps_tTNKqN"
+  ]
+}

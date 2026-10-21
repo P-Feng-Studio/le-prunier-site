@@ -1,0 +1,178 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page_hero": {
+      "type": "page_hero",
+      "blocks": {
+        "breadcrumb": {
+          "type": "breadcrumb",
+          "settings": {
+            "placement": "outside",
+            "color_scheme": "",
+            "text_align": "start",
+            "over_first_section": true,
+            "padding_top": 1.5,
+            "padding_bottom": 1.5,
+            "border_top": false,
+            "border_bottom": false,
+            "color_scheme_mobile": "",
+            "text_align_mobile": "start",
+            "hide_mobile": false,
+            "over_first_section_mobile": false,
+            "padding_top_mobile": 1.5,
+            "padding_bottom_mobile": 1.5,
+            "border_top_mobile": false,
+            "border_bottom_mobile": false
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "title": "[Page Title]",
+            "title_size": 1
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumb",
+        "title"
+      ],
+      "disabled": true,
+      "settings": {
+        "show_image": true,
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "medium",
+        "image_height_mobile": "medium",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_width_mobile": 30,
+        "text_position_mobile": "center",
+        "text_align_mobile": "center",
+        "text_border_radius": 0,
+        "background_image_desktop": false,
+        "background_image_mobile": false,
+        "text_color": "#ffffff",
+        "tint_type": "box",
+        "tint_color": "#000000",
+        "tint_opacity": 20,
+        "tint_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "center",
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "image_text_RPyKJ3": {
+      "type": "image_text",
+      "blocks": {
+        "content_title_UnzJM4": {
+          "type": "content_title",
+          "settings": {
+            "title": "Contact Us",
+            "is_h1": false,
+            "title_size": 2
+          }
+        },
+        "content_text_qpd8Up": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>We would love to hear from you!<br/><strong>INQUIRIES</strong>: <a href=\"mailto:info@leprunier.com\" title=\"mailto:info@leprunier.com\">info@leprunier.com</a></p>",
+            "text_style": "normal",
+            "text_size": 2
+          }
+        },
+        "content_text_H8FcBD": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>Please note that our customer service hours of operation are Monday to Friday 9AM to 5PM (PST).</p>",
+            "text_style": "normal",
+            "text_size": 4
+          }
+        }
+      },
+      "block_order": [
+        "content_title_UnzJM4",
+        "content_text_qpd8Up",
+        "content_text_H8FcBD"
+      ],
+      "custom_css": [
+        "p a,p strong {text-transform: uppercase; color: var(--schema-text-color); font-weight: 500; font-size: 0.8em;}",
+        ".text.p2 {margin: 2.5em 0 3em;}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_1",
+        "image": "shopify://shop_images/Contact-Section-1_1.jpg",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "scheme-cf1a57c9-bf93-4975-9047-a63a606eb8a5",
+        "content_color_scheme": "scheme-cf1a57c9-bf93-4975-9047-a63a606eb8a5",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 32,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "17395789077c790eaf": {
+      "type": "apps",
+      "blocks": {
+        "instafeed_app_block_aTDqcX": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "Follow Us",
+            "title_color": "#000000",
+            "alignment": "left",
+            "background_color": "#ffffff",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_aTDqcX"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "page_hero",
+    "image_text_RPyKJ3",
+    "17395789077c790eaf"
+  ]
+}

@@ -1,0 +1,769 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page_hero": {
+      "type": "page_hero",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "title": "[Page Title]",
+            "title_size": 0
+          }
+        },
+        "richtext_9aW8Cj": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>Le Prunier is more than skincare—it’s a story of family heritage. For over 100 years, the Taylor family has cultivated organic plums on our Northern California farm. Today, sisters Jacqueline, Allison, and Elaine carry forward this legacy with a shared vision:  blending tradition with innovation to revolutionize clean beauty.</p>",
+            "text_style": "normal",
+            "text_size": 1
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "richtext_9aW8Cj"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".title {text-transform: uppercase;}"
+      ],
+      "settings": {
+        "show_image": true,
+        "image": "shopify://shop_images/7d76996fa665229187b0a861a4242115.jpg",
+        "section_color_scheme": "scheme-1",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "medium",
+        "image_height_mobile": "medium",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_width_mobile": 30,
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "background_image_desktop": true,
+        "background_image_mobile": true,
+        "text_color": "#ffffff",
+        "tint_type": "full",
+        "tint_color": "#000000",
+        "tint_opacity": 20,
+        "tint_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "center",
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "page_main": {
+      "type": "page_main",
+      "disabled": true,
+      "settings": {
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 100,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": false,
+        "content_vertical_alignment": "start",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 0,
+        "text_padding_mobile": 0,
+        "section_padding_top": 100,
+        "section_padding_bottom": 100
+      }
+    },
+    "banner_HeCecJ": {
+      "type": "banner",
+      "settings": {
+        "video_mp4_desktop": "shopify://files/videos/Website_WithSound.mp4",
+        "video_iframe_desktop": "",
+        "video_mp4_mobile": "shopify://files/videos/Website_WithSound.mp4",
+        "video_iframe_mobile": "",
+        "content_color_scheme_desktop": "scheme-1",
+        "content_color_scheme_mobile": "scheme-1",
+        "custom_background_desktop": "#999999",
+        "custom_background_mobile": "",
+        "section_color_scheme": "",
+        "tint_type": "box",
+        "tint_color": "#000000",
+        "tint_opacity": 20,
+        "tint_border_radius": 0,
+        "text_width": 40,
+        "text_padding": 80,
+        "text_position_desktop": "justify-content-center align-items-center",
+        "text_align_desktop": "text-center",
+        "text_width_mobile": 30,
+        "text_padding_mobile": 100,
+        "text_position_mobile": "justify-content-center align-items-center",
+        "text_align_mobile": "text-center",
+        "section_height": "medium",
+        "layout_mobile": "mobile-image-above",
+        "section_height_mobile": "large",
+        "full_width": true,
+        "full_width_mobile": true,
+        "border_radius": 0,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "richtext_JXCwJM": {
+      "type": "richtext",
+      "blocks": {
+        "content_title_mniTMU": {
+          "type": "content_title",
+          "settings": {
+            "title": "Over A Century of Heritage",
+            "is_h1": false,
+            "title_size": 1
+          }
+        },
+        "content_text_VAUdda": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>Founded in 1916, we are a brand, a family and a farm that is redefining the industry through innovative practices and an unwavering commitment to sustainability and clean beauty.</p>",
+            "text_style": "normal",
+            "text_size": 4
+          }
+        }
+      },
+      "block_order": [
+        "content_title_mniTMU",
+        "content_text_VAUdda"
+      ],
+      "settings": {
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "text_width": 40,
+        "text_position": "center",
+        "text_align": "center",
+        "text_position_mobile": "center",
+        "text_align_mobile": "center",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0,
+        "hide_pdp": false
+      }
+    },
+    "image_text_CxVTWn": {
+      "type": "image_text",
+      "blocks": {
+        "content_title_CGkHdH": {
+          "type": "content_title",
+          "settings": {
+            "title": "Three Sisters, One Vision",
+            "is_h1": false,
+            "title_size": 1
+          }
+        },
+        "content_text_cKaKyJ": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>Jacqueline, Allison, and Elaine Taylor grew up immersed in their family’s organic plum farm. Inspired by their heritage and driven by innovation, they transformed the family legacy into Le Prunier—a groundbreaking skincare brand that harnesses the Power of Plum®. Together they blend tradition, sustainability, and science to redefine clean beauty.</p>",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        },
+        "content_image_gpWDmy": {
+          "type": "content_image",
+          "settings": {
+            "image": "shopify://shop_images/Xoxo-The-Taylor-Sisters.svg",
+            "link": "",
+            "width": 20,
+            "width_mobile": 30,
+            "border_radius": 0,
+            "border": false,
+            "caption": "",
+            "caption_position": "bottom",
+            "caption_style": "normal",
+            "caption_size": 4,
+            "caption_spacing": 1,
+            "caption_spacing_mobile": 1
+          }
+        }
+      },
+      "block_order": [
+        "content_title_CGkHdH",
+        "content_text_cKaKyJ",
+        "content_image_gpWDmy"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_1",
+        "image": "shopify://shop_images/Founders-cr-alexpines-3965.jpg",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "column-reverse",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "image_text_Ki4FiQ": {
+      "type": "image_text",
+      "blocks": {
+        "content_title_DUewze": {
+          "type": "content_title",
+          "settings": {
+            "title": "4 Generations of History",
+            "is_h1": false,
+            "title_size": 1
+          }
+        },
+        "content_text_VwPbzt": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>In 2018, the Taylor sisters collectively founded Le Prunier, an organic beauty line based on The Power of Plum®. The sisters built Le Prunier from an ancestral legacy that began in 1916 with their great grandfather who farmed the rich soils of Northern California, laying the seeds for four generations of family-operated farming. At the heart of the harvests, luscious purple-red California plums.</p>",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        }
+      },
+      "block_order": [
+        "content_title_DUewze",
+        "content_text_VwPbzt"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_1",
+        "image": "shopify://shop_images/Heritage-Banner-Desktop-1x.jpg",
+        "video_iframe": "",
+        "image_mobile": "shopify://shop_images/Heritage-Banner-Desktop-1x.jpg",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "image_position": "normal",
+        "image_position_mobile": "column-reverse",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "image_text_9YwFMk": {
+      "type": "image_text",
+      "blocks": {
+        "content_title_LXkUFy": {
+          "type": "content_title",
+          "settings": {
+            "title": "The Power of Plum[r]",
+            "is_h1": false,
+            "title_size": 1
+          }
+        },
+        "content_text_Xj6xyP": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>Spending their youth immersed in farmer’s markets, seasonal harvests and tradeshows, the sisters helped promote the family’s rapidly growing farm. In 1985, the Taylor Family shifted to organic farming methods and expanded operations to Asia and Europe. In their travels with their father, the Sisters discovered how the culture of the Caucasus region of Western Asia regards the dried plum as the “Fruit of Life”. In 2014, the Taylor sisters reexamined the skincare benefits of the farm’s main commodity and partnered with two world-renowned beauty labs.</p>",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        }
+      },
+      "block_order": [
+        "content_title_LXkUFy",
+        "content_text_Xj6xyP"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_1",
+        "image": "shopify://shop_images/DSC04697.jpg",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "column-reverse",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "image_text_CCX8Ym": {
+      "type": "image_text",
+      "blocks": {
+        "content_title_rdrYXN": {
+          "type": "content_title",
+          "settings": {
+            "title": "Tradition Meets Innovation[r]",
+            "is_h1": false,
+            "title_size": 1
+          }
+        },
+        "content_text_JJFmbj": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>While maintaining the family’s sustainable, organic farming practices, the Taylor sisters unlocked the extraordinary beauty benefits of this powerful fruit. Handcrafted from the Taylor’s sun-drenched plum orchards, Le Prunier is a most precious and powerful oil. Today, the sisters carry on the farm’s legacy with a 4th generation perspective.</p>",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        }
+      },
+      "block_order": [
+        "content_title_rdrYXN",
+        "content_text_JJFmbj"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_1",
+        "image": "shopify://shop_images/Heritage-Section-5.jpg",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "image_position": "normal",
+        "image_position_mobile": "column-reverse",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "info_cards_maK7mD": {
+      "type": "info_cards",
+      "blocks": {
+        "item_xV6Bw4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Frame_42.png",
+            "title": "Rooted in Tradition",
+            "subtitle": "",
+            "text": "<p>The sisters built Le Prunier from an ancestral legacy that began in 1916 with their great grandfather who farmed the rich soils of Northern California, laying the seeds for four.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_wjUDQW": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Frame_54.png",
+            "title": "Powered by Science",
+            "subtitle": "",
+            "text": "<p>Setting new standards for eco-friendly cookware. Alva produces 60% less CO2 during the curing phase, our factory is powered by solar energy.</p>",
+            "button": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_xV6Bw4",
+        "item_wjUDQW"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".custom-card .title {font-family: var(--body-font);}",
+        ".custom-card .info {padding: 1em 0;}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "press_section",
+        "eyebrow": "",
+        "title": "Our Mission",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "card_expandable": false,
+        "cards_color_scheme": "scheme-cd7b7d83-0344-415e-a0a4-2b87e2fda4d9",
+        "card_text_align": "left",
+        "card_title_size": 5,
+        "title_at_top": false,
+        "card_text_size": 3,
+        "cta_style": "btn",
+        "cta_size": "normal",
+        "cta_spacing": 0,
+        "card_border_radius": 0,
+        "card_border": false,
+        "card_padding_desktop": 0,
+        "card_padding_mobile": 0,
+        "image_position": "top",
+        "image_height": "auto",
+        "image_width": 100,
+        "image_offset": 0,
+        "image_border_radius": 0,
+        "image_padding": false,
+        "image_border": false,
+        "image_shadow": false,
+        "enable_custom_items": false,
+        "items_per_view_desktop": 2,
+        "items_per_view_tablet": 2,
+        "items_per_view_mobile": 1,
+        "show_dots": true,
+        "show_arrows": true,
+        "arrows_position": "top",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "grid",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "timeline_mdKVjd": {
+      "type": "timeline",
+      "blocks": {
+        "block_PWFWVN": {
+          "type": "block",
+          "settings": {
+            "eyebrow": "",
+            "title": "1950",
+            "text": "<p>Our grandparents, George and Betty, farmed peaches for nearly 40 years.</p>",
+            "image": "shopify://shop_images/dfb856e7389f267b797deb0d4e6881d0.png"
+          }
+        },
+        "block_dUQRz6": {
+          "type": "block",
+          "settings": {
+            "eyebrow": "",
+            "title": "1974",
+            "text": "<p>Our father purchased 19 acres from his father after college and began farming with his brother. Our parents marry and grow the farm to over 1,500 acres together.</p>",
+            "image": "shopify://shop_images/236952fe2fab0a385fd8c375f987a46c.png"
+          }
+        },
+        "block_68KMBn": {
+          "type": "block",
+          "settings": {
+            "eyebrow": "",
+            "title": "1985",
+            "text": "<p>Taylor Brother Farms became 100% USDA Certified Organic and focuses primarily on producing dried plums for international export.</p>",
+            "image": "shopify://shop_images/1985.jpg"
+          }
+        },
+        "block_xXcpVX": {
+          "type": "block",
+          "settings": {
+            "eyebrow": "",
+            "title": "1985-1993",
+            "text": "<p>Taylor sisters are born! Our parents continued to grow the business while we spent our childhood immersed in activities on the family farm.</p>",
+            "image": "shopify://shop_images/1985-1993.jpg"
+          }
+        },
+        "block_maCehJ": {
+          "type": "block",
+          "settings": {
+            "eyebrow": "",
+            "title": "2014",
+            "text": "<p>Le Prunier began testing our Plum Beauty Oil with two world renowned labs.</p>",
+            "image": "shopify://shop_images/2014_b3dfec2e-283f-452b-847d-bc551b84e7bb.jpg"
+          }
+        },
+        "block_nH7dAp": {
+          "type": "block",
+          "settings": {
+            "eyebrow": "",
+            "title": "2017",
+            "text": "<p>Le Prunier launched at Indie Beauty Expo NYC with prototype packaging and big dreams!</p>",
+            "image": "shopify://shop_images/2017.jpg"
+          }
+        },
+        "block_XfgFgd": {
+          "type": "block",
+          "settings": {
+            "eyebrow": "",
+            "title": "2018",
+            "text": "<p>We launched with our first retailer in the US, Neiman Marcus, followed by Credo Beauty and The Detox Market.</p>",
+            "image": "shopify://shop_images/2018.jpg"
+          }
+        },
+        "block_r8HU9w": {
+          "type": "block",
+          "settings": {
+            "eyebrow": "",
+            "title": "2019",
+            "text": "<p>We signed global distribution deals in the UK, Europe and South Korea.</p>",
+            "image": "shopify://shop_images/2019.jpg"
+          }
+        },
+        "block_jJJ3QD": {
+          "type": "block",
+          "settings": {
+            "eyebrow": "",
+            "title": "2020",
+            "text": "<p>Plum Beauty Oil goes VIRAL! Amasses a 30,000 person waitlist and sells out around the world.</p>",
+            "image": "shopify://shop_images/2020.jpg"
+          }
+        },
+        "block_gDy34h": {
+          "type": "block",
+          "settings": {
+            "eyebrow": "",
+            "title": "2021",
+            "text": "<p>We launched Plumscreen SPF featuring our patented Plum Superfruit Complex® ingredient and won awards from Oprah, Elle and Shape Magazine!</p>",
+            "image": "shopify://shop_images/2021.jpg"
+          }
+        },
+        "block_GBjTzX": {
+          "type": "block",
+          "settings": {
+            "eyebrow": "",
+            "title": "2023",
+            "text": "<p>We launched Plumbody™ featuring our patented ingredient, Midnight Muir® inspired by the Muir Beauty plum varietal from the farm.</p>",
+            "image": "shopify://shop_images/Plumbody-PDP-1000x1000-2.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "block_PWFWVN",
+        "block_dUQRz6",
+        "block_68KMBn",
+        "block_xXcpVX",
+        "block_maCehJ",
+        "block_nH7dAp",
+        "block_XfgFgd",
+        "block_r8HU9w",
+        "block_jJJ3QD",
+        "block_gDy34h",
+        "block_GBjTzX"
+      ],
+      "custom_css": [
+        ".timeline-section .item .title {font-size: 2.5em;}"
+      ],
+      "settings": {
+        "timeline_eyebrow": "",
+        "timeline_title": "Over a Century of Heritage",
+        "timeline_is_h1": false,
+        "timeline_title_size": 1,
+        "timeline_text": "",
+        "timeline_text_size": 4,
+        "image_position": "normal",
+        "image": "shopify://shop_images/Heritage-Section-6-1.jpg",
+        "image_width": 50,
+        "image_border_radius": 0,
+        "image_fit": "cover",
+        "image_full_height": false,
+        "alternate": false,
+        "show_numbers": true,
+        "line_thickness": 2,
+        "line_color": "var(--scheme-text-color)",
+        "dots_color": "var(--scheme-text-color)",
+        "dots_width": 0.8,
+        "text_width": 30,
+        "items_image_position": "direction-column",
+        "items_image_position_opposite": false,
+        "items_image_border_radius": 0,
+        "items_image_width": 50,
+        "items_image_width_mobile": 50,
+        "full_width": true,
+        "content_full_width": false,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-cf1a57c9-bf93-4975-9047-a63a606eb8a5",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "featured_products_m6RFYd": {
+      "type": "featured_products",
+      "disabled": true,
+      "settings": {
+        "collection": "bestsellers",
+        "collection_handle": "",
+        "custom_products": [],
+        "eyebrow": "",
+        "title": "Best Sellers",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "Discover More",
+        "link": "shopify://collections/bestsellers",
+        "button_style": "btn v2",
+        "button_position": "top",
+        "items_per_view_desktop": 4,
+        "items_per_view_tablet": 2.4,
+        "items_per_view_mobile": 1.4,
+        "product_limit": 10,
+        "show_dots": false,
+        "show_arrows": true,
+        "arrows_position": "sides",
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "carousel",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "cards_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "1738678937ea7549d0": {
+      "type": "apps",
+      "blocks": {
+        "instafeed_app_block_UH6TfX": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "Follow Us",
+            "title_color": "",
+            "title_size_v2": 0,
+            "alignment": "left",
+            "instafeed_margin_top": 0,
+            "instafeed_margin_bottom": 0,
+            "instafeed_margin_sides": 0,
+            "show_instagram_link": false,
+            "link_alignment": "left",
+            "link_color": "#000000",
+            "background_color": "",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_UH6TfX"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "page_hero",
+    "page_main",
+    "banner_HeCecJ",
+    "richtext_JXCwJM",
+    "image_text_CxVTWn",
+    "image_text_Ki4FiQ",
+    "image_text_9YwFMk",
+    "image_text_CCX8Ym",
+    "info_cards_maK7mD",
+    "timeline_mdKVjd",
+    "featured_products_m6RFYd",
+    "1738678937ea7549d0"
+  ]
+}

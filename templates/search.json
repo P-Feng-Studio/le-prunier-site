@@ -1,0 +1,38 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "search_main": {
+      "type": "search_main",
+      "blocks": {
+        "breadcrumb": {
+          "type": "breadcrumb",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "breadcrumb"
+      ],
+      "settings": {}
+    },
+    "featured_products": {
+      "type": "featured_products",
+      "settings": {
+        "collection": "all",
+        "title": "Need some inspiration?",
+        "title_size": 2
+      }
+    }
+  },
+  "order": [
+    "search_main",
+    "featured_products"
+  ]
+}

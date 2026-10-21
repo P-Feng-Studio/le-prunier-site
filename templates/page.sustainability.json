@@ -1,0 +1,1006 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page_hero": {
+      "type": "page_hero",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "title": "[Page Title]",
+            "title_size": 0
+          }
+        },
+        "richtext_MK89Fg": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>Preserving the planet for future generations through eco-friendly farming, zero-waste practices, and conscious beauty.</p>",
+            "text_style": "normal",
+            "text_size": 2
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "richtext_MK89Fg"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".title {text-transform: uppercase;}"
+      ],
+      "settings": {
+        "show_image": true,
+        "image": "shopify://shop_images/1_desktop_ac58f6ef-fc9c-40b1-aad9-654ac3260922.jpg",
+        "image_mobile": "shopify://shop_images/1_mobile_a4765100-56f6-4c28-b6ed-e45386ffafdb.jpg",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "large",
+        "image_height_mobile": "medium",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "text_width": 35,
+        "text_position": "start",
+        "text_align": "left",
+        "text_width_mobile": 30,
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "background_image_desktop": false,
+        "background_image_mobile": false,
+        "text_color": "#ffffff",
+        "tint_type": "full",
+        "tint_color": "#000000",
+        "tint_opacity": 20,
+        "tint_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "center",
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "page_main": {
+      "type": "page_main",
+      "disabled": true,
+      "settings": {
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 100,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": false,
+        "content_vertical_alignment": "start",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 0,
+        "text_padding_mobile": 0,
+        "section_padding_top": 100,
+        "section_padding_bottom": 100
+      }
+    },
+    "image_text_qA6W9g": {
+      "type": "image_text",
+      "blocks": {
+        "content_title_qQkfMm": {
+          "type": "content_title",
+          "settings": {
+            "title": "Eco-Friendly Always",
+            "is_h1": true,
+            "title_size": 1
+          }
+        },
+        "content_text_PJUd8H": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>Our commitment to the environment is a driving force behind Le Prunier. So much of what our family does depends on our beautiful earth. From start to finish, our products remain ethical, eco-friendly and organic so that you reap the benefits in every last drop and together, we continue to protect our source.</p>",
+            "text_style": "normal",
+            "text_size": 4
+          }
+        },
+        "content_image_38F3Xh": {
+          "type": "content_image",
+          "settings": {
+            "image": "shopify://shop_images/cruelty-free_d5a5455d-6348-42c4-9d84-214b0fde4333.png",
+            "link": "",
+            "width": 12,
+            "width_mobile": 18,
+            "border_radius": 0,
+            "border": false,
+            "caption": "",
+            "caption_position": "bottom",
+            "caption_style": "normal",
+            "caption_size": 4,
+            "caption_spacing": 1,
+            "caption_spacing_mobile": 1
+          }
+        },
+        "content_image_8jxFTr": {
+          "type": "content_image",
+          "settings": {
+            "image": "shopify://shop_images/ic-usda.png",
+            "link": "",
+            "width": 12,
+            "width_mobile": 18,
+            "border_radius": 0,
+            "border": false,
+            "caption": "",
+            "caption_position": "bottom",
+            "caption_style": "normal",
+            "caption_size": 4,
+            "caption_spacing": 1,
+            "caption_spacing_mobile": 1
+          }
+        },
+        "content_image_x6C3Nj": {
+          "type": "content_image",
+          "settings": {
+            "image": "shopify://shop_images/FSC_1d4b7943-8a3c-4012-a463-b0fb09d79c2f.svg",
+            "link": "",
+            "width": 12,
+            "width_mobile": 18,
+            "border_radius": 0,
+            "border": false,
+            "caption": "",
+            "caption_position": "bottom",
+            "caption_style": "normal",
+            "caption_size": 4,
+            "caption_spacing": 1,
+            "caption_spacing_mobile": 1
+          }
+        },
+        "content_image_3RRGmd": {
+          "type": "content_image",
+          "settings": {
+            "image": "shopify://shop_images/Recycle_eeb5eadf-7490-405a-9494-d5f0bacce76d.svg",
+            "link": "",
+            "width": 12,
+            "width_mobile": 18,
+            "border_radius": 0,
+            "border": false,
+            "caption": "",
+            "caption_position": "bottom",
+            "caption_style": "normal",
+            "caption_size": 4,
+            "caption_spacing": 1,
+            "caption_spacing_mobile": 1
+          }
+        },
+        "content_image_888Wbe": {
+          "type": "content_image",
+          "settings": {
+            "image": "shopify://shop_images/Sustainability-Stamp.svg",
+            "link": "",
+            "width": 12,
+            "width_mobile": 18,
+            "border_radius": 0,
+            "border": false,
+            "caption": "",
+            "caption_position": "bottom",
+            "caption_style": "normal",
+            "caption_size": 4,
+            "caption_spacing": 1,
+            "caption_spacing_mobile": 1
+          }
+        }
+      },
+      "block_order": [
+        "content_title_qQkfMm",
+        "content_text_PJUd8H",
+        "content_image_38F3Xh",
+        "content_image_8jxFTr",
+        "content_image_x6C3Nj",
+        "content_image_3RRGmd",
+        "content_image_888Wbe"
+      ],
+      "custom_css": [
+        ".image-text .wrap {padding: 2em;}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_1",
+        "image": "shopify://shop_images/Sustainability-Section-1.jpg",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "image_position": "normal",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "richtext_76qUY7": {
+      "type": "richtext",
+      "blocks": {
+        "flexbox_definition_63hL3g": {
+          "type": "flexbox_definition",
+          "settings": {
+            "flexbox_width_desktop": 30,
+            "flexbox_width_tablet": 50,
+            "flexbox_width_mobile": 100,
+            "content_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+            "border_radius": 0,
+            "border": false,
+            "align_self_desktop": "stretch",
+            "align_self_mobile": "stretch",
+            "text_align": "inherit",
+            "text_align_mobile": "inherit",
+            "padding_desktop": 50,
+            "padding_mobile": 30
+          }
+        },
+        "content_title_K698CC": {
+          "type": "content_title",
+          "settings": {
+            "title": "Our Commitment",
+            "is_h1": false,
+            "title_size": 2
+          }
+        },
+        "flexbox_definition_RBY3pw": {
+          "type": "flexbox_definition",
+          "settings": {
+            "flexbox_width_desktop": 60,
+            "flexbox_width_tablet": 50,
+            "flexbox_width_mobile": 100,
+            "content_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+            "border_radius": 0,
+            "border": false,
+            "align_self_desktop": "stretch",
+            "align_self_mobile": "stretch",
+            "text_align": "inherit",
+            "text_align_mobile": "inherit",
+            "padding_desktop": 50,
+            "padding_mobile": 30
+          }
+        },
+        "content_text_DKd9AR": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>Our commitment to the environment is a driving force behind Le Prunier. So much of what our family does depends on our beautiful earth. From start to finish, our products remain ethical, eco-friendly and organic so that you reap the benefits in every last drop and together, we continue to protect our source.</p>",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        }
+      },
+      "block_order": [
+        "flexbox_definition_63hL3g",
+        "content_title_K698CC",
+        "flexbox_definition_RBY3pw",
+        "content_text_DKd9AR"
+      ],
+      "disabled": true,
+      "settings": {
+        "section_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "content_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "text_width": 100,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "text_padding": 0,
+        "text_padding_mobile": 0,
+        "section_padding_top": 100,
+        "section_padding_bottom": 50,
+        "hide_pdp": false
+      }
+    },
+    "info_cards_JKEW8P": {
+      "type": "info_cards",
+      "blocks": {
+        "item_Ecc6Jq": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/image_ad7d01a5-d270-4e71-8388-38193f1e1844.png",
+            "title": "",
+            "subtitle": "",
+            "text": "",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_qML8Cf": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/image-1.png",
+            "title": "",
+            "subtitle": "",
+            "text": "",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_YEnUim": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/image-2.png",
+            "title": "",
+            "subtitle": "",
+            "text": "",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_Cpk89y": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/image_30.png",
+            "title": "",
+            "subtitle": "",
+            "text": "",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_zfg6mz": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Sustainability-Stamp-White_1.png",
+            "title": "",
+            "subtitle": "",
+            "text": "",
+            "button": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_Ecc6Jq",
+        "item_qML8Cf",
+        "item_YEnUim",
+        "item_Cpk89y",
+        "item_zfg6mz"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "@media (min-width: 66em) {.content {margin-left: 40%; padding-top: 0; } .section-carousel .keen-slider-container {padding: 0 10em; }}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "press_section",
+        "eyebrow": "",
+        "title": "",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "card_expandable": false,
+        "cards_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "card_text_align": "center",
+        "card_title_size": 5,
+        "title_at_top": false,
+        "card_text_size": 3,
+        "cta_style": "btn",
+        "cta_size": "normal",
+        "cta_spacing": 0,
+        "card_border_radius": 0,
+        "card_border": false,
+        "card_padding_desktop": 0,
+        "card_padding_mobile": 0,
+        "image_position": "top",
+        "image_height": "auto",
+        "image_width": 70,
+        "image_offset": 0,
+        "image_border_radius": 0,
+        "image_padding": false,
+        "image_border": false,
+        "image_shadow": false,
+        "enable_custom_items": false,
+        "items_per_view_desktop": 5,
+        "items_per_view_tablet": 5,
+        "items_per_view_mobile": 5,
+        "show_dots": false,
+        "show_arrows": false,
+        "arrows_position": "top",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "carousel",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 0,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "content_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "info_cards_Ng4t7b": {
+      "type": "info_cards",
+      "blocks": {
+        "item_4kUaDf": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Sustainability-Section-2-1.jpg",
+            "title": "CERTIFIED ORGANIC",
+            "subtitle": "",
+            "text": "<p>Our family has farmed organically since the 1980s using herbicide-free methods and natural fertilization like compost, cover crops, and heat-treated chicken manure to maintain healthy soil.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_dMijJm": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Sustainability-Section-2-2.jpg",
+            "title": "UPCYCLING",
+            "subtitle": "",
+            "text": "<p>We upcycle plum kernels, once a farm byproduct, into sustainable and innovative skincare ingredients that eliminates waste and maximizes resources.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_RJBtCW": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Sustainability-Section-2-3.jpg",
+            "title": "HOLISTIC FARMING",
+            "subtitle": "",
+            "text": "<p>As a vertically integrated regenerative farm, we control our supply chain from soil to skincare ensuring sustainability and upcycling plum kernels into clean and effective products.</p>",
+            "button": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_4kUaDf",
+        "item_dMijJm",
+        "item_RJBtCW"
+      ],
+      "custom_css": [
+        ".custom-card .title {margin: 0; font-family: var(--heading-font); font-size: 0.875em; font-weight: 500;}",
+        ".custom-card .text {font-size: 0.875em; font-weight: 400;}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "press_section",
+        "eyebrow": "",
+        "title": "From Cultivation to Formulation",
+        "is_h1": false,
+        "title_size": 2,
+        "text": "",
+        "text_size": 4,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "card_expandable": false,
+        "cards_color_scheme": "scheme-1",
+        "card_text_align": "left",
+        "card_title_size": 5,
+        "title_at_top": false,
+        "card_text_size": 3,
+        "cta_style": "btn",
+        "cta_size": "normal",
+        "cta_spacing": 0,
+        "card_border_radius": 0,
+        "card_border": false,
+        "card_padding_desktop": 10,
+        "card_padding_mobile": 10,
+        "image_position": "top",
+        "image_height": "auto",
+        "image_width": 100,
+        "image_offset": 0,
+        "image_border_radius": 0,
+        "image_padding": true,
+        "image_border": false,
+        "image_shadow": false,
+        "enable_custom_items": false,
+        "items_per_view_desktop": 3,
+        "items_per_view_tablet": 2.4,
+        "items_per_view_mobile": 1.5,
+        "show_dots": false,
+        "show_arrows": false,
+        "arrows_position": "top",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "carousel_width": "container",
+        "carousel_width_mobile": "left",
+        "full_width": true,
+        "head_position": "left",
+        "head_width": 20,
+        "layout": "carousel",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "image_text_multi_pXj7eC": {
+      "type": "image_text_multi",
+      "blocks": {
+        "tab_content_XtHMTj": {
+          "type": "tab_content",
+          "settings": {
+            "title": "PLUM SUPERFRUIT COMPLEX®",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p>Our patented leading active ingredient, Plum Superfruit Complex® exclusive to Le Prunier, sinks into the skin and defends against free radicals that can damage DNA while delivering UVA/UVB/Blue Light Protection. Plumscreen®is the first and only SPF 30+ to utilize the all-natural Power Of Plum® by way of our patented Plum Superfruit Complex® to provide clinically demonstrated skin benefits.</p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Sustainability-Section-3.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        },
+        "tab_content_EHF8HC": {
+          "type": "tab_content",
+          "settings": {
+            "title": "MIDNIGHT MUIR®",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p>A rare, patented plum extract rich in Vitamins A, C, & E, and Niacin (B3), inspired by the Muir Beauty plum varietal on our family farm. This powerhouse works to help visibly decrease redness, dryness and hyperpigmentation while fighting free radicals and improving skin elasticity. Our optimized extraction process ensures bioactives are retained and is proudly 18x more powerful than standard plum extract containing Vitamin A.</p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Sustainability-Section-3.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        },
+        "tab_content_nQkmLF": {
+          "type": "tab_content",
+          "settings": {
+            "title": "PLUM BEAUTY OIL",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p>Our heroic ingredient, rich in antioxidants, vitamins, and omega fatty acids imparts our cult-favorite and delicate marzipan scent. A natural powerhouse clinically proven to protect the skin from environmental stressors while improving skin elasticity and enhancing radiance.</p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Sustainability-Section-3.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        },
+        "tab_content_dCVLKe": {
+          "type": "tab_content",
+          "disabled": true,
+          "settings": {
+            "title": "ERAGROSTIS TEF EXTRACT",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p>With its ability to improve collagen production after only 72 hours, this powerful extract promotes skin rejuvenation, reduces the appearance of neck lines and firms the skin.</p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Sustainability-Section-3.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        },
+        "tab_content_cWnCVb": {
+          "type": "tab_content",
+          "disabled": true,
+          "settings": {
+            "title": "ZONARIA TOURNEFORTII EXTRACT",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p>A hand-harvested seaweed from the pristine clear waters of the Azorean sea. This reef-safe ingredient hydrates skin while helping defend against environmental pollutants that can cause wrinkles and hyperpigmentation.</p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Sustainability-Section-3.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        }
+      },
+      "block_order": [
+        "tab_content_XtHMTj",
+        "tab_content_EHF8HC",
+        "tab_content_nQkmLF",
+        "tab_content_dCVLKe",
+        "tab_content_cWnCVb"
+      ],
+      "custom_css": [
+        "strong {font-weight: 500;}",
+        ".tabs-outer {margin: 5rem 0 6.5rem;}",
+        "@media (max-width: 66em) {h2 {font-size: 4rem; } .tabs-outer {margin: 1rem 0 2rem; } .image-text {padding-bottom: 2rem; }}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_tabs_1",
+        "tab_style": "v3",
+        "tabs_one_line_desktop": false,
+        "tabs_one_line_mobile": false,
+        "eyebrow_image": "shopify://shop_images/Sustainability-Stamp-White_1.svg",
+        "eyebrow": "",
+        "title": "Our Signature Ingredients",
+        "is_h1": false,
+        "title_size": 0,
+        "text": "",
+        "text_size": 4,
+        "button": "",
+        "link": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "image_position": "normal",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "video_orientation": "landscape",
+        "image_padding": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 90,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0,
+        "custom_class": ""
+      }
+    },
+    "image_text_WwdAhw": {
+      "type": "image_text",
+      "blocks": {
+        "content_title_PqakNE": {
+          "type": "content_title",
+          "settings": {
+            "title": "Our Commitment",
+            "is_h1": false,
+            "title_size": 2
+          }
+        },
+        "content_text_XeaxxX": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>Our commitment to the environment is a driving force behind Le Prunier. So much of what our family does depends on our beautiful earth. From start to finish, our products remain ethical, eco-friendly and organic so that you reap the benefits in every last drop and together, we continue to protect our source.</p>",
+            "text_style": "normal",
+            "text_size": 2
+          }
+        }
+      },
+      "block_order": [
+        "content_title_PqakNE",
+        "content_text_XeaxxX"
+      ],
+      "disabled": true,
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_1",
+        "image": "shopify://shop_images/5_desktop.jpg",
+        "video_iframe": "",
+        "image_mobile": "shopify://shop_images/5_mobile.jpg",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "image_position": "normal",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "info_cards_bmeDN6": {
+      "type": "info_cards",
+      "blocks": {
+        "item_MLTzdn": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Sustainability-Section-4-1.jpg",
+            "title": "WATER RECYCLING",
+            "subtitle": "",
+            "text": "<p>We use a revolutionary waste-water system called BioFiltro that uses earthworms to treat our processing water.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_qR4BrF": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Sustainability-Section-4-2.jpg",
+            "title": "SOLAR ENERGY",
+            "subtitle": "",
+            "text": "<p>For over 12 years, our processing facility has been 100% solar powered allowing us to reduce our carbon footprint.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_KKVeVP": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Sustainability-Section-4-3.jpg",
+            "title": "NATURAL HARVESTING",
+            "subtitle": "",
+            "text": "<p>Our herd of 200 Dorper sheep eat down excess cover crops after harvest, eliminating the need for heavy machinery and leaving the soil healthier.</p>",
+            "button": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_MLTzdn",
+        "item_qR4BrF",
+        "item_KKVeVP"
+      ],
+      "custom_css": [
+        ".custom-card .title {margin: 0; font-family: var(--heading-font); font-size: 0.875em; font-weight: 500;}",
+        ".custom-card .text {font-size: 0.875em; font-weight: 400;}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "press_section",
+        "eyebrow": "",
+        "title": "Lowering Our Carbon Footprint",
+        "is_h1": false,
+        "title_size": 2,
+        "text": "<p>We’re committed to lowering our carbon footprint through innovative renewable practices giving us the means to be more efficient while lowering our impact and reliance on machines and pesticides.</p>",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "card_expandable": false,
+        "cards_color_scheme": "scheme-1",
+        "card_text_align": "left",
+        "card_title_size": 5,
+        "title_at_top": false,
+        "card_text_size": 4,
+        "cta_style": "btn",
+        "cta_size": "normal",
+        "cta_spacing": 0,
+        "card_border_radius": 0,
+        "card_border": false,
+        "card_padding_desktop": 10,
+        "card_padding_mobile": 10,
+        "image_position": "top",
+        "image_height": "auto",
+        "image_width": 100,
+        "image_offset": 0,
+        "image_border_radius": 0,
+        "image_padding": true,
+        "image_border": false,
+        "image_shadow": false,
+        "enable_custom_items": false,
+        "items_per_view_desktop": 3,
+        "items_per_view_tablet": 2.4,
+        "items_per_view_mobile": 1.5,
+        "show_dots": false,
+        "show_arrows": false,
+        "arrows_position": "top",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "carousel_width": "container",
+        "carousel_width_mobile": "left",
+        "full_width": true,
+        "head_position": "left",
+        "head_width": 20,
+        "layout": "carousel",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "info_cards_NYifJM": {
+      "type": "info_cards",
+      "blocks": {
+        "item_wqA44t": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Sustainability-Section-5-1.jpg",
+            "title": "CARBON NEUTRAL SHIPPING",
+            "subtitle": "",
+            "text": "<p>Le Prunier has offset 395,000 lbs of CO2 since 2020 and now offers 100% carbon-neutral shipping through a partnership with Route. This initiative supports eucalyptus planting at the Fazenda Nascente Do Luar Project in Brazil and ensures package protection with swift issue resolution.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_ETqjHf": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Sustainability-Section-5-2.jpg",
+            "title": "100% RECYCLABLE PACKAGING",
+            "subtitle": "",
+            "text": "<p>Our bottles are 100% recyclable although we encourage repurposing! Our secondary boxes are decorated using eco-friendly ink, while our corrugated mailers are made from Forest Stewardship Council (FSC) certified board. We also recycle all cardboard materials on the family farm.</p>",
+            "button": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_wqA44t",
+        "item_ETqjHf"
+      ],
+      "custom_css": [
+        ".custom-card .title {margin: 0; font-family: var(--heading-font); font-weight: 500;}",
+        ".custom-card .image-container {margin-bottom: 1.5em;}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "press_section",
+        "eyebrow": "",
+        "title": "Shipping & Packaging",
+        "is_h1": false,
+        "title_size": 2,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "card_expandable": false,
+        "cards_color_scheme": "scheme-cf1a57c9-bf93-4975-9047-a63a606eb8a5",
+        "card_text_align": "left",
+        "card_title_size": 5,
+        "title_at_top": false,
+        "card_text_size": 4,
+        "cta_style": "btn",
+        "cta_size": "normal",
+        "cta_spacing": 0,
+        "card_border_radius": 0,
+        "card_border": false,
+        "card_padding_desktop": 10,
+        "card_padding_mobile": 10,
+        "image_position": "top",
+        "image_height": "auto",
+        "image_width": 100,
+        "image_offset": 0,
+        "image_border_radius": 0,
+        "image_padding": true,
+        "image_border": false,
+        "image_shadow": false,
+        "enable_custom_items": false,
+        "items_per_view_desktop": 2,
+        "items_per_view_tablet": 2,
+        "items_per_view_mobile": 1,
+        "show_dots": true,
+        "show_arrows": true,
+        "arrows_position": "top",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "grid",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "scheme-cf1a57c9-bf93-4975-9047-a63a606eb8a5",
+        "content_color_scheme": "scheme-cf1a57c9-bf93-4975-9047-a63a606eb8a5",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "1738678937ea7549d0": {
+      "type": "apps",
+      "blocks": {
+        "instafeed_app_block_UH6TfX": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "Follow Us",
+            "title_color": "#000000",
+            "alignment": "left",
+            "background_color": "#ffffff",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_UH6TfX"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "page_hero",
+    "page_main",
+    "image_text_qA6W9g",
+    "richtext_76qUY7",
+    "info_cards_JKEW8P",
+    "info_cards_Ng4t7b",
+    "image_text_multi_pXj7eC",
+    "image_text_WwdAhw",
+    "info_cards_bmeDN6",
+    "info_cards_NYifJM",
+    "1738678937ea7549d0"
+  ]
+}

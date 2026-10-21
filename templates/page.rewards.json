@@ -1,0 +1,507 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page_hero": {
+      "type": "page_hero",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "title": "Le Prunier Rewards",
+            "title_size": 0
+          }
+        },
+        "richtext_QKYEx6": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>Earn rewards points when you shop or refer a friend and get $10.</p>",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        },
+        "button_cQ6Xmc": {
+          "type": "button",
+          "settings": {
+            "button": "Join now",
+            "link": "#",
+            "cta_style": "btn v2",
+            "customId": "join-smile-btn",
+            "button_2": "",
+            "link_2": "",
+            "cta_style2": "btn"
+          }
+        },
+        "richtext_DfhDA4": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>Already have an account? <a href=\"/account/login\" title=\"/account/login\">Log in</a></p>",
+            "text_style": "normal",
+            "text_size": 4
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "richtext_QKYEx6",
+        "button_cQ6Xmc",
+        "richtext_DfhDA4"
+      ],
+      "custom_css": [],
+      "settings": {
+        "show_image": true,
+        "image": "shopify://shop_images/Rewards-Section-1.jpg",
+        "image_mobile": "shopify://shop_images/Rewards-Section-1.jpg",
+        "section_color_scheme": "scheme-2",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_height_mobile": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_width_mobile": 30,
+        "text_position_mobile": "center",
+        "text_align_mobile": "center",
+        "text_border_radius": 0,
+        "background_image_desktop": false,
+        "background_image_mobile": false,
+        "text_color": "#ffffff",
+        "tint_type": "full",
+        "tint_color": "#000000",
+        "tint_opacity": 20,
+        "tint_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "center",
+        "text_padding": 50,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "page_main": {
+      "type": "page_main",
+      "disabled": true,
+      "settings": {
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 100,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": false,
+        "content_vertical_alignment": "start",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 0,
+        "text_padding_mobile": 0,
+        "section_padding_top": 100,
+        "section_padding_bottom": 100
+      }
+    },
+    "info_cards_63e3rj": {
+      "type": "info_cards",
+      "blocks": {
+        "item_R3KAfY": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Rewards-Section-2-1.jpg",
+            "title": "1. JOIN NOW",
+            "subtitle": "",
+            "text": "<p>Get started by joining and setting up your account with us.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_dQpM9U": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Rewards-Section-2-2.jpg",
+            "title": "2. EARN POINTS",
+            "subtitle": "",
+            "text": "<p>Earn points by shopping with us, being social, and referring friends and family.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_K8jUA6": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Rewards-Section-2-3.jpg",
+            "title": "3. REEDEEM POINTS",
+            "subtitle": "",
+            "text": "<p>Redeem membership benefits with accumulated points and save on your Plum Beauty favorites!</p>",
+            "button": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_R3KAfY",
+        "item_dQpM9U",
+        "item_K8jUA6"
+      ],
+      "custom_css": [
+        ".custom-card .title {margin: 0; font-family: var(--heading-font); font-size: 0.875em; font-weight: 500;}",
+        ".custom-card .text {font-size: 0.875em; font-weight: 400;}",
+        ".head {margin-bottom: 2rem;}",
+        "@media (max-width: 66rem) {.custom-card .image-container .img {padding-top: 100%; }}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "press_section",
+        "eyebrow": "",
+        "title": "How It Works",
+        "is_h1": false,
+        "title_size": 2,
+        "text": "",
+        "text_size": 4,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "card_expandable": false,
+        "cards_color_scheme": "scheme-1",
+        "card_text_align": "left",
+        "card_title_size": 5,
+        "title_at_top": false,
+        "card_text_size": 3,
+        "cta_style": "btn",
+        "cta_size": "normal",
+        "cta_spacing": 0,
+        "card_border_radius": 0,
+        "card_border": false,
+        "card_padding_desktop": 4,
+        "card_padding_mobile": 4,
+        "image_position": "top",
+        "image_height": "auto",
+        "image_width": 100,
+        "image_offset": 0,
+        "image_border_radius": 0,
+        "image_padding": true,
+        "image_border": false,
+        "image_shadow": false,
+        "enable_custom_items": false,
+        "items_per_view_desktop": 3,
+        "items_per_view_tablet": 3,
+        "items_per_view_mobile": 1,
+        "show_dots": false,
+        "show_arrows": false,
+        "arrows_position": "top",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "full_width": true,
+        "head_position": "left",
+        "head_width": 25,
+        "layout": "grid",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "info_cards_ap8Tat": {
+      "type": "info_cards",
+      "custom_css": [
+        "@media (max-width: 66em) {.richtext-wrap {text-align: left; }}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "press_section",
+        "eyebrow": "",
+        "title": "Rewards Waiting For You",
+        "is_h1": false,
+        "title_size": 2,
+        "text": "<p>Welcome to Le Prunier Rewards! Earn points by becoming a member, shopping with us, and being social! See the rewards waiting for you and how to earn points below.</p>",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "card_expandable": false,
+        "cards_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "card_text_align": "left",
+        "card_title_size": 5,
+        "title_at_top": false,
+        "card_text_size": 3,
+        "cta_style": "btn",
+        "cta_size": "normal",
+        "cta_spacing": 0,
+        "card_border_radius": 0,
+        "card_border": false,
+        "card_padding_desktop": 10,
+        "card_padding_mobile": 10,
+        "image_position": "top",
+        "image_height": "auto",
+        "image_width": 100,
+        "image_offset": 0,
+        "image_border_radius": 0,
+        "image_padding": true,
+        "image_border": false,
+        "image_shadow": false,
+        "enable_custom_items": false,
+        "items_per_view_desktop": 4,
+        "items_per_view_tablet": 2.4,
+        "items_per_view_mobile": 1.4,
+        "show_dots": true,
+        "show_arrows": true,
+        "arrows_position": "top",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "carousel",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "center",
+        "section_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "content_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "border_radius": 0,
+        "text_padding": 50,
+        "text_padding_mobile": 50,
+        "section_padding_top": 70,
+        "section_padding_bottom": 20
+      }
+    },
+    "info_cards_E6gzBD": {
+      "type": "info_cards",
+      "blocks": {
+        "item_XqD6WX": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Money.svg",
+            "title": "SIGN UP BONUS",
+            "subtitle": "",
+            "text": "<p>A 100 point signup bonus is waiting for you as soon as you sign up!</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_ddcCnt": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Bag.svg",
+            "title": "SHOP ON OUR SITE",
+            "subtitle": "",
+            "text": "<p>After signing up, shop on our site and earn 1 point for each $1 you spend.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_m3G8eD": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/User_Add.svg",
+            "title": "CONNECT ON SOCIAL",
+            "subtitle": "",
+            "text": "<p>Follow us and share on Instagram, Facebook, and Twitter.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_4KhWjP": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Cake.svg",
+            "title": "BIRTHDAY MONTH POINTS",
+            "subtitle": "",
+            "text": "<p>Add your birthday when signing up to receive exclusive points on your birthday month.</p>",
+            "button": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_XqD6WX",
+        "item_ddcCnt",
+        "item_m3G8eD",
+        "item_4KhWjP"
+      ],
+      "custom_css": [
+        ".custom-card .title {margin: 0; font-family: var(--heading-font); font-size: 0.875em; font-weight: 500;}",
+        ".custom-card .text {font-size: 0.875em; font-weight: 400;}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "press_section",
+        "eyebrow": "",
+        "title": "",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "",
+        "text_size": 4,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "card_expandable": false,
+        "cards_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "card_text_align": "left",
+        "card_title_size": 5,
+        "title_at_top": false,
+        "card_text_size": 3,
+        "cta_style": "btn",
+        "cta_size": "normal",
+        "cta_spacing": 0,
+        "card_border_radius": 0,
+        "card_border": false,
+        "card_padding_desktop": 5,
+        "card_padding_mobile": 5,
+        "image_position": "left",
+        "image_height": "auto",
+        "image_width": 5,
+        "image_offset": 0,
+        "image_border_radius": 0,
+        "image_padding": true,
+        "image_border": false,
+        "image_shadow": false,
+        "enable_custom_items": false,
+        "items_per_view_desktop": 4,
+        "items_per_view_tablet": 4,
+        "items_per_view_mobile": 1,
+        "show_dots": true,
+        "show_arrows": true,
+        "arrows_position": "top",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "grid",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 450,
+        "items_spacing_mobile": 100,
+        "text_align": "center",
+        "section_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "content_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "border_radius": 0,
+        "text_padding": 0,
+        "text_padding_mobile": 0,
+        "section_padding_top": 0,
+        "section_padding_bottom": 100
+      }
+    },
+    "banner_UKAHep": {
+      "type": "banner",
+      "blocks": {
+        "content_title_tKPUJh": {
+          "type": "content_title",
+          "disabled": true,
+          "settings": {
+            "title": "How to refer friends and family",
+            "is_h1": false,
+            "title_size": 3
+          }
+        },
+        "content_image_BJTKte": {
+          "type": "content_image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/image_9.jpg",
+            "link": "",
+            "width": 75,
+            "width_mobile": 100,
+            "border_radius": 0,
+            "border": false,
+            "caption": "",
+            "caption_position": "bottom",
+            "caption_style": "normal",
+            "caption_size": 4,
+            "caption_spacing": 1,
+            "caption_spacing_mobile": 1
+          }
+        }
+      },
+      "block_order": [
+        "content_title_tKPUJh",
+        "content_image_BJTKte"
+      ],
+      "settings": {
+        "video_iframe_desktop": "",
+        "image_desktop": "shopify://shop_images/Rewards.png",
+        "video_iframe_mobile": "",
+        "content_color_scheme_desktop": "scheme-1",
+        "content_color_scheme_mobile": "",
+        "custom_background_desktop": "#999999",
+        "custom_background_mobile": "",
+        "section_color_scheme": "",
+        "tint_type": "box",
+        "tint_color": "#ffffff",
+        "tint_opacity": 100,
+        "tint_border_radius": 0,
+        "text_width": 40,
+        "text_padding": 80,
+        "text_position_desktop": "justify-content-center align-items-center",
+        "text_align_desktop": "text-center",
+        "text_width_mobile": 30,
+        "text_padding_mobile": 100,
+        "text_position_mobile": "justify-content-center align-items-center",
+        "text_align_mobile": "text-center",
+        "section_height": "first_image",
+        "layout_mobile": "mobile-image-background",
+        "section_height_mobile": "first_image",
+        "full_width": true,
+        "full_width_mobile": true,
+        "border_radius": 0,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "custom_code_4EWnk6": {
+      "type": "custom_code",
+      "settings": {
+        "code": "<script>\n  const smilePanel = () => document.getElementById(\"join-smile-btn\").addEventListener('click', (event) => {\n      event.preventDefault();\n      event.stopImmediatePropagation();\n      SmileUI.openPanel(); // Opens the panel \n    });\n  \n  window.onload = smilePanel();\n</script>",
+        "section_color_scheme": "",
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "page_hero",
+    "page_main",
+    "info_cards_63e3rj",
+    "info_cards_ap8Tat",
+    "info_cards_E6gzBD",
+    "banner_UKAHep",
+    "custom_code_4EWnk6"
+  ]
+}

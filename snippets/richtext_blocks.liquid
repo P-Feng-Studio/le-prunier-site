@@ -1,0 +1,176 @@
+{% if block.type contains 'content_' %}
+  {%- if block.settings.badge != blank -%}
+    <div class="badge-wrap {{block.settings.style}}" {{ block.shopify_attributes }}>
+      <div class="badge {{block.settings.style}} {{block.settings.badge | handle}}">{{block.settings.badge | replace: '[Store Name]', shop.name}}</div>
+    </div>
+  {%- endif -%}
+  {%- if block.settings.title != blank -%}
+    {{ '<' }}{%- if block.settings.is_h1 -%}h1{%- else -%}h2{%- endif %} class="title {{block.settings.title_size | replace: 0, '1-xl' | replace: -1, '1-xxl' | prepend: 'h' }}" {{ block.shopify_attributes }}{{ '>' }}
+      {{block.settings.title | replace: '[br]', '<br/>' | replace: '[hi]', '<span class="highlight">' | replace: '[/hi]', '</span>' |  replace: '[hi2]', '<span class="highlight2">' | replace: '[/hi2]', '</span>' | replace: '[r]', '<sup class="registered">®</sup>' }}
+    {{ '</' }}{%- if block.settings.is_h1 -%}h1{%- else -%}h2{%- endif -%}{{ '>' }}
+  {%- endif -%}
+  {%- if block.settings.text != blank and block.settings.text != '<p></p>' -%}
+    <div class="text {{block.settings.text_style}} {{block.settings.text_size | prepend: 'p'}}" {{ block.shopify_attributes }}>{{block.settings.text | replace: '[Store Name]', shop.name | replace: '[[', '<span class="code highlight">' | replace: ']]', '</span>' | replace: '®', '<sup class="registered">®</sup>' }}</div>
+  {%- endif -%}
+  {%- if block.settings.list != blank and block.settings.list != '<p></p>' -%}
+    <div class="text {{block.settings.text_style}} {{block.settings.text_size | prepend: 'p'}}" {{ block.shopify_attributes }}>
+      {%- if block.settings.list_style == 'decimal' -%}
+        <ol>{{block.settings.list | replace: 'p>', 'li>' | replace: '<li>--</li>', '<ol>' | replace: '<li>/--</li>', '</ol>'}}</ol>
+      {%- else -%}
+        <ul>{{block.settings.list | replace: 'p>', 'li>' | replace: '<li>--</li>', '<ul>' | replace: '<li>/--</li>', '</ul>'}}</ul>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  {%- if block.settings.image != blank -%}
+    <div class="media-block block-{{block.id}} {% if block.settings.caption != blank %}caption-true{% endif %} {% if block.settings.caption_position == 'right' %}caption-right{% endif %}" {{ block.shopify_attributes }}>
+      <style>
+        .block-{{block.id}} {
+          --media-block-width: {{block.settings.width}}{%- if block.settings.caption != blank -%}rem{%- else -%}%{%- endif -%};
+          --media-block-border-radius: {{block.settings.border_radius}}em;
+          --media-block-caption-spacing: {{block.settings.caption_spacing}}rem;
+        }
+        @media(max-width:{{settings.breakpoint_mobile}}){
+          .block-{{block.id}} {
+            --media-block-width: {{block.settings.width_mobile}}{%- if block.settings.caption != blank -%}rem{%- else -%}%{%- endif -%};
+            --media-block-caption-spacing: {{block.settings.caption_spacing_mobile}}rem;
+          }
+        }
+      </style>
+      {{ '<' }}{%- if block.settings.link != blank -%}a href="{{block.settings.link}}"{%- else -%}div{%- endif %} class="{% if block.settings.caption_position == 'right' %}flex align-items-center{% endif %}"{{ '>' }}
+        <img alt="{{block.settings.image.alt}}" class="lazyload {% if block.settings.border %}scheme-border-box{% endif %} {% if block.settings.caption != blank %}{% if section.settings.text_align == 'center' %}large--center{% endif %} {% if section.settings.text_align_mobile == 'center' %}medium-down--center{% endif %}{% endif %}" data-sizes="auto" src="{% render 'image_placeholder', image: block.settings.image %}" data-srcset="{% render 'lazy_src', image: block.settings.image %}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" {% if block.settings.image.presentation.focal_point != blank %}style="object-position: {{block.settings.image.presentation.focal_point}};"{% endif %} />
+        {%- if block.settings.caption != blank and block.settings.caption != '<p></p>' -%}
+          <div class="caption {{block.settings.caption_size | prepend: 'p'}} {{block.settings.caption_style}}">{{block.settings.caption}}</div>
+        {%- endif -%}
+      {{ '</' }}{%- if block.settings.link != blank -%}a{%- else -%}div{%- endif %}{{ '>' }}
+    </div>
+  {%- endif -%}
+  {%- if block.settings.video_mp4 != blank or block.settings.video_iframe != blank -%}
+    <div class="media-block block-{{block.id}}" {{ block.shopify_attributes }}>
+      <style>
+        .block-{{block.id}} {
+          --media-block-width: {{block.settings.width}}%;
+          --media-block-border-radius: {{block.settings.border_radius}}em; 
+          --media-block-height: {{block.settings.video_orientation | replace: 'landscape', '56.25%' | replace: 'square', '100%' | replace: 'portrait', '150%' | default: '100%' }};
+          --media-block-caption-spacing: {{block.settings.caption_spacing}}rem;
+        }
+        @media(max-width:{{settings.breakpoint_mobile}}){
+          .block-{{block.id}} {
+            --media-block-width: {{block.settings.width_mobile}}%; 
+            --media-block-caption-spacing: {{block.settings.caption_spacing_mobile}}rem;
+          }
+        }
+      </style>
+      {%- if block.settings.video_mp4 != blank -%}
+        {%- assign videoObject = block.settings.video_mp4 -%}
+        <video class="block-mp4 lazyload {% if block.settings.border %}scheme-border-box{% endif %}" preload="none" muted controls playsinline poster="{{videoObject.preview_image | image_url: width: 4100}}" {% if videoObject.presentation.focal_point != blank %}style="object-position: left {{videoObject.presentation.focal_point | split: ' ' | last}};"{% endif %}>
+          {% for videoSource in videoObject.sources %}
+            <source src="{{videoSource.url}}" type="{{videoSource.mime_type}}" />
+          {% endfor %}
+        </video>
+      {%- elsif block.settings.video_iframe != blank -%}
+        {%- if block.settings.video_iframe.type == 'youtube' -%}
+          <div class="iframe-block-wrap {% if block.settings.border %}scheme-border-box{% endif %}">
+            <iframe class="block-youtube" data-type="youtube" data-video-id="{{block.settings.video_iframe.id}}" frameborder="0" allowfullscreen allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" title="YouTube video player" width="1280" height="720" src="//www.youtube.com/embed/{{block.settings.video_iframe.id}}?autohide=0&cc_load_policy=0&fs=1&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&enablejsapi=1&origin={{shop.url | url_escape}}&widgetid=1" tabindex="-1"></iframe>
+          </div>
+        {%- else -%}
+          <div class="iframe-block-wrap {% if block.settings.border %}scheme-border-box{% endif %}">
+            <iframe class="block-vimeo" src="//player.vimeo.com/video/{{block.settings.video_iframe.id}}?title=0&byline=0" width="480" height="270" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen title="Vimeo Video Player" data-ready="true" tabindex="-1">></iframe>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+      {%- if block.settings.caption != blank and block.settings.caption != '<p></p>' -%}
+        <div class="caption {{block.settings.caption_size | prepend: 'p'}} {{block.settings.caption_style}}">{{block.settings.caption}}</div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  {%- if block.settings.liquid != blank -%}
+    <div class="liquid" {{ block.shopify_attributes }}>{{block.settings.liquid}}</div>
+  {%- endif -%}
+  {%- if block.settings.button != blank or block.settings.button_2 != blank -%}
+    <div class="btn-wrap" {{ block.shopify_attributes }}>
+      {%- if block.settings.button != blank -%}
+        {%- if block.settings.cta_style contains 'link' and settings.link_arrow != 'none' -%}
+          {%- capture linkIcon -%}{%- render 'icons', icon: settings.links_arrow -%}{%- endcapture -%}
+        {%- endif -%}
+        <a href="{{block.settings.link}}" class="{{block.settings.cta_style}}" aria-label="{{ block.settings.title }}">
+          {{block.settings.button}}{{linkIcon}}
+        </a>
+      {%- endif -%}
+      {%- if block.settings.button_2 != blank -%}
+        {%- if block.settings.cta_style2 contains 'link' and settings.link_arrow != 'none' -%}
+          {%- capture linkIcon2 -%}{%- render 'icons', icon: settings.links_arrow -%}{%- endcapture -%}
+        {%- endif -%}
+        <a href="{{block.settings.link_2}}" class="{{block.settings.cta_style2}}" aria-label="{{ block.settings.title }}">
+          {{block.settings.button_2}}{{linkIcon2}}
+        </a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- elsif block.type == 'separator' -%}
+  <div class="separator border-{{block.settings.border}} block-{{block.id}}" {{ block.shopify_attributes }}>
+    <style>@media (min-width: {{settings.breakpoint_tablet | plus: 0.001}}em){.block-{{block.id}} {--padding: {{block.settings.padding}}rem;}} @media (max-width: {{settings.breakpoint_tablet}}){.block-{{block.id}} {--padding: {{block.settings.padding_mobile}}rem;}}</style>
+  </div>
+{%- elsif block.type == 'decorative_image' -%}
+  {%- if block.settings.image != blank -%}
+    <div class="block-{{block.id}} decorative-image one-whole {% unless block.settings.show_on_desktop %}large--hide{% endunless %} {% unless block.settings.show_on_tablet %}medium--hide{% endunless %} {% unless block.settings.show_on_mobile %}small--hide{% endunless %}" {{ block.shopify_attributes }}>
+      <style>
+        .block-{{block.id}} .decorative-image-inner {position: relative; z-index: 1;}
+        .block-{{block.id}} .img-wrapper {position: absolute; border-radius: {{block.settings.border_radius | replace: '10', '1000'}}em; {% if block.settings.shadow %}box-shadow: var(--floating-box-shadow);{% endif %}}
+        .block-{{block.id}} .img-wrapper > * {border-radius: inherit;}
+        @media (min-width: {{settings.breakpoint_tablet | plus: 0.001}}em) {
+          .block-{{block.id}} .img-wrapper {width: {{block.settings.image_width_desktop}}%; {{block.settings.image_css_desktop}}; }
+        }
+        @media (max-width: {{settings.breakpoint_tablet}}) and (min-width: {{settings.breakpoint_mobile | plus: 0.001}}em) {
+          .block-{{block.id}} .img-wrapper {width: {{block.settings.image_width_tablet}}%; {{block.settings.image_css_tablet}}; }
+        }
+        @media (max-width: {{settings.breakpoint_mobile}}){
+          .block-{{block.id}} .img-wrapper {width: {{block.settings.image_width_mobile}}%; {{block.settings.image_css_mobile}}; }
+        }
+        {%- assign blockId = '.block-' | append: block.id -%}
+        {{block.settings.custom_css | replace: '[BLOCKID]', blockId}}
+      </style>
+      <div class="decorative-image-inner">
+        <div class="img-wrapper">
+          {%- if block.settings.image != blank -%}
+            <img alt="{{block.settings.image.alt | escape}}" class="lazyload {% if block.settings.border %}scheme-border-box{% endif %}" data-sizes="auto" src="{% render 'image_placeholder', image: block.settings.image %}" data-srcset="{% render 'lazy_src', image: block.settings.image %}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" {% if block.settings.image.presentation.focal_point != blank %}style="object-position: {{block.settings.image.presentation.focal_point}};"{% endif %} />
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+{%- elsif block.type == 'accordion_item' -%}
+  <div class="accordion scheme-border-bottom block-{{block.id}}" {{ block.shopify_attributes }}>
+    {%- if block.settings.image != blank -%}
+      <style>
+        .block-{{block.id}} {
+          --accordion-image-width: {{block.settings.image_width}}em;
+          --accordion-image-border-radius: {{block.settings.image_border_radius}}em;
+        }
+      </style>
+    {%- endif -%}
+    <button type="button" aria-expanded="false" class="accordion-trigger {% if block.settings.image != blank %}has-image{% endif %}" aria-controls="panel-{{section.id}}-{{block.id}}" id="button-{{section.id}}-{{block.id}}">
+      <div class="accordion-title flex align-items-center">
+        {%- if block.settings.image != blank -%}
+          <img alt="{{block.settings.image.alt}}" class="lazyload {% if block.settings.image_border %}scheme-border-box{% endif %}" data-sizes="auto" src="{% render 'image_placeholder', image: block.settings.image %}" data-srcset="{% render 'lazy_src', image: block.settings.image %}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" {% if block.settings.image.presentation.focal_point != blank %}style="object-position: {{block.settings.image.presentation.focal_point}};"{% endif %} />
+        {%- endif -%}
+        <div class="{{block.settings.title_style}} {{block.settings.title_size | prepend: 'p'}}">{{block.settings.title}}</div>
+      </div>
+      <div class="accordion-icon {{settings.accordions_icon}}"><i></i></div>
+    </button>
+    <div id="panel-{{section.id}}-{{block.id}}" role="region" aria-labelledby="button-{{section.id}}-{{block.id}}" class="accordion-panel expandable">
+      <div class="{{block.settings.text_size | prepend: 'p'}}">{{block.settings.content}}</div>
+    </div>
+  </div>
+{%- elsif block.type == 'newsletter_form' -%}
+  <div class="newsletter-form block-{{block.id}}" {{ block.shopify_attributes }}>
+    {%- render 'newsletter_form', block: block -%}
+  </div>
+{%- elsif block.type == 'password_form' -%}
+  <div class="password-block" {{ block.shopify_attributes }}>
+    {%- render 'password_form', block: block -%}
+  </div>
+{%- elsif block.type == 'countdown' and block.settings.date != blank -%}
+  <div class="countdown-block" {{ block.shopify_attributes }}>
+    {%- render 'util_countdown', block: block -%}
+  </div>
+{%- endif -%}

@@ -1,0 +1,206 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection_hero": {
+      "type": "collection_hero",
+      "blocks": {
+        "breadcrumb": {
+          "type": "breadcrumb",
+          "disabled": true,
+          "settings": {
+            "placement": "outside",
+            "color_scheme": "",
+            "text_align": "start",
+            "over_first_section": true,
+            "padding_top": 1.5,
+            "padding_bottom": 1.5,
+            "border_top": false,
+            "border_bottom": false,
+            "color_scheme_mobile": "",
+            "text_align_mobile": "start",
+            "hide_mobile": false,
+            "over_first_section_mobile": false,
+            "padding_top_mobile": 1.5,
+            "padding_bottom_mobile": 1.5,
+            "border_top_mobile": false,
+            "border_bottom_mobile": false
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "title": "[Collection Title]",
+            "title_size": 0
+          }
+        },
+        "richtext_rbjVUh": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>[Collection Description]</p>",
+            "text_style": "normal",
+            "text_size": 4
+          }
+        },
+        "liquid_q3K6aE": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{% if collection.handle == 'all' %}\n{% render 'icons', icon: 'trademark-logo' %}\n<style>svg.icon-trademark-logo { font-size: .5em; margin-bottom: 4em;}</style>\n{% endif %}"
+          }
+        },
+        "quantity": {
+          "type": "quantity",
+          "disabled": true,
+          "settings": {
+            "text_style": "subheading",
+            "text_size": 4
+          }
+        },
+        "subcategories": {
+          "type": "subcategories",
+          "settings": {
+            "menu": "main-menu",
+            "cards_color_scheme": "",
+            "cards_border": false,
+            "cards_border_radius": 0,
+            "images_border": false,
+            "images_border_radius": 50,
+            "items_spacing_desktop": 20,
+            "items_spacing_mobile": 15,
+            "slides_per_view_desktop": 6,
+            "slides_per_view_tablet": 6.2,
+            "slides_per_view_mobile": 4.5
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumb",
+        "title",
+        "richtext_rbjVUh",
+        "liquid_q3K6aE",
+        "quantity",
+        "subcategories"
+      ],
+      "custom_css": [],
+      "settings": {
+        "show_image": true,
+        "section_color_scheme": "scheme-cd7b7d83-0344-415e-a0a4-2b87e2fda4d9",
+        "content_color_scheme": "scheme-cd7b7d83-0344-415e-a0a4-2b87e2fda4d9",
+        "image_position": "row-reverse",
+        "image_position_mobile": "column-reverse",
+        "image_width": 100,
+        "image_height": "small",
+        "image_height_mobile": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "text_width": 25,
+        "text_position": "start",
+        "text_align": "left",
+        "text_width_mobile": 30,
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "background_image_desktop": true,
+        "background_image_mobile": true,
+        "text_color": "#000000",
+        "tint_type": "full",
+        "tint_color": "#ffffff",
+        "tint_opacity": 0,
+        "tint_border_radius": 0,
+        "content_vertical_alignment": "center",
+        "full_width": true,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "collection_subcategories": {
+      "type": "collection_subcategories",
+      "disabled": true,
+      "settings": {
+        "menu": "main-menu",
+        "eyebrow": "",
+        "title": "",
+        "is_h1": false,
+        "title_size": 3,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "items_per_view_desktop": 9,
+        "items_per_view_tablet": 6.5,
+        "items_per_view_mobile": 3.5,
+        "show_dots": false,
+        "show_arrows": false,
+        "arrows_position": "top",
+        "carousel_width": "left",
+        "carousel_width_mobile": "left",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "cards_border": false,
+        "cards_border_radius": 0,
+        "images_border": false,
+        "images_border_radius": 50,
+        "cards_color_scheme": "",
+        "full_width": false,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "carousel",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 50,
+        "text_padding_mobile": 50,
+        "section_padding_top": 50,
+        "section_padding_bottom": 0
+      }
+    },
+    "collection_main": {
+      "type": "collection_main",
+      "custom_css": [],
+      "settings": {
+        "content_color_scheme": "",
+        "cards_color_scheme": "",
+        "utils_show": true,
+        "utils_sticky": true,
+        "pagination_mode": "load_more",
+        "product_count_label": "none",
+        "page_size": 12,
+        "items_per_row": 3,
+        "items_per_row_tablet": 3,
+        "items_per_row_mobile": 2,
+        "grid_align": "flex-start",
+        "filters": true,
+        "filters_allowed_storefront_tags": "15-30, 30-45, 45-60, Men, Women",
+        "filters_layout": "sidebar",
+        "filters_default_state": "collapsed",
+        "filters_accordion_border_position": "below_items",
+        "filters_color_scheme": "scheme-673367b0-537b-4fae-8fcb-7d263696b209",
+        "filters_border_radius": 0,
+        "filters_border": false,
+        "section_padding_top": 100,
+        "section_padding_bottom": 100,
+        "section_padding_top_mobile": 100,
+        "section_padding_bottom_mobile": 100
+      }
+    }
+  },
+  "order": [
+    "collection_hero",
+    "collection_subcategories",
+    "collection_main"
+  ]
+}

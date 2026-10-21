@@ -1,0 +1,2101 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page_hero": {
+      "type": "page_hero",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "title": "[Page Title]",
+            "title_size": -1
+          }
+        }
+      },
+      "block_order": [
+        "title"
+      ],
+      "settings": {
+        "show_image": true,
+        "image": "shopify://shop_images/a774cdce22dfa6a91eb9687a48ca0fbf.jpg",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 100,
+        "image_height": "small",
+        "image_height_mobile": "small",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_width_mobile": 30,
+        "text_position_mobile": "center",
+        "text_align_mobile": "center",
+        "text_border_radius": 0,
+        "background_image_desktop": true,
+        "background_image_mobile": true,
+        "text_color": "#ffffff",
+        "tint_type": "full",
+        "tint_color": "#000000",
+        "tint_opacity": 20,
+        "tint_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "center",
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "page_main": {
+      "type": "page_main",
+      "disabled": true,
+      "settings": {
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 100,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": false,
+        "content_vertical_alignment": "start",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 0,
+        "text_padding_mobile": 0,
+        "section_padding_top": 100,
+        "section_padding_bottom": 100
+      }
+    },
+    "side_menu_8tHdry": {
+      "type": "side_menu",
+      "blocks": {
+        "custom_link_Rtgyka": {
+          "type": "custom_link",
+          "settings": {
+            "caption": "<p>About Le Prunier</p>",
+            "link": "#accordion_KBYDje"
+          }
+        },
+        "custom_link_3kYAN7": {
+          "type": "custom_link",
+          "settings": {
+            "caption": "<p>About Plum Beauty Oil</p>",
+            "link": "#accordion_EgfWNU"
+          }
+        },
+        "custom_link_xfjRaM": {
+          "type": "custom_link",
+          "settings": {
+            "caption": "<p>About Plum Spritz™</p>",
+            "link": "#accordion_zANWjT"
+          }
+        },
+        "custom_link_mHBVcf": {
+          "type": "custom_link",
+          "settings": {
+            "caption": "<p>About Plumscreen®</p>",
+            "link": "#accordion_gAUa4e"
+          }
+        },
+        "custom_link_bVa7ac": {
+          "type": "custom_link",
+          "settings": {
+            "caption": "<p>About Plumbody™</p>",
+            "link": "#accordion_XEBDeA"
+          }
+        },
+        "custom_link_9DcEpg": {
+          "type": "custom_link",
+          "settings": {
+            "caption": "<p>About Plumtox™</p>",
+            "link": "#accordion_KEQgt6"
+          }
+        },
+        "custom_link_d8pqVT": {
+          "type": "custom_link",
+          "settings": {
+            "caption": "<p>About Dried Plums</p>",
+            "link": "#accordion_jpbhAn"
+          }
+        },
+        "custom_link_kHrkNX": {
+          "type": "custom_link",
+          "settings": {
+            "caption": "<p>Shipping</p>",
+            "link": "#accordion_ENDhT6"
+          }
+        },
+        "custom_link_JAKkde": {
+          "type": "custom_link",
+          "settings": {
+            "caption": "<p>Orders & Subscriptions</p>",
+            "link": "#accordion_kDwLzp"
+          }
+        }
+      },
+      "block_order": [
+        "custom_link_Rtgyka",
+        "custom_link_3kYAN7",
+        "custom_link_xfjRaM",
+        "custom_link_mHBVcf",
+        "custom_link_bVa7ac",
+        "custom_link_9DcEpg",
+        "custom_link_d8pqVT",
+        "custom_link_kHrkNX",
+        "custom_link_JAKkde"
+      ],
+      "settings": {
+        "title": "",
+        "menu": "",
+        "hide_on_mobile": false,
+        "color_scheme": "scheme-4c1bceca-bb26-4cba-b41b-b148a7642107",
+        "width": 23,
+        "border_radius": 0,
+        "border": false,
+        "links_style": "normal",
+        "links_size": 4,
+        "image_position": "left",
+        "image_width": 5,
+        "image_width_mobile": 4,
+        "image_border_radius": 0,
+        "image_border": false,
+        "caption_spacing": 1,
+        "caption_spacing_mobile": 1
+      }
+    },
+    "accordion_KBYDje": {
+      "type": "accordion",
+      "blocks": {
+        "heading_CxkLJY": {
+          "type": "heading",
+          "settings": {
+            "title": "About Le Prunier"
+          }
+        },
+        "item_kH3PaK": {
+          "type": "item",
+          "settings": {
+            "title": "What does Le Prunier mean?",
+            "content": "<p>Le Prunier means the “the plum tree” in French. </p>"
+          }
+        },
+        "item_BQTwUW": {
+          "type": "item",
+          "settings": {
+            "title": "Where is Le Prunier made?",
+            "content": "<p>Our award-winning Plum Beauty Oil is grown, harvested and cold-pressed on our 4th generation family farm in Sutter County, California. This farm was founded in 1916 by our great-grandfather and operates today as the world’s largest organic grower and producer of plums. We are so proud to be continuing the family tradition with clean beauty!</p>"
+          }
+        },
+        "item_MqjP3i": {
+          "type": "item",
+          "settings": {
+            "title": "How is Le Prunier environmentally-sound, clean beauty?",
+            "content": "<p>Le Prunier is 100% <a href=\"https://www.leprunier.com/pages/sustainability\">sustainable</a>. Our Plum Beauty Oil is created by cold-pressing upcycled plum kernels, which were previously a waste product on the farm. The remaining flesh of the fruit is then used to create juice, dried fruit, baby food, etc., so nothing goes to waste. Our farm has been 100% powered by solar for the last ten years and we’ve been committed to organic farming for over 30 years. From start to finish, Le Prunier products remain all natural, ethical, and eco-friendly.</p>"
+          }
+        },
+        "item_WT3Lgj": {
+          "type": "item",
+          "settings": {
+            "title": "Is Le Prunier gluten free, vegan, and non-gmo?",
+            "content": "<p>Yes, Le Prunier is 100% gluten free, vegan and non-gmo. </p>"
+          }
+        },
+        "item_wMBCwY": {
+          "type": "item",
+          "settings": {
+            "title": "Is Le Prunier USDA Certified Organic?",
+            "content": "<p>Yes, our family farm is 100% Certified Organic; however, not all products are organic. Please refer to the ingredients list for details.</p>"
+          }
+        },
+        "item_QkbMbn": {
+          "type": "item",
+          "settings": {
+            "title": "Is Le Prunier tested on animals?",
+            "content": "<p>No, we will never test on animals. We are PETA Certified.</p>"
+          }
+        },
+        "item_FaikdL": {
+          "type": "item",
+          "settings": {
+            "title": "Do all Le Prunier products smell like Plum Beauty Oil?",
+            "content": "<p>While our other products smell of our signature subtle marzipan, our Plum Beauty Oil is a single ingredient and smells the most potent of the entire line due to the additional ingredients. </p>"
+          }
+        },
+        "item_JLQhtq": {
+          "type": "item",
+          "settings": {
+            "title": "When is the next product launching? ",
+            "content": "<p>We’ll be coming out with new products soon! Sign up on our <a href=\"https://www.leprunier.com\">mailing list</a> to get the latest updates from Le Prunier. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_CxkLJY",
+        "item_kH3PaK",
+        "item_BQTwUW",
+        "item_MqjP3i",
+        "item_WT3Lgj",
+        "item_wMBCwY",
+        "item_QkbMbn",
+        "item_FaikdL",
+        "item_JLQhtq"
+      ],
+      "custom_css": [
+        "util-accordion .category-title {margin-bottom: 3rem;}",
+        "util-accordion .category-title:not(:first-child) {margin-top: 3rem;}",
+        "util-accordion .accordion-title {text-transform: uppercase;}",
+        "util-accordion .accordion-panel p {color: var(--scheme-tabs-label-off);}"
+      ],
+      "settings": {
+        "category_dropdown": false,
+        "expand_multiple": false,
+        "expand_first": true,
+        "eyebrow": "",
+        "title": "",
+        "is_h1": true,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "scheme-1",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "center",
+        "text_align": "left",
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "content_vertical_alignment": "center",
+        "full_width": true,
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 50,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "accordion_EgfWNU": {
+      "type": "accordion",
+      "blocks": {
+        "heading_EWKBjG": {
+          "type": "heading",
+          "settings": {
+            "title": "About Plum Beauty Oil"
+          }
+        },
+        "item_Pxf7HF": {
+          "type": "item",
+          "settings": {
+            "title": "How is Plum Beauty Oil made?",
+            "content": "<p>We collect the discarded organic plum kernels which were previously a waste product, then we use a proprietary extraction method to cold-press the oil. We press regularly to ensure our oil is always as fresh as possible! </p>"
+          }
+        },
+        "item_Y4MnYb": {
+          "type": "item",
+          "settings": {
+            "title": "What skin type is this oil best suited for?",
+            "content": "<p>All skin types including sensitive, acne and allergy prone skin. </p>"
+          }
+        },
+        "item_QfdVXa": {
+          "type": "item",
+          "settings": {
+            "title": "What does Plum Beauty Oil smell like?",
+            "content": "<p>The natural scent of our Plum Beauty Oil is reminiscent of marzipan or a subtle sweet almond scent. We never add fragrance. <br/></p>"
+          }
+        },
+        "item_4AXaKg": {
+          "type": "item",
+          "settings": {
+            "title": "Can you use Plum Beauty Oil in place of a moisturizer?",
+            "content": "<p>Yes, our Plum Beauty Oil can be used in place of your moisturizer or used in combination with your current skincare routine. It’s multi-purpose and naturally rich in Vitamin E. </p>"
+          }
+        },
+        "item_Ux8UN9": {
+          "type": "item",
+          "settings": {
+            "title": "I have acne and oily-prone skin. Will your oil cause me to break out?",
+            "content": "<p>No, our Plum Beauty Oil is non-comedogenic so it won’t clog pores or promote acne. In fact, many customers have told us it has helped heal breakout faster. </p>"
+          }
+        },
+        "item_XzJHw4": {
+          "type": "item",
+          "settings": {
+            "title": "Can pregnant women use this product?",
+            "content": "<p>Yes, our co-founder Jacqueline used it throughout her pregnancy. Our oil is hypoallergenic and gentle for sensitive skin, however, to determine your comfort level and best practices we recommend speaking to your doctor first. We are also Pediatrician Approved. </p>"
+          }
+        },
+        "item_jJ4QnF": {
+          "type": "item",
+          "settings": {
+            "title": "Can men use Le Prunier Plum Beauty Oil?",
+            "content": "<p>Yes, it’s unisex! You can moisturize your face, body and facial hair with Le Prunier Plum Beauty Oil.</p>"
+          }
+        },
+        "item_VjEVG6": {
+          "type": "item",
+          "settings": {
+            "title": "Is Le Prunier TSA approved?",
+            "content": "<p>Yes, our full size 30ml Plum Beauty Oil is TSA approved. We also created our 3.7ml Deluxe Minis in a convenient 3.7ml travel size. Both are perfect for on-the-go glow!</p>"
+          }
+        },
+        "item_fMwHAH": {
+          "type": "item",
+          "settings": {
+            "title": "What is the shelf life of Plum Beauty Oil?",
+            "content": "<p>Plum Beauty Oil has a 24 month PAO (period after opening) which can be found on packaging. Each 30ml bottle should last 1-2 months depending upon frequency of usage. We recommend signing up for a monthly or bi-monthly subscription to save 10% and never run out! You can cancel at any time (no hidden fees or restrictions). </p>"
+          }
+        },
+        "item_kWYGQJ": {
+          "type": "item",
+          "settings": {
+            "title": "Can I use Plum Beauty Oil under my eyes?",
+            "content": "<p>Yes, Plum Beauty Oil is gentle enough to use around the eye area and helps to prevent fine lines and wrinkles. </p>"
+          }
+        },
+        "item_bcintf": {
+          "type": "item",
+          "settings": {
+            "title": "What are other ways you can use Plum Beauty Oil?",
+            "content": "<p>Applying a few drops of Plum Beauty Oil to the palm of your hand and gently blend together with concealer to create a smooth finish for under the eyes. It helps you to look refreshed after a long day of work!</p><p>After cleansing your face in the morning, apply Le Prunier Plum Beauty Oil to your face and let it absorb into the skin. After a few minutes, layer on sunscreen for an added antioxidant boost. </p><p>You can apply a generous amount in the evening after cleansing and toning. Rub it in your hands for easier application and gently press it onto the face, neck and décolleté. You can even use a gua sha tool or a jade roller to further penetrate the oil into the skin. </p><p>Le Prunier does wonders to the ends of hair! After showering, apply a few drops to the ends of damp hair to help nourish the ends. Plum Beauty Oil helps protect against heat damage and smells amazing as well! </p><p>When suffering from extremely dry skin in the winter, Le Prunier Plum Beauty Oil helps calm and nourish the skin. Applying it to the body after showering feels like an indulgent spa treatment.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_EWKBjG",
+        "item_Pxf7HF",
+        "item_Y4MnYb",
+        "item_QfdVXa",
+        "item_4AXaKg",
+        "item_Ux8UN9",
+        "item_XzJHw4",
+        "item_jJ4QnF",
+        "item_VjEVG6",
+        "item_fMwHAH",
+        "item_kWYGQJ",
+        "item_bcintf"
+      ],
+      "custom_css": [
+        "util-accordion .category-title {margin-bottom: 3rem;}",
+        "util-accordion .category-title:not(:first-child) {margin-top: 3rem;}",
+        "util-accordion .accordion-title {text-transform: uppercase;}",
+        "util-accordion .accordion-panel p {color: var(--scheme-tabs-label-off);}"
+      ],
+      "settings": {
+        "category_dropdown": false,
+        "expand_multiple": false,
+        "expand_first": true,
+        "eyebrow": "",
+        "title": "",
+        "is_h1": true,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "scheme-1",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "center",
+        "text_align": "left",
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "content_vertical_alignment": "center",
+        "full_width": true,
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 50,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "accordion_Ve6dYj": {
+      "type": "accordion",
+      "blocks": {
+        "heading_KDVCkX": {
+          "type": "heading",
+          "settings": {
+            "title": "About Plum Beauty Oil MADE SAFE®"
+          }
+        },
+        "item_LKEGc4": {
+          "type": "item",
+          "settings": {
+            "title": "HOW IS PLUM BEAUTY OIL MADE SAFE® CREATED?",
+            "content": "<p>We collect the discarded plum kernels which were previously a waste product, then we use a proprietary extraction method to cold-press the oil. We press regularly to ensure our oil is always as fresh as possible!</p>"
+          }
+        },
+        "item_pgcktY": {
+          "type": "item",
+          "settings": {
+            "title": "WHAT SKIN TYPES IS THIS OIL BEST SUITED FOR?",
+            "content": "<p>All skin types including sensitive, acne and allergy prone skin.</p>"
+          }
+        },
+        "item_pi4JfY": {
+          "type": "item",
+          "settings": {
+            "title": "WHAT DOES PLUM BEAUTY OIL SMELL LIKE?",
+            "content": "<p>The natural scent of our Plum Beauty Oil is reminiscent of marzipan or a subtle sweet almond scent. We never add fragrance.</p>"
+          }
+        },
+        "item_aDHynA": {
+          "type": "item",
+          "settings": {
+            "title": "CAN I USE PLUM BEAUTY OIL IN PLACE OF A MOISTURIZER?",
+            "content": "<p>Yes, our Plum Beauty Oil can be used in place of your moisturizer and in most cases, can be used in tandem with your current moisturizer. It’s multi-purpose and naturally rich in Vitamin E.</p>"
+          }
+        },
+        "item_pmANBz": {
+          "type": "item",
+          "settings": {
+            "title": "I HAVE ACNE PRONE/OILY SKIN. WILL THIS OIL CAUSE ME TO BREAK OUT?",
+            "content": "<p>No, our Plum Beauty Oil is non-comedogenic so it won’t clog pores or promote acne. In fact, many customers have told us it has helped heal breakouts faster.</p>"
+          }
+        },
+        "item_84NMRr": {
+          "type": "item",
+          "settings": {
+            "title": "IS THIS PRODUCT SAFE TO USE DURING PREGNANCY?",
+            "content": "<p>Yes, we are Pediatrician Approved. Our co-founder Jacqueline used it throughout her pregnancy. Our oil is hypoallergenic and gentle for sensitive skin, however, to determine your comfort level and best practices we recommend speaking to your doctor first.</p>"
+          }
+        },
+        "item_etkdpT": {
+          "type": "item",
+          "settings": {
+            "title": "CAN MEN USE PLUM BEAUTY OIL?",
+            "content": "<p>Yes, it’s unisex! You can moisturize your face and facial hair with Le Prunier Plum Beauty Oil.</p>"
+          }
+        },
+        "item_nxcpBW": {
+          "type": "item",
+          "settings": {
+            "title": "WHAT IS THE SHELF LIFE OF THIS PRODUCT?",
+            "content": "<p>Plum Beauty Oil has a 24 month PAO (period after opening) which can be found on the packaging. Each 30ml bottle should last 1–2 months depending upon frequency of usage. We recommend signing up for a monthly or bi-monthly subscription to save 10% and never run out! You can cancel at any time (no hidden fees or restrictions).</p>"
+          }
+        },
+        "item_g4z4y7": {
+          "type": "item",
+          "settings": {
+            "title": "CAN I USE PLUM BEAUTY OIL UNDER MY EYES?",
+            "content": "<p>Yes, Plum Beauty Oil is gentle enough to use around the eye area and helps to prevent fine lines and wrinkles.</p>"
+          }
+        },
+        "item_hgcJiT": {
+          "type": "item",
+          "settings": {
+            "title": "WHAT OTHER WAYS CAN PLUM BEAUTY OIL BE USED?",
+            "content": "<ul><li>Applying a few drops of Plum Beauty Oil to the palm of your hand and gently blend together with concealer to create a smooth finish for under the eyes. It helps you to look refreshed after a long day of work!</li><li>After cleansing your face in the morning, apply Le Prunier Plum Beauty Oil to your face and let it absorb into the skin. After a few minutes, layer on sunscreen for an added antioxidant boost.</li><li>You can apply a generous amount in the evening after cleansing and toning. Rub it in your hands for easier application and gently press it onto the face, neck and décolleté. You can even use a gua sha tool or a jade roller to further penetrate the oil into the skin.</li><li>Plum Beauty Oil  does wonders for  the ends of hair! After showering, apply a few drops to the ends of damp hair to help nourish mid-lengths and ends. Plum Beauty Oil helps protect against heat damage and smells amazing as well!</li></ul>"
+          }
+        },
+        "item_MANQwf": {
+          "type": "item",
+          "settings": {
+            "title": "WHAT SAFETY TESTS HAVE BEEN PERFORMED ON THIS PRODUCT?",
+            "content": "<p>Plum Beauty Oil is safe for all skin types and extremely gentle to the skin. All Le Prunier products have undergone and passed rigorous industry-standard comprehensive safety testing with third-party labs, including stability.</p>"
+          }
+        },
+        "item_4Hge4X": {
+          "type": "item",
+          "settings": {
+            "title": "IS THERE ANY ADDED FRAGRANCE?",
+            "content": "<p>No, Plum Beauty Oil does not contain any added fragrance.</p>"
+          }
+        },
+        "item_FWEy9M": {
+          "type": "item",
+          "settings": {
+            "title": "WHAT DOES PLUM BEAUTY OIL SMELL LIKE?",
+            "content": "<p>Plum beauty oil has an all natural almond-like scent that is reminiscent of marzipan. We do not add any fragrance, and this scent profile is all natural to the cold-pressed plums.</p>"
+          }
+        },
+        "item_brVYYP": {
+          "type": "item",
+          "settings": {
+            "title": "IS THIS PRODUCT FRAGRANCE-FREE AND ESSENTIAL OIL-FREE?",
+            "content": "<p>Yes, Plum Beauty Oil is both fragrance-free and essential oil-free.</p>"
+          }
+        },
+        "item_yNKtFp": {
+          "type": "item",
+          "settings": {
+            "title": "WHERE CAN I PURCHASE THE PRODUCT?",
+            "content": "<p>It’s currently available on our website,<a href=\"http://www.leprunier.com\"> <span style=\"text-decoration:underline\">www.leprunier.com</span></a>, and is available at select domestic and international retailers as of 2025.We also offer international shipping from our website. Please see a full list of stockists <a href=\"https://leprunier.com/pages/stockists\"><span style=\"text-decoration:underline\">here.</span></a></p>"
+          }
+        },
+        "item_RLjkfx": {
+          "type": "item",
+          "settings": {
+            "title": "WHAT IS MADE SAFE® CERTIFIED? MADE SAFE®",
+            "content": "<p>MADE SAFE® is the only human health and ecosystem-focused product certification program. Their mission is to revolutionize how consumer products are made, thereby eliminating the use of harmful chemicals from the marketplace to ensure a safe and sustainable future for all. The independent, third-party, MADE SAFE® certification is issued by Nontoxic Certified (NTC) – a not-for-profit, 501(c)3 company. NTC confirms that individual product ingredients at in-use concentrations are at “safe” levels as determined by authoritative sources on health and safety, including the International Agency for the Registry of Carcinogens, Safe Drinking Water and Toxic Enforcement Act of 1986 (commonly known as California Proposition 65) and European Commission list of Endocrine Disruptors and substances that at Carcinogenic, Mutagenic or Toxic for Reproduction. For more information, go to madesafe.org.</p>"
+          }
+        },
+        "item_wzCLfY": {
+          "type": "item",
+          "settings": {
+            "title": "IS PLUM BEAUTY OIL MADE SAFE® CERTIFIED NON-TOXIC?",
+            "content": "<p>Yes! It’s free from over 15,000 banned or restricted substances. This list includes known or probable harmful chemicals such as carcinogens, developmental toxins, reproductive toxins, endocrine disruptors, neurotoxins, and persistent pollutants.</p>"
+          }
+        },
+        "item_z6mhgh": {
+          "type": "item",
+          "settings": {
+            "title": "WHAT MAKES THIS OIL STAND OUT FROM OTHER OILS ON THE MARKET?",
+            "content": "<p>Not only is Plum Beauty Oil MADE SAFE® Certified, but it is safe for the skin and the environment. This product is made from nature using one singular ingredient to minimize any waste and maintain the simplicity of the product. This product is designed to protect the skin and the ecosystem from harmful chemicals and processes.</p>"
+          }
+        },
+        "item_gJmyMX": {
+          "type": "item",
+          "settings": {
+            "title": "WHAT IS THE DIFFERENCE BETWEEN PLUM BEAUTY OIL RESERVE AND PLUM BEAUTY OIL MADE SAFE®?",
+            "content": "<p>Plum Beauty Oil RESERVE is our most exclusive formulation available only on subscription via our <a href=\"http://leprunier.com\"><span style=\"text-decoration:underline\">leprunier.com</span></a>  — crafted from a single annual harvest of 100% USDA-Certified Organic plums grown on our family estate. This limited-edition oil embodies the purity and richness of our most pristine fruit, offering a truly elevated experience. Plum Beauty Oil MADE SAFE® remains a clean, non-toxic and safe option you can trust. It is MADE SAFE® verified and crafted with the same proprietary process, but it is not certified organic. Both versions share the same clinically-proven benefits. To learn more about MADE SAFE® certification,<a href=\"https://madesafe.org/\"> <span style=\"text-decoration:underline\">click here</span></a>.  </p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_KDVCkX",
+        "item_LKEGc4",
+        "item_pgcktY",
+        "item_pi4JfY",
+        "item_aDHynA",
+        "item_pmANBz",
+        "item_84NMRr",
+        "item_etkdpT",
+        "item_nxcpBW",
+        "item_g4z4y7",
+        "item_hgcJiT",
+        "item_MANQwf",
+        "item_4Hge4X",
+        "item_FWEy9M",
+        "item_brVYYP",
+        "item_yNKtFp",
+        "item_RLjkfx",
+        "item_wzCLfY",
+        "item_z6mhgh",
+        "item_gJmyMX"
+      ],
+      "name": "Made Safe Accordion",
+      "settings": {
+        "category_dropdown": false,
+        "expand_multiple": false,
+        "expand_first": true,
+        "eyebrow": "",
+        "title": "",
+        "is_h1": true,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "scheme-1",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "center",
+        "text_align": "left",
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "content_vertical_alignment": "center",
+        "full_width": true,
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 50,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "accordion_A3PrQM": {
+      "type": "accordion",
+      "blocks": {
+        "heading_z4Br4V": {
+          "type": "heading",
+          "settings": {
+            "title": "About Plum Beauty Oil Reserve"
+          }
+        },
+        "item_xrPiNB": {
+          "type": "item",
+          "settings": {
+            "title": "IS PLUM BEAUTY OIL RESERVE CERTIFIED ORGANIC?",
+            "content": "<p>Yes, Reserve is USDA Certified Organic.</p>"
+          }
+        },
+        "item_fFbKzr": {
+          "type": "item",
+          "settings": {
+            "title": "ARE BOTH PLUM BEAUTY OIL MADE SAFE® AND PLUM BEAUTY OIL RESERVE SOURCED FROM THE TAYLOR FAMILY FARM?",
+            "content": "<p>Yes—both oils are grown, harvested, and cold-pressed on our 100-year-old California family farm. The production process is nearly identical, however, Plum Beauty Oil Reserve is 100% USDA Certified Organic while Plum Beauty Oil is MADE SAFE® verified and non-toxic but not organic. Both versions share the same clinically-proven benefits.</p>"
+          }
+        },
+        "item_ENrXqq": {
+          "type": "item",
+          "settings": {
+            "title": "IS ONE OIL MORE POTENT THAN THE OTHER? ARE THEY BOTH SAFE FOR SENSITIVE SKIN?",
+            "content": "<p>Both formulas are packed with the same skin-loving nutrients and are suitable for sensitive skin. The primary difference is that RESERVE is 100% organic and crafted from a single annual harvest—making it vintage-specific and seasonally unique.</p>"
+          }
+        },
+        "item_mdbXNg": {
+          "type": "item",
+          "settings": {
+            "title": "I'VE BEEN A LONG-TIME USER OF PLUM BEAUTY OIL. WHICH VERSION HAVE I USED?",
+            "content": "<p>If you’ve been a long-time fan of our original Plum Beauty Oil, you’ve experienced what is now called Plum Beauty Oil RESERVE—our most premium, single-harvest, organic formulation. And don’t worry—our classic Plum Beauty Oil remains the same beloved formula. It’s still cold-pressed from upcycled plum kernels, 100% natural, non-toxic, and packed with antioxidants—just like always. The main difference? Reserve is a limited-edition expression of a single harvest, crafted from certified organic plums. Two beautiful choices—same commitment to clean, high-performance skincare.</p>"
+          }
+        },
+        "item_eYPUqd": {
+          "type": "item",
+          "settings": {
+            "title": "DO PLUM BEAUTY OIL RESERVE AND PLUM BEAUTY OIL MADE SAFE® HAVE DIFFERENT SHELF LIVES?",
+            "content": "<p>No—the shelf life is the same for both oils.</p>"
+          }
+        },
+        "item_L7TLp9": {
+          "type": "item",
+          "settings": {
+            "title": "WHERE CAN I PURCHASE PLUM BEAUTY OIL RESERVE?",
+            "content": "<p>Plum Beauty Oil RESERVE is available exclusively at <a href=\"http://leprunier.com\"><span style=\"text-decoration:underline\">leprunier.com</span></a> for subscribers. Due to its limited, once-a-year harvest, it will not be sold through our retail partners. However, you can continue to purchase our Plum Beauty Oil MADE SAFE® at retailers. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_z4Br4V",
+        "item_xrPiNB",
+        "item_fFbKzr",
+        "item_ENrXqq",
+        "item_mdbXNg",
+        "item_eYPUqd",
+        "item_L7TLp9"
+      ],
+      "name": "Reserve Accordion",
+      "settings": {
+        "category_dropdown": false,
+        "expand_multiple": false,
+        "expand_first": true,
+        "eyebrow": "",
+        "title": "",
+        "is_h1": true,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "scheme-1",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "center",
+        "text_align": "left",
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "content_vertical_alignment": "center",
+        "full_width": true,
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 50,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "accordion_zANWjT": {
+      "type": "accordion",
+      "blocks": {
+        "heading_CACykw": {
+          "type": "heading",
+          "settings": {
+            "title": "About Plum Spritz™"
+          }
+        },
+        "item_7RUqpk": {
+          "type": "item",
+          "settings": {
+            "title": "IS THE PRODUCT SAFE FOR USE DURING PREGNANCY?",
+            "content": "<p>Plum Spritz™ is suitable to use during pregnancy and while breastfeeding. As with any new product, we always recommend consulting with your dermatologist or doctor prior to use.</p>"
+          }
+        },
+        "item_6k7twD": {
+          "type": "item",
+          "settings": {
+            "title": "WHAT SAFETY TESTING HAVE YOU PERFORMED?",
+            "content": "<p>Plum Spritz™ is safe for all skin types and extremely gentle to the skin. All Le Prunier products have undergone and passed rigorous industry standard comprehensive safety testing with 3rd party labs, including stability. Additionally, Plum Spritz™ is hypoallergenic certified, allergy tested & certified and contains no added fragrances or essential oils.</p>"
+          }
+        },
+        "item_BRtfcn": {
+          "type": "item",
+          "settings": {
+            "title": "IS THIS PRODUCT SILICONE FREE, ETHANOL, AND ALCOHOL FREE?",
+            "content": "<p>Yes, Plum Spritz™ is silicone free, ethanol free, and alcohol free.</p>"
+          }
+        },
+        "item_jVtyWP": {
+          "type": "item",
+          "settings": {
+            "title": "IS THIS PRODUCT NUT-FREE, GLUTEN-FREE, AND SOY-FREE?",
+            "content": "<p>Yes, Plum Spritz™ is nut-free, gluten-free, and soy-free.</p>"
+          }
+        },
+        "item_YgKHeg": {
+          "type": "item",
+          "settings": {
+            "title": "IS THIS PRODUCT SULFATE AND PARABEN FREE?",
+            "content": "<p>Yes, Plum Spritz™ is sulfate free and paraben free.</p>"
+          }
+        },
+        "item_HhTETi": {
+          "type": "item",
+          "settings": {
+            "title": "IS THIS PRODUCT FRAGRANCE-FREE AND ESSENTIAL OIL-FREE?",
+            "content": "<p>Yes, Plum Spritz™ is fragrance-free and essential oil-free.</p>"
+          }
+        },
+        "item_D63cda": {
+          "type": "item",
+          "settings": {
+            "title": "IS THE PRODUCT SUSTAINABLE?",
+            "content": "<p>Yes, the leading active in Plum Spritz™ is Plum Beauty Oil which is derived from sustainably sourced plum byproducts from our 107-year-old family farm in California. We embrace a farm-to-face approach to reduce our carbon footprint by sourcing ingredients locally. To learn more about our overall commitment to environmental sustainability, click here.</p>"
+          }
+        },
+        "item_9aV4DP": {
+          "type": "item",
+          "settings": {
+            "title": "DOES THIS PRODUCT FEATURE ANY ACTIVE INGREDIENTS?",
+            "content": "<p>Yes, our proprietary Plum Beauty Oil which contributes to the familiar feel behind Plum Spritz™'s innovative formula. Handcrafted from a proprietary blend of sustainably sourced plum varietals, our original multi-sensory indulgence shields skin from environmental stressors while helping enhance elasticity and radiance.</p><p>Our proprietary upcycled Plum Beauty Juice helps calm stressed, irritated skin and reduce visible redness. Naturally rich in antioxidant and prebiotic properties, it helps shield skin and tissues from oxidative stress, supporting overall skin health and a youthful-looking glow.</p><p>Natural Moisturizing Factor (NMF) Complex contains a trio of skin-mimicking amino acids, PCA, and sodium lactate to help the skin retain moisture longer, so it stays comfortable, balanced, and resilient throughout the day.</p><p>Quadruple Hyaluronic Complex contains four molecular weights of Hyaluronic Acid drawing moisture into the skin at different levels, delivering deep hydration and an immediate skin-plumping look.</p>"
+          }
+        },
+        "item_VbKjTi": {
+          "type": "item",
+          "settings": {
+            "title": "IS THE PRODUCT MADE IN THE USA?",
+            "content": "<p>Yes, Plum Spritz™ is made in the USA.</p>"
+          }
+        },
+        "item_HyVmgK": {
+          "type": "item",
+          "settings": {
+            "title": "HOW LONG DID THE PRODUCT TAKE TO MAKE?",
+            "content": "<p>It took over a year and a half to develop Plum Spritz™ Dual Phase Barrier Mist.</p>"
+          }
+        },
+        "item_4parAt": {
+          "type": "item",
+          "settings": {
+            "title": "HOW MUCH DO YOU RECOMMEND TO APPLY?",
+            "content": "<p>Shake well to activate the bi-phase formula. With eyes closed, mist evenly over face, neck, and décolletage from 5–10 inches away. Apply on clean skin morning and evening. In the morning, use before makeup. In the evening, use after cleansing, at least 1 hour before bed to allow the formula to fully absorb. Reapply over makeup as needed throughout the day.</p>"
+          }
+        },
+        "item_EEiyzq": {
+          "type": "item",
+          "settings": {
+            "title": "DO I NEED TO SHAKE BEFORE USE?",
+            "content": "<p>Yes! Plum Spritz™ Dual Phase Barrier Mist is designed to be shaken before use. The innovative dual-phase formula works best when both phases are combined, ensuring the most effective results.</p>"
+          }
+        },
+        "item_LJ8Edg": {
+          "type": "item",
+          "settings": {
+            "title": "WHERE CAN I PURCHASE THE PRODUCT?",
+            "content": "<p>It is currently only available on our website, www.leprunier.com, and will be available at select retailers in the middle of 2026!</p>"
+          }
+        },
+        "item_yw8pce": {
+          "type": "item",
+          "settings": {
+            "title": "I LIVE OUTSIDE THE UNITED STATES. WHERE CAN I PURCHASE THE PRODUCT?",
+            "content": "<p>It hasn't launched abroad yet but we offer international shipping from our website. As soon as it's available internationally, we will notify our customers via email and social channels. Please see a list of stockists here.</p>"
+          }
+        },
+        "item_UWD7VF": {
+          "type": "item",
+          "settings": {
+            "title": "DOES PLUM SPRITZ™ HAVE THE SAME SCENT AS PLUM BEAUTY OIL OR ANY ADDED FRAGRANCE?",
+            "content": "<p>Plum Spritz™ has a subtle, natural marzipan scent reminiscent of our cult-favorite Plum Beauty Oil, with a refreshing hint of cucumber — completely free of added or synthetic fragrances.</p>"
+          }
+        },
+        "item_Law7Qr": {
+          "type": "item",
+          "settings": {
+            "title": "IS PLUM SPRITZ™ DUAL PHASE BARRIER MIST SUITABLE FOR SENSITIVE, BREAKOUT-PRONE SKIN?",
+            "content": "<p>Yes, Plum Spritz™ is non-comedogenic, clinically tested and dermatologist approved. Our clinically tested formula is ideal for all skin types, especially acne prone and extremely sensitive or allergy prone skin. However, we recommend conducting a patch test prior to full use to ensure compatibility with your skin.</p>"
+          }
+        },
+        "item_Udg6Ay": {
+          "type": "item",
+          "settings": {
+            "title": "WHAT IS THE SHELF LIFE OF PLUM SPRITZ™ DUAL PHASE BARRIER MIST?",
+            "content": "<p>Plum Spritz™ has a 12 month PAO (Period after opening) which can be found on packaging.</p>"
+          }
+        },
+        "item_K3NQVa": {
+          "type": "item",
+          "settings": {
+            "title": "CAN MEN USE PLUM SPRITZ™ DUAL PHASE BARRIER MIST?",
+            "content": "<p>Yes, Plum Spritz™ is suitable for all genders.</p>"
+          }
+        },
+        "item_qzwxXJ": {
+          "type": "item",
+          "settings": {
+            "title": "IS PLUM SPRITZ™ DUAL PHASE BARRIER MIST HORMONE-FREE?",
+            "content": "<p>Yes, Plum Spritz™ is hormone-free.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_CACykw",
+        "item_7RUqpk",
+        "item_6k7twD",
+        "item_BRtfcn",
+        "item_jVtyWP",
+        "item_YgKHeg",
+        "item_HhTETi",
+        "item_D63cda",
+        "item_9aV4DP",
+        "item_VbKjTi",
+        "item_HyVmgK",
+        "item_4parAt",
+        "item_EEiyzq",
+        "item_LJ8Edg",
+        "item_yw8pce",
+        "item_UWD7VF",
+        "item_Law7Qr",
+        "item_Udg6Ay",
+        "item_K3NQVa",
+        "item_qzwxXJ"
+      ],
+      "custom_css": [
+        "util-accordion .category-title {margin-bottom: 3rem;}",
+        "util-accordion .category-title:not(:first-child) {margin-top: 3rem;}",
+        "util-accordion .accordion-title {text-transform: uppercase;}",
+        "util-accordion .accordion-panel p {color: var(--scheme-tabs-label-off);}"
+      ],
+      "settings": {
+        "category_dropdown": false,
+        "expand_multiple": false,
+        "expand_first": true,
+        "eyebrow": "",
+        "title": "",
+        "is_h1": true,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "scheme-1",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "center",
+        "text_align": "left",
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "content_vertical_alignment": "center",
+        "full_width": true,
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 50,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "accordion_gAUa4e": {
+      "type": "accordion",
+      "blocks": {
+        "heading_7U7BPC": {
+          "type": "heading",
+          "settings": {
+            "title": "About Plumscreen®"
+          }
+        },
+        "item_eaJMxX": {
+          "type": "item",
+          "settings": {
+            "title": "What are the benefits of Plumscreen?",
+            "content": "<p>Plumscreen® combines broad spectrum sun protection with the skincare benefits of Le Prunier’s cult-favorite Plum Beauty Oil. Antioxidant-rich Plum Superfruit Complex® shelters skin and protects collagen from pollution while defending against environmental stressors. Crafted with hydrating Zonaria Tournefortii Extract that helps protect against future wrinkles while moisturizing skin, the silky sheer, Non-Nano Zinc Oxide formula means zero white residue and helps protect coral reefs. It’s hypoallergenic, pediatrician-approved, non-comedogenic, ideal for the entire family, gentle enough for all skin types and a great multi-tasker.</p>"
+          }
+        },
+        "item_ArGUMn": {
+          "type": "item",
+          "settings": {
+            "title": "What is Plum Superfruit Complex®?",
+            "content": "<p>Our patent-pending leading active ingredient, Plum Superfruit Complex®, sinks into the skin and defends against free radicals that can damage DNA. Derived from up-cycled plum ingredients found on our 100-year-old family farm, it delivers UVA/UVB/HEV protection and is exclusive to Le Prunier.</p>"
+          }
+        },
+        "item_zBmXjL": {
+          "type": "item",
+          "settings": {
+            "title": "Is Plumscreen®  suitable for sensitive, breakout-prone skin?",
+            "content": "<p>Plumscreen is non-comedogenic, clinically tested and dermatologist approved. Our clinically tested formula is ideal for all skin types, especially acne prone and extremely sensitive or allergy prone skin. </p><p>Prior to using any new product, we recommend consulting with your dermatologist first.</p>"
+          }
+        },
+        "item_RR7CJ6": {
+          "type": "item",
+          "settings": {
+            "title": "Is this a mineral or physical sunscreen?",
+            "content": "<p>Yes, it is a mineral sunscreen. There are no chemical sunscreen ingredients in Le Prunier Plumscreen®. Plumscreen® uniquely harnesses the Power of Plum®. The only sunscreen active ingredient in Plumscreen™ is Zinc Oxide at 4.7% - we use Non-Nano Zinc Oxide so it stays on the skin’s surface.</p>"
+          }
+        },
+        "item_iTyzbm": {
+          "type": "item",
+          "settings": {
+            "title": "Does Plumscreen® sink into the skin?",
+            "content": "<p>Le Prunier Plumscreen® is a silky sheer formula which sinks into the skin flawlessly. It also do NOT leave a white cast typical of most mineral sunscreens and is suitable for all skin types and skin tones. You can scroll through the before and after photos, and the application video on the product page found<a href=\"/products/plumscreen-spf-31-sunscreen-pa\" title=\"Plumscreen®\"> here</a>. </p>"
+          }
+        },
+        "item_YwMh4A": {
+          "type": "item",
+          "settings": {
+            "title": "Is Plumscreen® ethanol free?",
+            "content": "<p>Our Plumscreen formula does NOT contain ethanol. However, prior to using any new product we advise consulting with your dermatologist first.</p>"
+          }
+        },
+        "item_JGYMDC": {
+          "type": "item",
+          "settings": {
+            "title": "Does Plumscreen® leave a shine?",
+            "content": "<p>Le Prunier Plumscreen is a silky sheer formula which sinks into the skin flawlessly. You can scroll through the before and after photos, and the application video on the product page found <a href=\"/products/plumscreen-spf-31-sunscreen-pa\" title=\"Plumscreen®\">here</a>.</p>"
+          }
+        },
+        "item_EgxUcd": {
+          "type": "item",
+          "settings": {
+            "title": "What if I have some sort of allergic reaction to Plumscreen®?",
+            "content": "<p>We normally do not offer refunds or returns and All Sales are Final, however, if you happen to have a negative skin reaction we can make an exception on a case by case basis.</p>"
+          }
+        },
+        "item_df4aXD": {
+          "type": "item",
+          "settings": {
+            "title": "Is Plumscreen® tinted?",
+            "content": "<p>No. It has a translucent application leaving behind no visible tint. </p>"
+          }
+        },
+        "item_WEtA4B": {
+          "type": "item",
+          "settings": {
+            "title": "Will Plumscreen® leave a white residue on my skin?",
+            "content": "<p>No,<strong> </strong>Plumscreen® SPF 31 blends into the skin without leaving a white residue typical of many mineral sunscreens and helps protect coral reefs. </p>"
+          }
+        },
+        "item_8XpPVb": {
+          "type": "item",
+          "settings": {
+            "title": "What percentage of zinc is in Plumscreen®?",
+            "content": "<p>The only sunscreen active ingredient is Zinc Oxide at 4.7% - we use Non-Nano Zinc Oxide so it stays on the skin’s surface. Plumscreen® combines our cult-favorite Plum Beauty Oil and Plum Superfruit Complex® that sinks into skin protecting collagen and elastin from UV damage and reduces free radicals that can damage DNA. Most sunscreens have an upwards amount of 10%-25% or more of an FDA-listed chemical or mineral sunscreen active ingredient. Plumscreen® uniquely harnesses the Power of Plum. </p>"
+          }
+        },
+        "item_JDHdJt": {
+          "type": "item",
+          "settings": {
+            "title": "Will Plumscreen® burn your eyes?",
+            "content": "<p>Plumscreen is not waterproof and we recommend keeping it out of your eyes.</p>"
+          }
+        },
+        "item_KaeGDX": {
+          "type": "item",
+          "settings": {
+            "title": "Does Plumscreen® have the same natural fragrance as Plum Beauty Oil or any added fragrance?",
+            "content": "<p>Plumscreen imparts a natural and much subtler marzipan scent.</p>"
+          }
+        },
+        "item_bd9aLx": {
+          "type": "item",
+          "settings": {
+            "title": "Does Plumscreen® help with hyperpigmentation?",
+            "content": "<p>Le Prunier Plumscreen is not tinted and contains Le Prunier Plum Beauty Oil which has a natural yellow hue. Please scroll through the product images<a href=\"/products/plumscreen-spf-31-sunscreen-pa\" title=\"Plumscreen®\"> here</a> to watch the video which shows the Plumscreen being applied. </p><p>Plumscreen provides SPF 31 protection and helps with hyperpigmentation. In a large consumer study, 100% of participants showed a reduction in dark spots after 6 weeks of using Plumscreen. After just 14 days, 100% of participants showed an improvement in overall appearance, texture and smoothness after using Plumscreen. </p><p>In addition, Plumscreen has a PA+++ rating (a high level of UVA protection) and provides broad spectrum protection from UVA radiation, which prematurely ages skin causing wrinkles and age spots, and provides protection from UVB radiation (sunburn).</p>"
+          }
+        },
+        "item_ncrJqC": {
+          "type": "item",
+          "settings": {
+            "title": "What are the ingredients in Plumscreen®?",
+            "content": "<p>Le Prunier Plumscreen ingredients are listed under ingredients on the product page listed<a href=\"/products/plumscreen-spf-31-sunscreen-pa\" target=\"_blank\" title=\"Plumscreen®\"> here</a>. Plumscreen is formulated without parabens, sulfates, fragrances, essential oils or chemical sunscreen ingredients. Plumscreen is also reef safe, vegan, cruelty-free, PETA certified and clean.</p>"
+          }
+        },
+        "item_jfbR4B": {
+          "type": "item",
+          "settings": {
+            "title": "Do you offer samples?",
+            "content": "<p>We do not offer samples at this time.</p>"
+          }
+        },
+        "item_TFLiny": {
+          "type": "item",
+          "settings": {
+            "title": "Is there free delivery on each shipment of Plumscreen® if I subscribe?",
+            "content": "<p>We offer free USPS shipping on all orders in the United States over $100 and free USPS shipping on international orders over $140. You can assign (2) units of our Plumscreen for your Subscription preference to qualify for free shipping for each order.</p><p></p><p>Please note the customer is responsible for any shipping, import duties, taxes or other government charges. </p>"
+          }
+        },
+        "item_VUVYfP": {
+          "type": "item",
+          "settings": {
+            "title": "Is Plumscreen tested on pregnant women?",
+            "content": "<p>Plumscreen® is pediatrician approved, but we do not test on pregnant women. Our co-founder used Plumscreen® on her son while she was pregnant as well. Prior to using any new product we advise consulting with your dermatologist and/or doctor first.</p>"
+          }
+        },
+        "item_YtXhff": {
+          "type": "item",
+          "settings": {
+            "title": "What sort of testing has been done for Plumscreen®?",
+            "content": "<p>Our Plumscreen® SPF 31 has been clinically tested by FDA registered and ISO certified labs. Le Prunier conducts micro-testing on every batch of Plumscreen® which checks for bacteria and yeast, assay testing to confirm percentage of sunscreen actives and appearance, color, odor and pH testing to determine safety and consistency.</p>"
+          }
+        },
+        "item_wjLjwk": {
+          "type": "item",
+          "settings": {
+            "title": "Is Plumscreen® FDA approved?",
+            "content": "<p>The FDA per say doesn’t approve anyone’s spf. However, all of our testing is broad spectrum spf 31 sunscreen FDA approved.</p>"
+          }
+        },
+        "item_YVNWYB": {
+          "type": "item",
+          "settings": {
+            "title": "Is Plumscreen® produced and poured in your own controlled lab where benzene contamination isn’t an issue?",
+            "content": "<p>Plumscreen® is produced in a lab where benzene contamination is NOT an issue. Plumscreen® is manufactured in a state-of-the art facility that is FDA approved, CGMO certified, ISO certified and EcoCert certified. </p><p>These manufacturing and quality assurance certifications include: ISO 22716 (international cosmetics GMP), ISO 9001 (quality management), OHSAH 18001 (health and safety management), and ECO-CERT (organic cosmetics certification), Our facility has also passed screening for cosmetics and over-the-counter (OTC) registration with the U.S. Food and Drug Administration.</p>"
+          }
+        },
+        "item_hRU9dg": {
+          "type": "item",
+          "settings": {
+            "title": "What sort of certifications does your Plumscreen® manufacturer hold?",
+            "content": "<p>Le Prunier Plumscreen® is manufactured in a state-of-the art facility that is FDA approved, CGMO certified, ISO certified and EcoCert certified. </p><p>These manufacturing and quality assurance certifications include: ISO 22716 (international cosmetics GMP), ISO 9001 (quality management), OHSAH 18001 (health and safety management), and ECO-CERT (organic cosmetics certification), Our facility has also passed screening for cosmetics and over-the-counter (OTC) registration with the U.S. Food and Drug Administration.</p>"
+          }
+        },
+        "item_6xbFnC": {
+          "type": "item",
+          "settings": {
+            "title": "What is the shelf life of Plumscreen®?",
+            "content": "<p>Plumscreen has a 12-month shelf life, with the expiration date printed on the bottom of both the outer box and the tube. We recommend checking these locations for the specific date.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_7U7BPC",
+        "item_eaJMxX",
+        "item_ArGUMn",
+        "item_zBmXjL",
+        "item_RR7CJ6",
+        "item_iTyzbm",
+        "item_YwMh4A",
+        "item_JGYMDC",
+        "item_EgxUcd",
+        "item_df4aXD",
+        "item_WEtA4B",
+        "item_8XpPVb",
+        "item_JDHdJt",
+        "item_KaeGDX",
+        "item_bd9aLx",
+        "item_ncrJqC",
+        "item_jfbR4B",
+        "item_TFLiny",
+        "item_VUVYfP",
+        "item_YtXhff",
+        "item_wjLjwk",
+        "item_YVNWYB",
+        "item_hRU9dg",
+        "item_6xbFnC"
+      ],
+      "custom_css": [
+        "util-accordion .category-title {margin-bottom: 3rem;}",
+        "util-accordion .category-title:not(:first-child) {margin-top: 3rem;}",
+        "util-accordion .accordion-title {text-transform: uppercase;}",
+        "util-accordion .accordion-panel p {color: var(--scheme-tabs-label-off);}"
+      ],
+      "settings": {
+        "category_dropdown": false,
+        "expand_multiple": false,
+        "expand_first": true,
+        "eyebrow": "",
+        "title": "",
+        "is_h1": true,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "center",
+        "text_align": "left",
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "content_vertical_alignment": "center",
+        "full_width": true,
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 50,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "accordion_XEBDeA": {
+      "type": "accordion",
+      "blocks": {
+        "heading_7YCqfw": {
+          "type": "heading",
+          "settings": {
+            "title": "About Plumbody™"
+          }
+        },
+        "item_zY9769": {
+          "type": "item",
+          "settings": {
+            "title": "Is the product safe for use during pregnancy?",
+            "content": "<p>Plumbody has been pediatrician approved. We still recommend consulting with your dermatologist and/or doctor. Please note, we did not undertake independent testing on pregnant women however our co-founder did use Plumbody on her son while she was pregnant.</p>"
+          }
+        },
+        "item_rHeGcJ": {
+          "type": "item",
+          "settings": {
+            "title": "What safety tests have you performed?",
+            "content": "<p>Plumbody is safe for all skin types and extremely gentle to the skin.</p><p>We undergo all of the stability, compatibility and micro testing before our finished good is approved for use. In addition Plumbody is pediatrician approved, hypoallergenic certified, allergy tested & certified and contains no added fragrances or essential oils. </p>"
+          }
+        },
+        "item_qgpHBQ": {
+          "type": "item",
+          "settings": {
+            "title": "Is the product silicone free?",
+            "content": "<p>Yes.</p>"
+          }
+        },
+        "item_adDaqy": {
+          "type": "item",
+          "settings": {
+            "title": "Is the product ethanol or alcohol free?",
+            "content": "<p>Yes!</p>"
+          }
+        },
+        "item_gXL7te": {
+          "type": "item",
+          "settings": {
+            "title": "Is the produce nut free?",
+            "content": "<p>Yes!</p>"
+          }
+        },
+        "item_wG96nH": {
+          "type": "item",
+          "settings": {
+            "title": "Is the product gluten free?",
+            "content": "<p>Yes!</p>"
+          }
+        },
+        "item_WKwkFG": {
+          "type": "item",
+          "settings": {
+            "title": "Is the product paraben and sulfate free?",
+            "content": "<p>Yes!</p>"
+          }
+        },
+        "item_8AJ9mE": {
+          "type": "item",
+          "settings": {
+            "title": "Is the product soy free?",
+            "content": "<p>All ingredients are soy free in Plumbody, with the exception of Glycerin, as it is soy-derived. However, the ingredient manufacturer has provided us with their Allergen Food Certification - certifying that the above-named product (and/or its components) is free from and does not encounter known food allergens. </p><p>Separately, please note Plumbody has been hypoallergenic certified, allergy tested & certified and contains no added fragrances or essential oils. Additionally, Plumbody is pediatrician approved. Therefore, Plumbody is extremely gentle to the skin. However, we recommend prior to using any new product consulting with your dermatologist. </p>"
+          }
+        },
+        "item_gqAV46": {
+          "type": "item",
+          "settings": {
+            "title": "Is the product fragrance free?",
+            "content": "<p>Yes! There are no added fragrances in Plumbody. </p>"
+          }
+        },
+        "item_LYYiHd": {
+          "type": "item",
+          "settings": {
+            "title": "Are the ingredients clean?",
+            "content": "<p>Yes! Our formulations are Credo Clean Standard compliant and of the highest ‘clean beauty’ standard. As such we refrain from using essential oils, parabens, sulfates or added fragrance </p>"
+          }
+        },
+        "item_DrrHQ3": {
+          "type": "item",
+          "settings": {
+            "title": "Is the formulation organic?",
+            "content": "<p>Plumbody is not certified organic</p>"
+          }
+        },
+        "item_iY6y9M": {
+          "type": "item",
+          "settings": {
+            "title": "Has the product been clinically tested for efficacy?",
+            "content": "<p>Yes! We’ve conducted an independent clinical and consumer study on Plumbody. Please find some of the key study highlights below:</p><p>After 12 weeks of use </p><ul><li>100% said skin felt more moisturized and hydrated* </li><li>100% said sensitive skin felt replenished and nourished* </li><li>97.2% noticed an improvement in skin texture and smoothness*</li><li>94.4% felt more confident about appearance of neck and décolleté*</li><li>94.4% noticed a reduction in fine lines & wrinkles*</li></ul><p>After just 8 hours</p><ul><li>94.4% agreed extremely dry skin felt moisturized and hydrated all day long</li></ul>"
+          }
+        },
+        "item_3rLpkP": {
+          "type": "item",
+          "settings": {
+            "title": "Does the product feature any active ingredients?",
+            "content": "<p>Yes, our leading active ingredient is our patented Midnight Muir® inspired by the Muir Beauty plum varietal on our family farm. A rare patented plum extract exclusive to Le Prunier known to help visibly decrease redness, dryness and flakiness while fighting free radicals and improving skin elasticity.</p>"
+          }
+        },
+        "item_yqQUnk": {
+          "type": "item",
+          "settings": {
+            "title": "What is the packaging made from and can it be recycled? Our packaging can be recycled.",
+            "content": "<p>The primary packaging (jar) is made of PCR material and is made of one material which means the entire component can be placed into your recycling bin. Please rinse out before disposing. </p><p>The secondary packaging (carton) is made of FSC certified paper sources and can be recycled. Learn more about FSC <a href=\"https://fsc.org/en/what-the-fsc-labels-mean\"><span style=\"text-decoration:underline\">here</span></a>.</p>"
+          }
+        },
+        "item_UgHAjU": {
+          "type": "item",
+          "settings": {
+            "title": "Is the product sustainable?",
+            "content": "<p>Plumbody is created from sustainably sourced plum byproducts found exclusively on our 106-year-old family farm in California. You can find more about our overall commitment to the environment <a href=\"/pages/sustainability\" title=\"Sustainability\"><span style=\"text-decoration:underline\">here</span></a>.</p>"
+          }
+        },
+        "item_DaDhDw": {
+          "type": "item",
+          "settings": {
+            "title": "Is the product made in the USA?",
+            "content": "<p>Yes!</p>"
+          }
+        },
+        "item_JTh3CX": {
+          "type": "item",
+          "settings": {
+            "title": "How long did the product take to make?",
+            "content": "<p>4 years!</p>"
+          }
+        },
+        "item_kBnXKX": {
+          "type": "item",
+          "settings": {
+            "title": "What are the product benefits?",
+            "content": "<p><strong>After 12 weeks of use</strong></p><ul><li>100% said skin felt more moisturized and hydrated*</li><li>100% said sensitive skin felt replenished and nourished*</li><li>97.2% noticed an improvement in skin texture and smoothness*</li><li>94.4% felt more confident about appearance of neck and décolleté*</li><li>94.4% noticed a reduction in fine lines & wrinkles*<br/></li></ul><p><strong>After just 8 hours</strong></p><ul><li>94.4% agreed extremely dry skin felt moisturized and hydrated all day long</li></ul>"
+          }
+        },
+        "item_d9MaiR": {
+          "type": "item",
+          "settings": {
+            "title": "How much do you recommend I apply?",
+            "content": "<p>Apply a generous amount to the entire body and decolletage for ultimate hydration. </p>"
+          }
+        },
+        "item_txCzXb": {
+          "type": "item",
+          "settings": {
+            "title": "Where can I purchase the product?",
+            "content": "<p>It is currently only available on our website and will be available at select retailers in July/August. </p>"
+          }
+        },
+        "item_tewh9k": {
+          "type": "item",
+          "settings": {
+            "title": "I live in Europe, where can I purchase the product?",
+            "content": "<p>It hasn’t launched in Europe yet but we offer international shipping from our website. As soon as it’s available internationally, we will notify our customers via email and social channels. </p>"
+          }
+        },
+        "item_gtVXaE": {
+          "type": "item",
+          "settings": {
+            "title": "Does Plumbody have the same natural fragrance as Plum Beauty Oil or any added fragrance?",
+            "content": "<p>Plumbody imparts the same natural and subtle marzipan scent as our classic Plum Beauty Oil. There is no fragrance added whatsoever. </p>"
+          }
+        },
+        "item_FXRrig": {
+          "type": "item",
+          "settings": {
+            "title": "Is Plumbody suitable for sensitive, breakout-prone skin?",
+            "content": "<p>Plumbody is non-comedogenic, clinically tested and dermatologist approved. Our clinically tested formula is ideal for all skin types, especially acne prone and extremely sensitive or allergy prone skin.</p>"
+          }
+        },
+        "item_zDkGcn": {
+          "type": "item",
+          "settings": {
+            "title": "What is the shelf life of Plumbody?",
+            "content": "<p>Plumbody has a 24 month PAO (period after opening) which can be found on packaging.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_7YCqfw",
+        "item_zY9769",
+        "item_rHeGcJ",
+        "item_qgpHBQ",
+        "item_adDaqy",
+        "item_gXL7te",
+        "item_wG96nH",
+        "item_WKwkFG",
+        "item_8AJ9mE",
+        "item_gqAV46",
+        "item_LYYiHd",
+        "item_DrrHQ3",
+        "item_iY6y9M",
+        "item_3rLpkP",
+        "item_yqQUnk",
+        "item_UgHAjU",
+        "item_DaDhDw",
+        "item_JTh3CX",
+        "item_kBnXKX",
+        "item_d9MaiR",
+        "item_txCzXb",
+        "item_tewh9k",
+        "item_gtVXaE",
+        "item_FXRrig",
+        "item_zDkGcn"
+      ],
+      "custom_css": [
+        "util-accordion .category-title {margin-bottom: 3rem;}",
+        "util-accordion .category-title:not(:first-child) {margin-top: 3rem;}",
+        "util-accordion .accordion-title {text-transform: uppercase;}",
+        "util-accordion .accordion-panel p {color: var(--scheme-tabs-label-off);}"
+      ],
+      "settings": {
+        "category_dropdown": false,
+        "expand_multiple": false,
+        "expand_first": true,
+        "eyebrow": "",
+        "title": "",
+        "is_h1": true,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "center",
+        "text_align": "left",
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "content_vertical_alignment": "center",
+        "full_width": true,
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 50,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "accordion_KEQgt6": {
+      "type": "accordion",
+      "blocks": {
+        "heading_8ka8GE": {
+          "type": "heading",
+          "settings": {
+            "title": "About Plumtox™ Clarifying Enzyme Mask"
+          }
+        },
+        "item_xzcM7b": {
+          "type": "item",
+          "settings": {
+            "title": "Is the product safe for use during pregnancy?",
+            "content": "<p>Plumtox™ Clarifying Enzyme Mask is suitable to use during pregnancy and while breastfeeding. As with any new product, we always recommend consulting with your dermatologist or doctor prior to use.</p>"
+          }
+        },
+        "item_QQ3DXM": {
+          "type": "item",
+          "settings": {
+            "title": "What safety testing have you performed?",
+            "content": "<p>Plumtox® Clarifying Enzyme Mask is safe for all skin types and extremely gentle to the skin. All Le Prunier products have undergone and passed rigorous industry standard comprehensive safety testing with 3rd party labs, including stability and preservative efficacy. Additionally, Plumtox® Clarifying Enzyme Mask is hypoallergenic certified, allergy tested & certified and contains no added fragrances or essential oils.</p>"
+          }
+        },
+        "item_PHPXMG": {
+          "type": "item",
+          "settings": {
+            "title": "Is this product silicone free, ethanol, and alcohol free?",
+            "content": "<p>Yes, Plumtox™ Clarifying Enzyme Mask is free from silicones, ethanol, and alcohol.</p>"
+          }
+        },
+        "item_QTYW6w": {
+          "type": "item",
+          "settings": {
+            "title": "Is this product nut-free, gluten-free, and soy-free?",
+            "content": "<p>Yes, Plumtox™ Clarifying Enzyme Mask is nut-free, gluten-free, and soy-free.</p>"
+          }
+        },
+        "item_P4PJiC": {
+          "type": "item",
+          "settings": {
+            "title": "Is this product sulfate and paraben free?",
+            "content": "<p>Yes, it is free from sulfates and parabens.</p>"
+          }
+        },
+        "item_KBczre": {
+          "type": "item",
+          "settings": {
+            "title": "Is this product fragrance-free and essential oil-free?",
+            "content": "<p>Yes, Plumtox™ Clarifying Enzyme Mask is both fragrance-free and essential oil-free.</p>"
+          }
+        },
+        "item_QggMxg": {
+          "type": "item",
+          "settings": {
+            "title": "Is the product sustainable?",
+            "content": "<p>Yes! The leading ingredient in Plumtox™ Clarifying Enzyme Mask, Midnight Muir®, is derived from sustainably sourced plum byproducts from our 107-year-old family farm in California. We embrace a farm-to-face approach to reduce our carbon footprint by sourcing ingredients locally. To learn more about our overall commitment to environmental sustainability, click <a href=\"/pages/sustainability\" title=\"/pages/sustainability\"><span style=\"text-decoration:underline\">here</span></a>.</p>"
+          }
+        },
+        "item_aQDjqL": {
+          "type": "item",
+          "settings": {
+            "title": "Has the product been clinically tested for efficacy?",
+            "content": "<p>Yes, Plumtox™ Clarifying Enzyme Mask has been clinically tested in an independent study with 32 participants. Learn more about the clinical study <a href=\"/products/plumtox-clarifying-enzyme-mask\" title=\"Plumtox™ Clarifying Enzyme Mask\">here</a>.</p>"
+          }
+        },
+        "item_MMVWGn": {
+          "type": "item",
+          "settings": {
+            "title": "Does this product feature any active ingredients?",
+            "content": "<p>Yes, our patented Midnight Muir® extract hydrates with Vitamin E and helps rejuvenate the look of skin with our exclusive plum enzymes. This antioxidant-rich ingredient exfoliates with our groundbreaking botanical plum fruit acids (Citric, Malic, Lactic, Glycolic, Salicylic, and Polyglutamic Acids) helping your complexion look plumper, brighter, and healthier.</p><p>Infused with our breakthrough blend of plum hydroxy acids, plum enzymes and Aplin Helimoor Extract, a sustainably sourced therapeutic mud, this powerful formula deeply purifies skin without stripping its hydration. Inspired by traditional European medicine, it’s been used for centuries as a soothing and calming treatment and is now known as a novel bioactive that soothes irritation and helps calm acne prone skin while supporting your skin's delicately balanced microbiome.</p><p>Plumtox® Clarifying Enzyme Mask is safe for all skin types and extremely gentle to the skin. All Le Prunier products have undergone and passed rigorous industry standard comprehensive safety testing with 3rd party labs, including stability testing. Additionally, Plumtox® Clarifying Enzyme Mask is pediatrician tested, hypoallergenic certified, allergy tested & certified and contains no added fragrances or essential oils.</p>"
+          }
+        },
+        "item_hywyp4": {
+          "type": "item",
+          "settings": {
+            "title": "What is the packaging made of and can it be recycled?",
+            "content": "<p>The jar is made of glass that is 50% PCR / 50% PP cap and can be placed into your recycling bin. Please rinse out before disposing. The carton is made of FSC certified paper sources and can be recycled. Learn more about FSC <a href=\"https://fsc.org/en/what-the-fsc-labels-mean\">here</a>.</p>"
+          }
+        },
+        "item_UwEk4d": {
+          "type": "item",
+          "settings": {
+            "title": "Is the product made in the USA?",
+            "content": "<p>Yes, Plumtox™ Clarifying Enzyme Mask is made in the USA.</p>"
+          }
+        },
+        "item_CdyYM6": {
+          "type": "item",
+          "settings": {
+            "title": "How long did the product take to make?",
+            "content": "<p>It took 2 years to develop Plumtox™ Clarifying Enzyme Mask.</p>"
+          }
+        },
+        "item_dRKTe9": {
+          "type": "item",
+          "settings": {
+            "title": "How much do you recommend to apply?",
+            "content": "<p>Apply a thin layer to the face and neck avoiding eye and lip area. Leave on for 5-10 minutes before rinsing with cool water. Apply 1-3 times a week based on skin type to hydrate and exfoliate.</p>"
+          }
+        },
+        "item_EY6MMg": {
+          "type": "item",
+          "settings": {
+            "title": "Where can I purchase the product?",
+            "content": "<p>It is currently only available on our website, <a href=\"/\" title=\"/\"><span style=\"text-decoration:underline\">www.leprunier.com</span></a>, and will be available at select retailers in early 2025.</p>"
+          }
+        },
+        "item_6XnepF": {
+          "type": "item",
+          "settings": {
+            "title": "I live outside the United States. Where can I purchase the product?",
+            "content": "<p>It hasn’t launched abroad yet but we offer international shipping from our website. As soon as it’s available internationally, we will notify our customers via email and social channels. Please see a list of stockists <a href=\"/pages/stockists\" title=\"Stockists\">here</a>. </p>"
+          }
+        },
+        "item_xQPk3U": {
+          "type": "item",
+          "settings": {
+            "title": "Does Plumtox™ Clarifying Enzyme Mask have the same scent as Plum Beauty Oil or any added fragrance?",
+            "content": "<p>Plumtox™ Clarifying Enzyme Mask has a natural and subtle marzipan scent similar to our classic Plum Beauty Oil. There are no synthetic fragrances added whatsoever since the scent is derived from our exclusive plum ingredients.</p>"
+          }
+        },
+        "item_cmEkJ8": {
+          "type": "item",
+          "settings": {
+            "title": "Is Plumtox™ Clarifying Enzyme Mask suitable for sensitive, breakout-prone skin?",
+            "content": "<p>Yes, Plumtox™ Clarifying Enzyme Mask is non-comedogenic, clinically tested and dermatologist approved. Our clinically tested formula is ideal for all skin types, especially acne prone and extremely sensitive or allergy prone skin, earning approval from the National Eczema Association. However, we recommend conducting a patch test prior to full use to ensure compatibility with your skin.</p>"
+          }
+        },
+        "item_FwRtJQ": {
+          "type": "item",
+          "settings": {
+            "title": "What is the Shelf Life of Plumtox™ Clarifying Enzyme Mask?",
+            "content": "<p>Plumtox™ Clarifying Enzyme Mask has a 12 month PAO (period after opening) which can be found on packaging.</p>"
+          }
+        },
+        "item_TTmJz9": {
+          "type": "item",
+          "settings": {
+            "title": "Can men use Plumtox™ Clarifying Enzyme Mask?",
+            "content": "<p>Yes, Plumtox™ Clarifying Enzyme Mask is suitable for all genders.</p>"
+          }
+        },
+        "item_hNRfwc": {
+          "type": "item",
+          "settings": {
+            "title": "Is Plumtox™ Clarifying Enzyme Mask TSA Approved?",
+            "content": "<p>Yes, our 50ml Plumtox™ Clarifying Enzyme Mask is TSA-approved, making it perfect for travel. We also offer a 15ml mini version that is ideal for on-the-go use.</p>"
+          }
+        },
+        "item_mc9FqF": {
+          "type": "item",
+          "settings": {
+            "title": "What color is the product?",
+            "content": "<p>Plumtox™ Clarifying Enzyme Mask is a beautiful mauve plum shade, inspired by the plums grown on our family farm.</p>"
+          }
+        },
+        "item_XMKi4n": {
+          "type": "item",
+          "settings": {
+            "title": "Does this product cause any sensation once applied to the skin?",
+            "content": "<p>When applying Plumtox™ Clarifying Enzyme Mask, you may experience a slight sensation, which is completely normal. This indicates that the product is working to clarify and revitalize your skin. If you experience discomfort beyond the initial sensation, we recommend discontinuing use.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_8ka8GE",
+        "item_xzcM7b",
+        "item_QQ3DXM",
+        "item_PHPXMG",
+        "item_QTYW6w",
+        "item_P4PJiC",
+        "item_KBczre",
+        "item_QggMxg",
+        "item_aQDjqL",
+        "item_MMVWGn",
+        "item_hywyp4",
+        "item_UwEk4d",
+        "item_CdyYM6",
+        "item_dRKTe9",
+        "item_EY6MMg",
+        "item_6XnepF",
+        "item_xQPk3U",
+        "item_cmEkJ8",
+        "item_FwRtJQ",
+        "item_TTmJz9",
+        "item_hNRfwc",
+        "item_mc9FqF",
+        "item_XMKi4n"
+      ],
+      "custom_css": [
+        "util-accordion .category-title {margin-bottom: 3rem;}",
+        "util-accordion .category-title:not(:first-child) {margin-top: 3rem;}",
+        "util-accordion .accordion-title {text-transform: uppercase;}",
+        "util-accordion .accordion-panel p {color: var(--scheme-tabs-label-off);}"
+      ],
+      "settings": {
+        "category_dropdown": false,
+        "expand_multiple": false,
+        "expand_first": true,
+        "eyebrow": "",
+        "title": "",
+        "is_h1": true,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "scheme-1",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "center",
+        "text_align": "left",
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "content_vertical_alignment": "center",
+        "full_width": true,
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 50,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "accordion_jpbhAn": {
+      "type": "accordion",
+      "blocks": {
+        "heading_XzPjqr": {
+          "type": "heading",
+          "settings": {
+            "title": "About Dried Plums"
+          }
+        },
+        "item_Y7iMbJ": {
+          "type": "item",
+          "settings": {
+            "title": "What makes our Dried Plums so unique and flavorful?",
+            "content": "<p>Our antioxidant-rich California plums are uniquely grown, harvested, dried, and pitted on our 107-year-old Taylor family farm in Sutter County, California. Decades of farming experience and the perfect growing conditions create a plum that’s exceptionally flavorful and nutritious.</p>"
+          }
+        },
+        "item_WhQc9K": {
+          "type": "item",
+          "settings": {
+            "title": "Can I recycle the packaging?",
+            "content": "<p>Our dried plums are packaged in a PCR PET pouch (post consumer recycled) plastic. Please verify with your local recycling program to ensure it is processed correctly. </p>"
+          }
+        },
+        "item_GGKP73": {
+          "type": "item",
+          "settings": {
+            "title": "Where can I purchase the Dried Plums?",
+            "content": "<p>You can purchase the dried plums exclusively on our website at <a href=\"https://leprunier.com/\" title=\"https://leprunier.com/\">www.leprunier.com.</a></p>"
+          }
+        },
+        "item_MUtrMr": {
+          "type": "item",
+          "settings": {
+            "title": "Are the Dried Plums available in any grocery stores?",
+            "content": "<p>Right now, our Organic Dried Plums are exclusively available on our website. But stay tuned—we’re working on bringing them to retail locations near you soon!</p>"
+          }
+        },
+        "item_Nkttrr": {
+          "type": "item",
+          "settings": {
+            "title": "Are the California Organic Dried Plums sold internationally?",
+            "content": "<p>Yes, we ship worldwide!</p>"
+          }
+        },
+        "item_Gyf4pW": {
+          "type": "item",
+          "settings": {
+            "title": "What is the expiration date of your dried plums?",
+            "content": "<p>The average shelf life is one year, but please refer to the “Best By” date printed on the back of the bag for the most accurate expiration date.</p>"
+          }
+        },
+        "item_VimLki": {
+          "type": "item",
+          "settings": {
+            "title": "Are there any added sugars?",
+            "content": "<p>No! There are no added sugars or artificial sweeteners.</p>"
+          }
+        },
+        "item_6mpbLJ": {
+          "type": "item",
+          "settings": {
+            "title": "Are your dried plums Kosher?",
+            "content": "<p>Yes! Our dried plums are certified Kosher Pareve, meaning they are free from meat and dairy ingredients. They proudly carry the Orthodox Union Kosher certification. </p>"
+          }
+        },
+        "item_knaQKV": {
+          "type": "item",
+          "settings": {
+            "title": "Are they certified organic and non-GMO?",
+            "content": "<p>Yes! Our California Organic Dried Plums are 100% Certified USDA Organic and Non-GMO Verified! </p>"
+          }
+        },
+        "item_3M4gFz": {
+          "type": "item",
+          "settings": {
+            "title": "Are there any preservatives?",
+            "content": "<p>There are NO added preservatives in our dried plums!</p>"
+          }
+        },
+        "item_fK8ewE": {
+          "type": "item",
+          "settings": {
+            "title": "Are they vegan?",
+            "content": "<p>Yes, they are 100% vegan!</p>"
+          }
+        },
+        "item_LChWXj": {
+          "type": "item",
+          "settings": {
+            "title": "Are they gluten free?",
+            "content": "<p>Yes, they are 100% gluten free!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_XzPjqr",
+        "item_Y7iMbJ",
+        "item_WhQc9K",
+        "item_GGKP73",
+        "item_MUtrMr",
+        "item_Nkttrr",
+        "item_Gyf4pW",
+        "item_VimLki",
+        "item_6mpbLJ",
+        "item_knaQKV",
+        "item_3M4gFz",
+        "item_fK8ewE",
+        "item_LChWXj"
+      ],
+      "custom_css": [
+        "util-accordion .category-title {margin-bottom: 3rem;}",
+        "util-accordion .category-title:not(:first-child) {margin-top: 3rem;}",
+        "util-accordion .accordion-title {text-transform: uppercase;}",
+        "util-accordion .accordion-panel p {color: var(--scheme-tabs-label-off);}"
+      ],
+      "settings": {
+        "category_dropdown": false,
+        "expand_multiple": false,
+        "expand_first": true,
+        "eyebrow": "",
+        "title": "",
+        "is_h1": true,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "center",
+        "text_align": "left",
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "content_vertical_alignment": "center",
+        "full_width": true,
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 50,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "accordion_ENDhT6": {
+      "type": "accordion",
+      "blocks": {
+        "heading_z9E7Ti": {
+          "type": "heading",
+          "settings": {
+            "title": "Shipping & Returns"
+          }
+        },
+        "item_xTk3cV": {
+          "type": "item",
+          "settings": {
+            "title": "Where do you ship?",
+            "content": "<p>We offer free USPS shipping on all orders in the United States over $150 and free shipping on international orders over $150. The customer is responsible for any shipping, import duties, taxes or any other government charges. </p>"
+          }
+        },
+        "item_c7nbeR": {
+          "type": "item",
+          "settings": {
+            "title": "Do you ship internationally?",
+            "content": "<p>Yes, we do! We are pleased to offer international shipping through Passport Shipping. Customers will be required to pay all applicable duties and taxes and shipping costs at checkout.</p>"
+          }
+        },
+        "item_8EXWfe": {
+          "type": "item",
+          "settings": {
+            "title": "When will my order ship?",
+            "content": "<p>Orders are processed within 1-2 business days.  Depending on the shipping method selected upon checkout, orders can take anywhere from 2-14 business days to arrive. Processing times may also be extended during holiday times, launches/re-stocks, and promotions.</p>"
+          }
+        },
+        "item_74GDKh": {
+          "type": "item",
+          "settings": {
+            "title": "Will I receive tracking information?",
+            "content": "<p>Orders are processed within 1-2 business days. Once your order ships, you will receive an email confirming your tracking information. If you are having problems with tracking, please email us at <a href=\"mailto:info@leprunier.com\">info@leprunier.com</a>.</p>"
+          }
+        },
+        "item_WhpUxD": {
+          "type": "item",
+          "settings": {
+            "title": "International Orders?",
+            "content": "<p>We are pleased to offer international shipping through Passport Shipping. Customers will be required to pay all applicable duties and taxes and shipping costs at checkout. </p><p>Questions about your shipment’s status? You can track your order through your shipping confirmation email.</p>"
+          }
+        },
+        "item_jY8Kit": {
+          "type": "item",
+          "settings": {
+            "title": "Do you accept returns?",
+            "content": "<p>We want you to love your Le Prunier products. If something isn't quite right, we're happy to help. You can <a href=\"https://le-prunier.loopreturns.com/#/\">start a return or exchange here</a> within 21 days of shipment.</p><p><strong>What's eligible</strong></p><p>Unopened or lightly used products in new condition may be returned or exchanged within 21 days of your shipment date. Returns and exchanges can be initiated online.</p><p><strong>What's not eligible</strong></p><ul><li>Plum Beauty Oil Made Safe and Plum Beauty Oil Reserve — due to the high demand and nature of these products, all sales are final.</li><li>Any gift sets, kits, or bundles containing Plum Beauty Oil</li><li>Minis</li><li>Final sale items</li><li>Gift cards (nonrefundable and cannot be exchanged or redeemed for cash)</li><li>Hand-poured candles, due to their limited nature (if your candle arrives defective, please contact us at  and we'll replace it)</li></ul>"
+          }
+        },
+        "item_JMYgJW": {
+          "type": "item",
+          "settings": {
+            "title": "What happens if my order is damaged, lost or stolen?",
+            "content": "<p>Le Prunier is proud to partner with <a href=\"https://route.com/\">Route</a>, the leader in package protection and tracking solutions. By selecting Route at checkout your order will be protected from damage, loss*, or theft. In the unfortunate case that your order never comes or is broken upon arrival, you can easily file a claim with Route and receive a replacement or be fully reimbursed. Photos of the shipment damages are required and original packaging must be retained. We are excited to offer this service to you and we highly recommend you use Route package protection at checkout.</p><p>*Claims for packages marked \"delivered\" yet not received and where there is no evidence of “porch piracy” must be made 5 days after “delivery date” but no longer than 30 days to ensure it was not incorrectly delivered or easily found around the premises. Claims for packages presumed to be lost (where the status is not \"delivered\") must be filed after 7 days (20 days for international) and within 30 days from the last checkpoint.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_z9E7Ti",
+        "item_xTk3cV",
+        "item_c7nbeR",
+        "item_8EXWfe",
+        "item_74GDKh",
+        "item_WhpUxD",
+        "item_jY8Kit",
+        "item_JMYgJW"
+      ],
+      "custom_css": [
+        "util-accordion .category-title {margin-bottom: 3rem;}",
+        "util-accordion .category-title:not(:first-child) {margin-top: 3rem;}",
+        "util-accordion .accordion-title {text-transform: uppercase;}",
+        "util-accordion .accordion-panel p {color: var(--scheme-tabs-label-off);}"
+      ],
+      "settings": {
+        "category_dropdown": false,
+        "expand_multiple": false,
+        "expand_first": true,
+        "eyebrow": "",
+        "title": "",
+        "is_h1": true,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "scheme-1",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "center",
+        "text_align": "left",
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "content_vertical_alignment": "center",
+        "full_width": true,
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 50,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "accordion_kDwLzp": {
+      "type": "accordion",
+      "blocks": {
+        "heading_tfqNUz": {
+          "type": "heading",
+          "settings": {
+            "title": "Orders & Subscriptions"
+          }
+        },
+        "item_yaM9i7": {
+          "type": "item",
+          "settings": {
+            "title": "How can I update or cancel my order? ",
+            "content": "<p>Customers have a 30 minute window to change their orders. If you would like to edit your order, customers have the option to modify their own orders at the order confirmation page after checkout. Select \"Edit order\" to proceed with your changes. Unfortunately, once this window passes, we can longer update your order since our warehouse works fast to ship orders. </p>"
+          }
+        },
+        "item_DBJ7Ka": {
+          "type": "item",
+          "settings": {
+            "title": "I can’t login to my account. What do I do?",
+            "content": "<p><strong>My credit card declined. What do I do?</strong> Double check the billing address and zip code were entered correctly. You can also login to your subscription account and update payment details on the left-hand side of the page. For additional assistance, please email us at <a href=\"mailto:info@leprunier.com\">info@leprunier.com</a>.</p>"
+          }
+        },
+        "item_dGm9CE": {
+          "type": "item",
+          "settings": {
+            "title": "My credit card declined. What do I do?",
+            "content": "<p>Double check the billing address and zip code were entered correctly. You can also login to your subscription account and update payment details on the left-hand side of the page. For additional assistance, please email us at <a href=\"mailto:info@leprunier.com\">info@leprunier.com</a>.</p>"
+          }
+        },
+        "item_V8rPxp": {
+          "type": "item",
+          "settings": {
+            "title": "Can I manage my subscription?",
+            "content": "<p>To manage, modify and/or cancel your existing subscription, click <a href=\"https://leprunier.com/account/login?return_url=%2Faccount\">Sign In</a> on the homepage. Create an account using the email associated with your order and create a new password, then <a href=\"https://leprunier.com/account/login?return_url=%2Faccount\">Login</a> to your account. Once logged in, select Manage Subscriptions on the left-hand side of the page.</p>"
+          }
+        },
+        "item_NP6xb6": {
+          "type": "item",
+          "settings": {
+            "title": "What forms of payment do you accept?",
+            "content": "<p>Visa, Mastercard, ApplePay, PayPal, Amex, Discover, etc credit cards and debit cards. We also accept AfterPay.</p>"
+          }
+        },
+        "item_6jxnGw": {
+          "type": "item",
+          "settings": {
+            "title": "How do I reset my password?",
+            "content": "<p>From the homepage, click <a href=\"https://www.leprunier.com/account/login?return_url=%2Faccount\">Sign In</a> on the top right corner. Under Customer Login, click <a href=\"https://www.leprunier.com/account/login?return_url=%2Faccount#\">I Forgot My Password</a>. We’ll send you an email to reset your password. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_tfqNUz",
+        "item_yaM9i7",
+        "item_DBJ7Ka",
+        "item_dGm9CE",
+        "item_V8rPxp",
+        "item_NP6xb6",
+        "item_6jxnGw"
+      ],
+      "custom_css": [
+        "util-accordion .category-title {margin-bottom: 3rem;}",
+        "util-accordion .category-title:not(:first-child) {margin-top: 3rem;}",
+        "util-accordion .accordion-title {text-transform: uppercase;}",
+        "util-accordion .accordion-panel p {color: var(--scheme-tabs-label-off);}"
+      ],
+      "settings": {
+        "category_dropdown": false,
+        "expand_multiple": false,
+        "expand_first": true,
+        "eyebrow": "",
+        "title": "",
+        "is_h1": true,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "scheme-1",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "center",
+        "text_align": "left",
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "content_vertical_alignment": "center",
+        "full_width": true,
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 50,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "page_hero",
+    "page_main",
+    "side_menu_8tHdry",
+    "accordion_KBYDje",
+    "accordion_EgfWNU",
+    "accordion_Ve6dYj",
+    "accordion_A3PrQM",
+    "accordion_zANWjT",
+    "accordion_gAUa4e",
+    "accordion_XEBDeA",
+    "accordion_KEQgt6",
+    "accordion_jpbhAn",
+    "accordion_ENDhT6",
+    "accordion_kDwLzp"
+  ]
+}

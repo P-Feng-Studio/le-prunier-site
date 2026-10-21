@@ -1,0 +1,241 @@
+{% capture newline %}
+{% endcapture %}
+<!-- Step-by-step form section -->
+<section class="step-by-step-section">
+  <div class="progress-bar">
+    <div class="progress animation"></div>
+  </div>
+  
+  <form class="step-form">
+    {%- for block in section.blocks -%}
+      {%- assign optionLimit = block.settings.option_limit -%}
+      <div class="step-block" data-step="{{ forloop.index }}" data-option-limit="{{ optionLimit }}" {{ block.shopify_attributes }}>
+        <h2>{{ block.settings.step_title }}</h2>
+        <p>{{ block.settings.step_description }}</p>
+
+        <div class="step-options">
+          {%- assign options = block.settings.step_options | split: newline -%}
+          {%- for option in options -%}
+            {%- if optionLimit == 1 -%}
+              <!-- Display radio buttons -->
+              <label class="radio-option">
+                <input type="radio" name="option-{{ block.id }}" value="{{ option | escape }}" class="step-input radio-input" />
+                {{ option }}
+              </label>
+            {%- else -%}
+              <!-- Display checkboxes -->
+              <label class="checkbox-option">
+                <input type="checkbox" name="option-{{ block.id }}-{{ forloop.index }}" value="{{ option | escape }}" class="step-input checkbox-input" />
+                {{ option }}
+              </label>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        <div class="selection-message">
+          You can select up to {{ optionLimit }} option{{ optionLimit | pluralize: 's', '' }}.
+        </div>
+        
+      </div>
+    {%- endfor -%}
+    
+    <div class="step-controls">
+      <button type="button" class="prev-button" disabled>Previous</button>
+      <button type="button" class="next-button">Next</button>
+    </div>
+  </form>
+</section>
+
+<style>
+  /* Styling for progress bar */
+  .step-by-step .progress-bar {
+    width: 100%;
+    background-color: #e0e0e0;
+  }
+  .step-by-step .progress {
+    width: 0;
+    height: 10px;
+    background-color: #4caf50;
+  }
+  
+  .step-by-step .step-block {
+    display: none;
+  }
+  
+  .step-by-step .step-block.active {
+    display: block;
+  }
+  
+  .step-by-step .selection-message {
+    margin-top: 10px;
+    color: #666;
+  }
+  
+  .step-by-step .step-controls {
+    margin-top: 20px;
+  }
+  
+  .step-by-step .prev-button, .next-button {
+    padding: 10px 20px;
+    margin: 5px;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .step-by-step .prev-button[disabled] {
+    background-color: #ddd;
+  }
+</style>
+
+<script type="module">
+  const section = document.getElementById('shopify-section-{{section.id}}');
+  const steps = section.querySelectorAll('.step-block');
+  let currentStep = 0;
+  const progressBar = section.querySelector('.progress');
+  const prevButton = section.querySelector('.prev-button');
+  const nextButton = section.querySelector('.next-button');
+  const totalSteps = steps.length;
+
+  // Load stored data
+  const storedData = JSON.parse(localStorage.getItem('stepFormData')) || {};
+  loadFormData(storedData);
+
+  function updateStepVisibility() {
+    steps.forEach((step, index) => {
+      step.classList.toggle('active', index === currentStep);
+    });
+    prevButton.disabled = currentStep === 0;
+    nextButton.textContent = currentStep === totalSteps - 1 ? 'Finish' : 'Next';
+    updateProgressBar();
+  }
+
+  function updateProgressBar() {
+    const progressPercent = ((currentStep + 1) / totalSteps) * 100;
+    progressBar.style.width = `${progressPercent}%`;
+  }
+
+  // Store selected options
+  function storeFormData() {
+    const stepInputs = section.querySelectorAll('[name]:not([name=""])');
+    const storedData = {};
+    stepInputs.forEach(input => {
+      if (input.type === 'checkbox' && !input.checked) return;
+      const stepKey = input.name;
+      storedData[stepKey] = input.value;
+    });
+    localStorage.setItem('stepFormData', JSON.stringify(storedData));
+  }
+
+  // Restore selected options
+  function loadFormData(data) {
+    Object.keys(data).forEach(key => {
+      const input = section.querySelector(`input[name="${key}"][value="${data[key]}"]`);
+      if (!input) return;
+      if (input.type==='checkbox' || input.type==='radio') {
+        input.checked = true;
+      } else {
+        input.value = data[key];
+      }
+    });
+  }
+
+  // Next button click event
+  nextButton.addEventListener('click', () => {
+    if (currentStep < totalSteps - 1) {
+      currentStep++;
+      updateStepVisibility();
+    }
+  });
+
+  // Previous button click event
+  prevButton.addEventListener('click', () => {
+    if (currentStep > 0) {
+      currentStep--;
+      updateStepVisibility();
+    }
+  });
+
+  function validateStep(step) {
+    const checkboxes = step.querySelectorAll('.checkbox-input');
+    if (checkboxes.length) {
+      const maxOptions = parseInt(step.dataset.optionLimit, 10);
+      const checkedBoxes = step.querySelectorAll('.checkbox-input:checked');
+      checkboxes.forEach(checkbox => {
+        if (checkedBoxes.length >= maxOptions && !checkbox.checked) {
+          checkbox.disabled = true;
+        } else {
+          checkbox.disabled = false;
+        }
+      });
+    }
+  }
+
+  // Checkbox validation for steps with multiple selections
+  steps.forEach(step => {
+    step.addEventListener('change', () => {
+      storeFormData();
+      validateStep(step);
+    });
+    validateStep(step); //after loadFormData
+  });
+
+  // Initialize form with first step visible
+  updateStepVisibility();
+
+  if(Shopify.designMode) {
+    section.addEventListener('shopify:block:select', (e)=>{
+      let index = Array.from(steps).findIndex(x=>x==e.target);
+      if(index>=0) {
+        currentStep = index;
+        updateStepVisibility();
+      }
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Step by Step Form",
+  "class": "step-by-step",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "step_title",
+          "label": "Step Title"
+        },
+        {
+          "type": "textarea",
+          "id": "step_description",
+          "label": "Step Description"
+        },
+        {
+          "type": "range",
+          "id": "option_limit",
+          "label": "Number of options that can be selected",
+          "default": 1,
+          "min": 1,
+          "max": 10
+        },
+        {
+          "type": "textarea",
+          "id": "step_options",
+          "label": "Options (one per line)",
+          "default": "Option 1\nOption 2\nOption 3"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Step by Step Form"
+    }
+  ]
+}
+{% endschema %}

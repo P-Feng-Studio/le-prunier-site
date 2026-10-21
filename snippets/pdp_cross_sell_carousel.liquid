@@ -1,0 +1,42 @@
+<component-carousel class="carousel-element text-left" data-carousel-mode="free-snap" data-carousel-loop-desktop="true" data-carousel-loop-mobile="true" data-carousel-autoplay="0" data-carousel-automove="0" data-slides-scroll-mode="{{settings.carousel_slides_scroll_mode}}" data-carousel-centered-desktop="" data-carousel-spacing-desktop="15" data-slides-per-view-desktop="1" data-carousel-centered-tablet="" data-carousel-spacing-tablet="15" data-slides-per-view-tablet="1" data-carousel-centered-mobile="" data-carousel-spacing-mobile="10" data-slides-per-view-mobile="1">                    
+  <div class="keen-arrows one-whole">
+    {% render 'carousel_arrow', type: 'prev' %}
+    {% render 'carousel_arrow', type: 'next' %}
+  </div>            
+  <div class="keen">
+    <div class="keen-slider keen-slider-slide-margin">
+      {%- for crossVariant in product.metafields.custom.cross_sell.value -%}
+        {%- assign crossProduct = crossVariant.product -%}
+        <div class="keen-slider-slide flex justify-content-center">
+          <div class="cross-card flex align-items-center">
+            <a class="cross-link" href="{{ crossProduct.url }}" aria-label="Link to {{ crossProduct.title }}"></a>
+            <div class="image-wrap">
+              {%- assign crossImage = crossVariant.featured_image | default: crossProduct.featured_image  -%}
+              <img class="lazyload" data-sizes="auto" alt="{{ crossImage.alt }}" src="{% render 'image_placeholder', image: crossImage %}" data-srcset="{% render 'lazy_src', image: crossImage %}"  width="{{ crossImage.width }}" height="{{ crossImage.height }}" >
+            </div>
+            <div class="info-wrap flex large--align-items-center medium-down--direction-column medium-down--align-items-start" >
+              <div class="title-stars">
+                <div class="card-title">{{ crossProduct.metafields.custom.card_title | default:  crossProduct.title}}</div>                                  
+                <div data-oke-star-rating data-oke-reviews-product-id="shopify-{{crossProduct.id}}"></div>
+              </div>
+              <add-to-cart-form>
+                <div class="atc-container">
+                  <form action="{{ routes.cart_url }}/add" method="post" autocomplete="off">
+                    <input data-variant-id="true" type="hidden" name="id" value="{{crossVariant.id}}" />                    
+                    <button type="submit" class="btn button add v2 add flex" {% unless crossVariant.available %} style="display: none;"{% endunless %}> {{ 'product_card_atc.add_to_cart_button' | t }}<span> - </span><span class="price-field">{{ crossVariant.price | money_without_trailing_zeros }}</span></button>
+                    {%- unless crossVariant.available -%}
+                      <div class="sold-out-message">
+                        <div class="btn disabled">{{ 'product_card_atc.sold_out_message' | t }}</div>
+                      </div>                                       
+                    {%- endunless -%}
+                  </form>
+                </div>
+              </add-to-cart-form>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- comment -%} <div class="keen-nav-bar"></div> {%- endcomment -%}
+  </div>
+</component-carousel>  

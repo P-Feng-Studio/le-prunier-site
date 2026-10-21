@@ -1,0 +1,34 @@
+{%- if submenuClass contains 'slide' -%}
+<div class="item back-item">
+  <div class="item-inner flex align-items-center justify-content-start">
+    <button class="back-button" aria-label="{{ 'mobile_menu.navigation_back_caption' | t | escape }}">
+      {%- render 'icons', icon: 'chevron-left' -%}
+    </button>
+    <div class="item-padding">
+      <span class="back-text subheading" onclick="this.closest('.item-inner').querySelector('button').click();">{{ 'mobile_menu.navigation_back_label' | t }}</span>
+    </div>
+  </div>
+</div>
+{%- endif -%}
+{%- for child_link in parent_link.links -%}
+  <div class="item{% if child_link.links != blank %} has-dropdown{% endif %}">
+    <div class="item-inner flex align-items-center justify-content-between">
+      <a class="flex item-padding" href="{{ child_link.url }}" {% if child_link.url == "#" %}role="button" tabindex="-1" data-notab="1" onclick="this.parentNode.querySelector('button').click(); return false;"{% endif %}>
+        {%- assign titlePart = child_link.title | split: '**' -%}
+        <div class="flex flex-wrap align-items-center">
+          <span>{{ titlePart[0] | strip }}</span> {%- if titlePart.size > 1 -%}<div class="badge smaller {{titlePart[1] | handle}}">{{titlePart[1] | strip}}</div>{%- endif -%}
+        </div>
+      </a>
+      {%- if child_link.links != blank -%}
+        <button aria-expanded="false" aria-label="{{ 'mobile_menu.toggle_submenu_caption' | t: submenu_title: titlePart[0] | escape }}">{%- render 'icons', icon: arrowIcon -%}</button>
+      {%- endif -%}
+    </div>
+    {%- if child_link.links != blank -%}
+    <div class="submenu {{submenuClass}} scheme color-{{settings.modals_main_color_scheme}}">
+      <div class="submenu-inner">
+        {%- render 'mobile_menu_level', parent_link: child_link, submenuClass: submenuClass, arrowIcon: arrowIcon -%}
+      </div>
+    </div>
+    {%- endif -%}
+  </div>
+{%- endfor -%}

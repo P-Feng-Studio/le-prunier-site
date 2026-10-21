@@ -1,0 +1,377 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page_hero": {
+      "type": "page_hero",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "title": "Become A Modern Muse",
+            "title_size": 0
+          }
+        },
+        "richtext_WQ9QWC": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>Join our exclusive affiliate insiders programme.</p>",
+            "text_style": "normal",
+            "text_size": 2
+          }
+        },
+        "button_PQxtRK": {
+          "type": "button",
+          "settings": {
+            "button": "Apply now",
+            "link": "",
+            "cta_style": "btn",
+            "customId": "",
+            "button_2": "",
+            "link_2": "",
+            "cta_style2": "btn"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "richtext_WQ9QWC",
+        "button_PQxtRK"
+      ],
+      "disabled": true,
+      "settings": {
+        "show_image": true,
+        "image": "shopify://shop_images/1_desktop_005f0009-8d39-402d-82e8-1f670187cbc9.jpg",
+        "image_mobile": "shopify://shop_images/1_mobile_9197d983-5676-4c10-acda-97288096af9c.jpg",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_height_mobile": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_width_mobile": 30,
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "background_image_desktop": true,
+        "background_image_mobile": true,
+        "text_color": "#ffffff",
+        "tint_type": "full",
+        "tint_color": "#000000",
+        "tint_opacity": 20,
+        "tint_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "center",
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "page_main": {
+      "type": "page_main",
+      "disabled": true,
+      "settings": {
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 100,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": false,
+        "content_vertical_alignment": "start",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 0,
+        "text_padding_mobile": 0,
+        "section_padding_top": 100,
+        "section_padding_bottom": 100
+      }
+    },
+    "image_text_cMJJhy": {
+      "type": "image_text",
+      "blocks": {
+        "content_title_TLyJzg": {
+          "type": "content_title",
+          "settings": {
+            "title": "Introducing Le Prunier's Modern Muse Affiliate Marketing Platform",
+            "is_h1": false,
+            "title_size": 2
+          }
+        },
+        "content_text_JgtBgY": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>An insiders programme that celebrates the power of female-led innovation and embraces conscious beauty practices. As a Modern Muse, you'll not only share the transformative Power of the Plum® but also become an integral part of our community.</p>",
+            "text_style": "normal",
+            "text_size": 4
+          }
+        },
+        "content_button_YFh86a": {
+          "type": "content_button",
+          "settings": {
+            "button": "Apply now",
+            "link": "",
+            "cta_style": "btn v2",
+            "button_2": "",
+            "link_2": "",
+            "cta_style2": "btn"
+          }
+        }
+      },
+      "block_order": [
+        "content_title_TLyJzg",
+        "content_text_JgtBgY",
+        "content_button_YFh86a"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_1",
+        "image": "shopify://shop_images/Affiliates-Section-1.jpg",
+        "video_iframe": "",
+        "image_mobile": "shopify://shop_images/Affiliates-Section-1.jpg",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-4c1bceca-bb26-4cba-b41b-b148a7642107",
+        "image_position": "row-reverse",
+        "image_position_mobile": "column-reverse",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "info_cards_wnb9tt": {
+      "type": "info_cards",
+      "blocks": {
+        "item_HyxkUd": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Affiliates-Section-2-1.jpg",
+            "title": "Earn 15% commission on every product sold",
+            "subtitle": "",
+            "text": "<p>Your passion for skincare deserves recognition! As a Modern Muse, you'll receive a generous 15% commission on every sale made through your unique referral link. So, the more you share the love for Le Prunier, the more you'll earn.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_BiKBcn": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Affiliates-Section-2-2.jpg",
+            "title": "exclusive free gifts",
+            "subtitle": "",
+            "text": "<p>We believe in pampering our Modern Muses. As a token of our appreciation, you'll receive exclusive free gifts curated with care, perfect for indulging in some self-care.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_iiKVJX": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Affiliates-Section-2-3.jpg",
+            "title": "Meet the founders",
+            "subtitle": "",
+            "text": "<p>Dreaming of meeting the brilliant minds behind Le Prunier? Our top performing Modern Muses have an opportunity to meet the founders and dive into the world of skincare innovation.</p>",
+            "button": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_HyxkUd",
+        "item_BiKBcn",
+        "item_iiKVJX"
+      ],
+      "custom_css": [
+        ".custom-card .title {margin: 0; font-family: var(--heading-font); font-size: 0.875em; font-weight: 500; text-transform: uppercase;}",
+        ".custom-card .text {font-size: 0.875em; font-weight: 400;}",
+        ".keen-arrow.prev {left: 1.4em;}",
+        ".keen-arrow.next {right: 1.4em;}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "press_section",
+        "eyebrow": "",
+        "title": "Why Become a Modern Muse?",
+        "is_h1": false,
+        "title_size": 2,
+        "text": "",
+        "text_size": 4,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "card_expandable": false,
+        "cards_color_scheme": "scheme-1",
+        "card_text_align": "left",
+        "card_title_size": 5,
+        "title_at_top": false,
+        "card_text_size": 3,
+        "cta_style": "btn",
+        "cta_size": "normal",
+        "cta_spacing": 0,
+        "card_border_radius": 0,
+        "card_border": false,
+        "card_padding_desktop": 5,
+        "card_padding_mobile": 5,
+        "image_position": "top",
+        "image_height": "auto",
+        "image_width": 100,
+        "image_offset": 0,
+        "image_border_radius": 0,
+        "image_padding": true,
+        "image_border": false,
+        "image_shadow": false,
+        "enable_custom_items": false,
+        "items_per_view_desktop": 3,
+        "items_per_view_tablet": 3,
+        "items_per_view_mobile": 1.4,
+        "show_dots": false,
+        "show_arrows": true,
+        "arrows_position": "sides",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "carousel_width": "container",
+        "carousel_width_mobile": "left",
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "carousel",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "image_text_bbmwTB": {
+      "type": "image_text",
+      "blocks": {
+        "content_title_Ncy9cj": {
+          "type": "content_title",
+          "settings": {
+            "title": "How to Join",
+            "is_h1": false,
+            "title_size": 2
+          }
+        },
+        "content_text_QEHaxT": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>Becoming a Modern Muse is easy! Simply follow these steps:</p><p><strong>1. Apply</strong></p><p>Complete the application form to tell us more about yourself and your passion for skincare.</p><p><strong>2. Approval</strong></p><p>Our team will review your application and get back to you with your acceptance into the programme.</p><p><strong>3. Get Your Unique Referral Link</strong></p><p>Upon approval, you'll receive a personalized referral link to share with your audience.</p><p><strong>4. Start Earning & Enjoying Perks</strong></p><p>Share your love for Le Prunier with your followers, friends, and family. Every time someone purchases through your link, you'll earn 15% commission and unlock fantastic rewards.</p>",
+            "text_style": "normal",
+            "text_size": 4
+          }
+        },
+        "content_button_mRzkVj": {
+          "type": "content_button",
+          "settings": {
+            "button": "apply now",
+            "link": "",
+            "cta_style": "btn v2",
+            "button_2": "",
+            "link_2": "",
+            "cta_style2": "btn"
+          }
+        }
+      },
+      "block_order": [
+        "content_title_Ncy9cj",
+        "content_text_QEHaxT",
+        "content_button_mRzkVj"
+      ],
+      "custom_css": [
+        ".text strong {text-transform: uppercase; font-weight: 500; margin-top: 1em; display: inline-block;}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_1",
+        "image": "shopify://shop_images/Affiliates-Section-3.jpg",
+        "video_iframe": "",
+        "image_mobile": "shopify://shop_images/6_mobile.jpg",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-69860fa0-4129-45cd-9f64-d86ce54f9d3f",
+        "image_position": "normal",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "cover",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "page_hero",
+    "page_main",
+    "image_text_cMJJhy",
+    "info_cards_wnb9tt",
+    "image_text_bbmwTB"
+  ]
+}

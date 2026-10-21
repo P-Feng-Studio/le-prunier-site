@@ -1,0 +1,1721 @@
+{%- liquid
+  assign firstBlock = section.blocks.first
+  if firstBlock.type == 'breadcrumb' and firstBlock.settings.placement == 'outside'
+    render 'breadcrumb', section: firstBlock
+  endif
+  assign defaultVariant = product.selected_or_first_available_variant
+
+  assign visibleVariants = ''
+  for variant in product.variants
+    unless variant.metafields.custom.hide_variant == true
+      assign visibleVariants = variant | json | prepend: ',' | prepend: visibleVariants
+      if defaultVariant.metafields.custom.hide_variant == true
+        assign defaultVariant = variant
+      endif
+    endunless
+  endfor
+-%}
+
+{%- assign product = section.settings.featured_product | default: product | default: collections['all'].products.first -%}
+{%- assign stickyPanel = section.settings.sticky_panel | default: '' -%}
+{%- if settings.product_card_type != 'quickadd' -%}
+  {%- render 'product_main_js_inc' -%}
+{%- endif -%}
+
+{% comment %} STAY AI - 5859381 | 5836469 {% endcomment %}
+{% assign app_id = '5859381' %}
+{% assign selected_selling_plan_group = product.selling_plan_groups | where: 'app_id', app_id %}
+
+<style>
+  #shopify-section-{{section.id}} {
+    {%- if section.settings.desktop_gallery == "scrolling full" -%}
+      --half-gap: 1.5em;
+      --padding-right: max(var(--container-padding),calc(calc(100vw / 2 - var(--container-width) / 2)));
+      --half-padding-right: calc( var(--padding-right) / 2 );
+      --gallery-width: calc({{section.settings.main_gallery_width}}% + var(--half-gap) + var(--half-padding-right) );
+    {%- else -%}
+      --gallery-width: {{section.settings.main_gallery_width}}%;
+    {%- endif -%}
+
+    --section-padding-top: calc(var(--global-sections-padding) * {{section.settings.section_padding_top | divided_by: 100.00}});
+    --section-padding-bottom: calc(var(--global-sections-padding) * {{section.settings.section_padding_bottom | divided_by: 100.00}});
+    --main-gallery-border-radius: {{section.settings.main_gallery_border_radius}}rem;
+    --thumbnails-border-radius: {{section.settings.thumbnails_border_radius}}%;
+  }
+  @media (min-width: {{settings.breakpoint_tablet | plus: 0.001}}em){
+    #shopify-section-{{section.id}} .large--container-right {
+      padding-right: max(var(--container-padding), calc(calc(100vw / 2 - var(--container-width) / 2)));
+    }
+  }
+  @media (max-width: {{settings.breakpoint_mobile}}){
+    #shopify-section-{{section.id}} {
+      --section-padding-top: calc(var(--global-sections-padding) * {{section.settings.section_padding_top_mobile | divided_by: 100.00}});
+      --section-padding-bottom: calc(var(--global-sections-padding) * {{section.settings.section_padding_bottom_mobile | divided_by: 100.00}});
+    }
+  }
+  {%- if stickyPanel != blank -%}
+    @media (max-width: {{settings.breakpoint_mobile}}){
+      {%- if section.settings.sticky_panel_above_footer -%}
+        #footer .bottom {padding-bottom: 11em;}
+      {%- else -%}
+        #footer {z-index: 4;}
+      {%- endif -%}
+    }
+  {%- endif -%}
+</style>
+
+{{ 'product_main.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'photoswipe.js' | asset_url }}" defer="defer"></script>
+
+{% assign vertical = false -%}
+{%- if section.settings.desktop_gallery contains 'vertical' -%}
+  {% assign vertical = true -%}
+{%- endif -%}
+
+<div class="scheme color-{{section.settings.color_scheme}}">
+  <product-main data-section="{{section.id}}-{{ product.id }}" data-product-id="{{ product.id }}" class="product-main-element {% if product.available %}available{% endif %}">
+    <div class="{% if section.settings.desktop_gallery contains 'full' %}large--container-right medium--container-right full-left-gallery{% else %}large--container medium--container{% endif %}">
+      <div class="grid main-product-wrap align-items-start">
+        <sticky-updown class="grid-item medium--one-half small--one-whole main-product-media {% if vertical %}desktop-vertical-thumbs{% endif %} {% if product.media.size > 1 %}multi-images{% endif %}">
+          <div class="gallery-wrap">
+            <product-gallery data-desktop="{{section.settings.desktop_gallery | remove: '_vertical'}}" data-mobile="{{section.settings.mobile_gallery}}">
+              <div class="items-wrapper">
+                {%- for media in product.media -%}
+                  {%- case media.media_type -%}
+                    {%- when 'image' -%}
+                      <div class="image-wrap media-wrap" data-media-id="{{media.id}}" {% if section.settings.desktop_gallery contains 'scrolling' and media.alt contains 'pdp-grid-width' %}style="flex-basis: {{media.alt | split: 'pdp-grid-width' | last | split: ';' | first | remove: ':' | strip}}"{% endif %}>
+                        <img src="{% render 'image_placeholder', image: media %}" data-srcset="{% render 'lazy_src', image: media %}" data-sizes="auto" data-file="{{media | image_url}}" class="lazyload" itemprop="image" alt="{%- unless media.alt contains ':' or media.alt == product.title -%}{{media.alt}}{%- endunless -%}" width="{{ media.width }}" height="{{ media.height }}" />
+                      </div>
+                    {%- when 'video' -%}
+                      <div class="video-wrap media-wrap" data-media-id="{{media.id}}">
+                      {{ media | video_tag: controls: true, image_size: "1024x" }}
+                      </div>
+                    {%- when 'external_video' -%}
+                      <div class="iframe-wrap media-wrap" data-media-id="{{media.id}}">
+                      {%- if media.host == 'youtube' -%}
+                        <iframe src="https://www.youtube.com/embed/{{ media.external_id }}?enablejsapi=1" class="js-youtube" allow="autoplay; encrypted-media" allowfullscreen title="{{ section.settings.description | escape }}"></iframe>
+                      {%- else -%}
+                        <iframe src="https://player.vimeo.com/video/{{ media.external_id }}" class="js-vimeo" allow="autoplay; encrypted-media" allowfullscreen title="{{ section.settings.description | escape }}"></iframe>
+                      {%- endif -%}
+                      </div>
+                    {%- when 'model' -%}
+                      <div class="model-wrap media-wrap" data-media-id="{{media.id}}">
+                        <button type="button">
+                          <span class="visually-hidden">View 3D model</span>
+                          <div class="overlay">
+                            <div>{% render 'icons', icon: '3d' %}</div>
+                          </div>
+                          <img src="{% render 'image_placeholder', image: media.preview_image %}" data-srcset="{% render 'lazy_src', image: media.preview_image %}" width="{{  media.preview_image.width }}" height="{{  media.preview_image.height }}" data-sizes="auto" class="lazyload" itemprop="image" alt="{%- unless media.alt contains ':' or media.alt == product.title -%}{{media.alt}}{%- endunless -%}" />
+                        </button>
+                        <template>
+                          <product-model class="model-viewer-wrapper flex direction-column" data-product-id="{{ product.id }}">
+                            {{ media | model_viewer_tag }}
+                            <button type="button" class="btn" data-shopify-model3d-id="{{ media.id }}" data-shopify-title="{{ product.title | escape }}" data-shopify-xr data-shopify-xr-hidden>
+                              <div class="flex justify-content-center">{% render 'icons', icon: '3d' %} {{ 'product_main.model_view_message' | t }}</div>
+                            </button>
+                          </product-model>
+                        </template>
+                      </div>
+                  {%- endcase -%}
+                {%- endfor -%}
+              </div>
+              {%- if section.settings.desktop_gallery contains 'carousel' -%}
+                <div class="keen-arrows sides inside animate">
+                  {%- render 'carousel_arrow', type: 'prev' -%}
+                  {%- render 'carousel_arrow', type: 'next' -%}
+                </div>
+              {%- endif -%}
+              {%- if section.settings.mobile_gallery == 'dots' -%}
+                <div class="keen-dots {{settings.carousel_dots_shape}} {{settings.carousel_dots_border | replace: true, 'border'}}"></div>
+              {%- endif -%}
+            </product-gallery>
+
+            {%- if section.settings.desktop_gallery contains 'carousel' or section.settings.mobile_gallery == 'thumbnails' -%}
+              {% if product.media.size > 1 %}
+                <product-thumbs data-desktop="{{section.settings.desktop_gallery | remove: '_vertical'}}" data-desktop-orientation="{% if vertical %}vertical{% endif %}" data-mobile="{{section.settings.mobile_gallery}}">
+                  <div class="items-wrapper">
+                    {%- for media in product.media -%}
+                      <div class="thumb-wrap" data-media-id="{{media.id}}">
+                        {%- if media.media_type == 'video' -%}
+                          <img src="{% render 'image_placeholder', image: media.preview_image %}" data-srcset="{% render 'lazy_src', image: media.preview_image %}" data-sizes="auto" class="lazyload img" itemprop="image" alt="{%- unless media.alt contains ':' or media.alt == product.title -%}{{media.alt}}{%- endunless -%}" width="{{ media.preview_image.width }}" height="{{ media.preview_image.height }}" />
+                        {%- else -%}
+                          <div data-bgset="{% render 'lazy_src', image: media.preview_image %}" class="lazyload img" itemprop="image"></div>
+                        {%- endif -%}
+                      </div>
+                    {%- endfor -%}
+                  </div>
+                  <div class="keen-arrows small--hide sides outside animate">
+                    {%- render 'carousel_arrow', type: 'prev', icon: 'chevron', frame: 'normal', vertical: vertical -%}
+                    {%- render 'carousel_arrow', type: 'next', icon: 'chevron', frame: 'normal', vertical: vertical -%}
+                  </div>
+                </product-thumbs>
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+        </sticky-updown>
+        <sticky-updown class="grid-item medium--one-half small--one-whole main-product-info">
+          <div class="product-info-inner small--container">
+            <add-to-cart-form>
+              {%- form 'product', product, autocomplete: 'off' -%}
+                {%- for block in section.blocks -%}
+                  <style>
+                    .block-{{block.id}} {--margin-bottom: {{block.settings.margin_bottom | default: 0}}rem;}
+                  </style>                  
+                  {%- if block.type == 'breadcrumb' and block.settings.placement == 'inside' -%}
+                    {%- render 'breadcrumb', section: block, block: block -%}
+                  
+
+                  {%- else -%}
+                    {%- case block.type -%}
+                      {%- when 'custom_badges' -%}
+                        <div class="product-badges floating flex {{block.settings.alignment}} block-{{block.id}}" {{ block.shopify_attributes }} style="top: {{block.settings.top_position}}em;">
+                          {%- render 'product_badges', product: product, badgesType: 'custom', badgesLimit: 2 -%}
+                        </div>
+                      {%- when 'vendor_type' -%}
+                        {%- if block.settings.vendor and product.vendor != blank -%}
+                          {%- assign showProductVendor = true -%}
+                        {%- endif -%}
+                        {%- if block.settings.type and product.type != blank -%}
+                          {%- assign showProductType = true -%}
+                        {%- endif -%}
+                        {%- if showProductVendor or showProductType -%}
+                          <div class="module subheading flex block-{{block.id}}" {{ block.shopify_attributes }}>
+                            {%- if showProductVendor -%}
+                              {{ product.vendor | link_to_vendor }}
+                            {%- endif -%}
+                            {%- if showProductVendor and showProductType -%}
+                              <span class="bar">/</span>
+                            {%- endif -%}
+                            {%- if showProductType -%}
+                              {{ product.type | link_to_type }}
+                            {%- endif -%}
+                          </div>
+                        {%- endif -%}
+                      
+                      {%- when 'title' -%}
+                        <div class="module block-{{block.id}}" {{ block.shopify_attributes }}>
+                          <div class="flex align-items-center justify-content-between">
+                            <h1 class="p2">{{ product.title }}</h1>
+                            <div class="flex align-items-center">
+                              <product-price class="flex p2">
+                                <span class="compare {% unless defaultVariant.compare_at_price > defaultVariant.price %}hide{% endunless %}">
+                                  <span class="visually-hidden">. Original price: </span>
+                                  {{defaultVariant.compare_at_price | money_without_trailing_zeros}}
+                                </span>
+                                <span class="final price-field">
+                                  <span class="visually-hidden">. Final price: </span>
+                                  {{defaultVariant.price | money_without_trailing_zeros}}
+                                </span>
+                              </product-price>
+                              {%- if block.settings.badges -%}
+                                <div class="product-badges flex">
+                                  {%- render 'product_badges', product: product, badgesType: 'auto', defaultVariant: defaultVariant -%}
+                                </div>
+                              {%- endif -%}
+                            </div>
+                          </div>
+                          {%- if product.metafields.custom.excerpt != blank -%}
+                            <div class="excerpt"> {{ product.metafields.custom.excerpt }}</div>
+                          {%- endif -%}
+                        </div>
+                      {%- when 'price' -%}
+                        <div class="module block-{{block.id}}" {{ block.shopify_attributes }}>
+                          <div class="flex align-items-center">
+                            <product-price class="flex price-large">
+                              <span class="compare {% unless defaultVariant.compare_at_price > defaultVariant.price %}hide{% endunless %}">
+                                <span class="visually-hidden">. Original price: </span>
+                                {{defaultVariant.compare_at_price | money_without_trailing_zeros}}
+                              </span>
+                              <span class="final price-field">
+                                <span class="visually-hidden">. Final price: </span>
+                                {{defaultVariant.price | money_without_trailing_zeros}}
+                              </span>
+                            </product-price>
+                            {%- if block.settings.badges -%}
+                              <div class="product-badges flex">
+                                {%- render 'product_badges', product: product, badgesType: 'auto', defaultVariant: defaultVariant -%}
+                              </div>
+                            {%- endif -%}
+                          </div>
+                          {%- if block.settings.payment_terms -%}
+                            <div class="payment-terms">
+                              {{ form | payment_terms }}
+                            </div>
+                          {%- endif -%}
+                        </div>
+                      {%- when 'variants' -%}
+                        {%- liquid 
+                          assign colorSwatchesOptions = settings.product_color_swatches | replace: ', ', ',' | split: ','
+                          assign labelSwatchesOptions = settings.product_label_swatches | replace: ', ', ',' | split: ','
+                          assign optionsInfoJson = ''
+                          unless product.has_only_default_variant
+                            assign optionsInfo = section.blocks | where: 'type', 'option_info'
+                            assign imageInfo = ''
+                            for optionInfo in optionsInfo
+                              if product.options contains optionInfo.settings.title
+                                if optionInfo.settings.link_target_image != blank
+                                  assign imageInfo = '"link_target_image_native_width":' | append: optionInfo.settings.link_target_image.width | append: ',"link_target_image_native_height":' | append: optionInfo.settings.link_target_image.height | append: ',"link_target_image"'
+                                endif 
+                                assign optionsInfoJson = optionInfo.settings | json | replace: '"link_target_image"', imageInfo | prepend: ',' | prepend:  optionsInfoJson
+                              endif
+                            endfor
+                            assign optionsInfoJson = optionsInfoJson | remove_first: ','
+                          endunless
+                        -%}
+
+                        {%- capture productVariants -%}
+                          <product-variants {% if product.has_only_default_variant %}style="display: none !important"{% endif %} {% if optionsInfoJson != blank %}data-info="[{{optionsInfoJson | escape}}]"{% endif %}>
+                            {%- unless product.has_only_default_variant -%}
+                              {%- for option in product.options -%}
+                                {%- if colorSwatchesOptions contains option -%}
+                                  <product-swatch class="product-swatch color-swatches" {% if settings.use_variant_images_as_swatches %} data-use-img="true"{% endif %} data-option="{{forloop.index}}" data-label="{{option}}"></product-swatch>
+                                {%- elsif labelSwatchesOptions contains option -%}
+                                  <product-swatch class="product-swatch" data-option="{{forloop.index}}" data-label="{{option}}"></product-swatch>
+                                {%- else -%}
+                                  <product-dropdown data-option="{{forloop.index}}" data-label="{{option}}"></product-dropdown>
+                                {%- endif -%}
+                              {%- endfor -%}
+                            {%- endunless -%}
+                            <input class="single-option-selector" data-variant-id="true" type="hidden" name="id" value="{{defaultVariant.id}}" />
+                            {%- comment -%}
+                              FIXED BUNDLE example
+                              <input type="hidden" name="properties[_bundle_item]" value="main">
+                              <input type="hidden" name="properties[_bundle_id]">
+                              <input type="hidden" name="items[0][id]" value="42352950804651">
+                              <input type="hidden" name="items[0][properties[_bundle_item]]" value="related_single">
+                              <input type="hidden" name="items[0][properties[_bundle_id]]">
+                              <input type="hidden" name="items[1][id]" value="42352950476971">
+                              <input type="hidden" name="items[1][properties[_bundle_item]]" value="related_multiple">
+                              <input type="hidden" name="items[1][properties[_bundle_id]]">
+                            {%- endcomment -%}
+                          </product-variants>
+                        {%- endcapture -%}
+                        <div class="module variants custom-box block-{{block.id}} scheme color-{{block.settings.color_scheme}} {% if block.settings.border %}scheme-border-box{% endif %} {% if block.settings.color_scheme == section.settings.color_scheme %}same-scheme{% endif %}" style="border-radius: {{block.settings.border_radius}}em; {% if product.has_only_default_variant %}display: none !important;{% endif %}" {{ block.shopify_attributes }}>
+                          {{ productVariants }}
+                        </div>
+                      {%- when 'sku' -%}
+                        <div class="module sku-inventory custom-box block-{{block.id}} scheme color-{{block.settings.color_scheme}} {% if block.settings.border %}scheme-border-box{% endif %} {% if block.settings.color_scheme == section.settings.color_scheme %}same-scheme{% endif %}" style="border-radius: {{block.settings.border_radius}}em;" {{ block.shopify_attributes }}>
+                          {% if block.settings.label != blank %}{{block.settings.label}}{% endif %} <strong><product-sku></product-sku></strong>
+                        </div>
+                      {%- when 'button' -%}
+                        <div class="module block-{{block.id}}" {{ block.shopify_attributes }}>
+                          <div class="flex qtty-atc medium-down--direction-column">
+                            {%- render 'product_card_quantity', productCard: product, minValue: 1 -%}
+                            <product-buttons>
+                              <button type="submit" class="btn add" style="display: none">
+                                {%- if product.metafields.custom.pre_order_date -%}
+                                  {{ 'product_main.pre_order_button' | t }}
+                                {%- else -%}
+                                  {{ 'product_main.add_to_cart_button' | t }}
+                                {%- endif -%}
+                              </button>
+                              {% comment %} <div class="btn disabled sold-out-message" style="display: none">{{ 'product_main.sold_out_message' | t }}</div> {% endcomment %}
+                              <a class="btn klaviyo-bis-trigger sold-out-message" href="#" {% if defaultVariant.available %} style="display: none"{% endif %}>
+                                Notify Me When Available
+                              </a>
+                              <div class="btn disabled selection-required" style="display: none">&nbsp;</div>
+                            </product-buttons>
+                            
+                          </div>
+                          {%- if product.metafields.custom.pre_order_date -%}
+                            <input type="hidden" name="properties[preorder]" value=" {{ product.metafields.custom.pre_order_text }}">
+                            <div class="preorder-item">
+                              <div>{{ 'product_main.pre_order_date' | t }} {{ product.metafields.custom.pre_order_date }}</div>
+                              <div class="disclaimer">{{ product.metafields.custom.pre_order_text }}</div>
+                            </div>
+                          {%- endif -%}
+                          {%- if product.available and block.settings.buy_now -%}
+                            {%- comment -%}
+                              REF: FEATURE BUY NOW BUTTON
+                            {%- endcomment -%}
+                            {{ form | payment_button }}
+                          {%- endif -%}
+                          {%- if stickyPanel != blank -%}
+                            <div class="product-sticky-panel-position-placeholder"></div>
+                          {%- endif -%}
+                        </div>
+                      {%- when 'selling_plans' -%}
+                        {%- if block.settings.recharge -%}
+                          <div class="module block-{{block.id}} rc-widget-injection-parent custom-box scheme color-{{block.settings.color_scheme}}  {% if block.settings.color_scheme == section.settings.color_scheme %}same-scheme{% endif %}" style="border-radius: {{block.settings.border_radius}}em;"  {{ block.shopify_attributes }}></div>
+                        {%- else -%}
+                          {%- if selected_selling_plan_group.size > 0 and settings.subscriptions_enabled -%}
+                            <div class="module block-{{block.id}} scheme color-{{block.settings.color_scheme}} {% if block.settings.color_scheme == section.settings.color_scheme %}same-scheme{% endif %}" style="border-radius: {{block.settings.border_radius}}em;"  {{ block.shopify_attributes }}>
+                               <product-selling-plan>
+                                {%- if settings.subscriptions_default_option == 'onetime' and product.requires_selling_plan != true -%}
+                                  {%- assign defaultPlan = selected_selling_plan_group[0].selling_plans[0].id -%}
+                                {%- else -%}
+                                  {%- assign defaultPlan = selected_selling_plan_group[0].selling_plans[0].id -%}
+                                {%- endif -%}
+                                <input type="hidden" name="selling_plan" value="{{ defaultPlan | default: '' }}">
+                                <input type="hidden" name="selling_plan_frequency">
+                                <h2 class="small-label {% if settings.subscriptions_options_title == blank%}visually-hidden{% endif %}">{{settings.subscriptions_options_title | default: 'Purchase options'}}</h2>
+                                <div data-groups class="custom-box {% if block.settings.border %}scheme-border-box{% endif %} "></div>
+                              </product-selling-plan>
+                            </div>
+                          {%- endif -%}
+                        {%- endif -%}
+                      {%- when 'pickup' -%}
+                        {%- if product.available -%}
+                          <div class="module custom-box block-{{block.id}} pickup scheme color-{{block.settings.color_scheme}} {% if block.settings.border %}scheme-border-box{% endif %} {% if block.settings.color_scheme == section.settings.color_scheme %}same-scheme{% endif %}" style="border-radius: {{block.settings.border_radius}}em;" {{ block.shopify_attributes }}>
+                            <pickup-availability></pickup-availability>
+                          </div>
+                        {%- endif -%}
+                      {%- when 'description' -%}
+                        {%- if product.description != blank -%}
+                          {%- assign descriptionParts = product.description | replace: '<h2', '<parts-sep><h2' | split: '<parts-sep>' -%}
+                          <div class="module main-description block-{{block.id}} custom-box {{block.settings.text_size | prepend: 'p'}} scheme color-{{block.settings.color_scheme}} {% if block.settings.border %}scheme-border-box{% endif %} {% if block.settings.color_scheme == section.settings.color_scheme %}same-scheme{% endif %}" style="border-radius: {{block.settings.border_radius}}em;" {{ block.shopify_attributes }}>
+
+                            {%- capture viewMoreBtn -%}
+                              <div class="view-more-container"><button type="button" class="view-more-btn view-btn">{{ 'general.read_more' | t }} +</button></div>
+                            {%- endcapture -%}
+                            <div class="text truncated" >
+                              {% if block.settings.trunc_value == 0 %}
+                                {{ descriptionParts[0] }}
+                              {% else %}
+                              {{ descriptionParts[0] | truncatewords: block.settings.trunc_value, viewMoreBtn}}        
+                              {% endif %}
+                            </div>
+                                  
+                            <div class="text full hide">{{ descriptionParts[0] }}</div>
+
+                            <div class="view-less-container"><button type="button" class="view-less-btn view-btn hide">{{ 'general.read_less' | t }} -</button></div>
+                          </div>
+                        {%- endif -%}
+                      {%- when 'enhanced_description' -%}
+                        {%- liquid
+                          assign enhancedDescription = product.description
+                          assign descriptionItems = section.blocks | where: 'type', 'description_item'
+                          for descriptionItemBlock in descriptionItems
+                            if descriptionItemBlock.settings.content == blank or descriptionItemBlock.settings.content == '<p></p>'
+                              continue
+                            endif
+                            assign enhancedDescription = enhancedDescription | append: '<h2>' | append: descriptionItemBlock.settings.title | append: '</h2>' | append: descriptionItemBlock.settings.content
+                          endfor
+                          assign descriptionParts = enhancedDescription | replace: '<h2', '<parts-sep><h2' | split: '<parts-sep>'
+                        -%}
+                        {%- if descriptionParts.size > 1 -%}
+                          <div class="module enhanced-description block-{{block.id}} custom-box scheme color-{{block.settings.color_scheme}} {% if block.settings.border %}scheme-border-box{% endif %} {% if block.settings.color_scheme == section.settings.color_scheme %}same-scheme{% endif %}" style="border-radius: {{block.settings.border_radius}}em;" {{ block.shopify_attributes }}>
+                            {%- render 'product_enhanced_description', product: product, section: block, descriptionParts: descriptionParts -%}
+                          </div>
+                        {%- endif -%}
+                      {%- when 'share' -%}
+                        <div class="module share custom-box block-{{block.id}} scheme color-{{block.settings.color_scheme}} {% if block.settings.border %}scheme-border-box{% endif %} {% if block.settings.color_scheme == section.settings.color_scheme %}same-scheme{% endif %}" style="border-radius: {{block.settings.border_radius}}em;" {{ block.shopify_attributes }}>
+                          {%- render 'social_share_pdp', product: product -%}
+                        </div>
+                      {%- when 'richtext' -%}
+                        {%- if block.settings.text != blank and block.settings.text != '<p></p>' -%}
+                          <div class="module richtext {{ block.settings.text_size | prepend: 'p' }} custom-box block-{{block.id}} scheme color-{{block.settings.color_scheme}} {% if block.settings.border %}scheme-border-box{% endif %} {% if block.settings.color_scheme == section.settings.color_scheme %}same-scheme{% endif %}" style="border-radius: {{block.settings.border_radius}}em;" {{ block.shopify_attributes }}>
+                            {{block.settings.text}}
+                          </div>
+                        {%- endif -%}
+                      {%- when 'benefits' -%}
+
+                        {%- if product.metafields.custom.benefits != blank -%}
+                          <div class="module benefits block-{{block.id}}"  {{ block.shopify_attributes }}>
+                            {%- if block.settings.title != blank -%}
+                              <div class="benefits-title p4">{{ block.settings.title }}</div>
+                            {%- endif -%}
+                            <div class="benefits-points flex flex-wrap">
+                              {%- for benefit in product.metafields.custom.benefits.value -%}
+                                <div class="benefit flex align-items-center">
+                                  <div class="image-wrap">
+                                    {%- assign benefitImg = benefit.image.value | image_url -%}
+                                    <img class="lazyload" data-sizes="auto" alt="{{ benefitImg.alt }}" src="{% render 'image_placeholder', image: benefitImg %}" data-srcset="{% render 'lazy_src', image: benefitImg %}"  width="{{ benefitImg.width }}" height="{{ benefitImg.height }}" >
+                                  </div>
+                                  <div class="text p5">
+                                    {{ benefit.title }}
+                                  </div>
+                                </div>
+                              {%- endfor -%}
+                            </div>
+
+                          </div>
+                        {%- endif -%}                      
+                      {%- when 'countdown' -%}
+                        {%- if block.settings.date != blank -%}
+                          <div class="module countdown block-{{block.id}}">
+                            {%- render 'util_countdown', block: block -%}
+                          </div>
+                        {%- endif -%}
+                      {%- when 'separator' -%}
+                        <div class="module separator block-{{block.id}} {% if block.settings.border %}scheme-border-top{% endif %}" {{ block.shopify_attributes }}></div>
+                      {%- when 'liquid' -%}
+                        <div class="module block-{{block.id}}" {{ block.shopify_attributes }}>
+                          {{block.settings.liquid}}
+                        </div>
+
+
+                              
+                      {%- when '@app' -%}
+                        {% render block %}
+                    {%- endcase -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endform -%}
+              {%- if stickyPanel != blank -%}
+                {%- comment -%}
+                IMPORTANT: place the product-sticky-panel after the other components (product-buttons/product-variants) 
+                The sticky panel will slide in after scrolling down beyond the div.product-sticky-panel-position-placeholder. You can move the placeholder div anywhere within the product-main component.
+                {%- endcomment -%}
+                <product-sticky-panel class="animation {% if section.settings.sticky_panel_above_footer %}above-footer{% endif %}" data-sticky-mode="{{ stickyPanel }}">
+                  <div class="wrapper">
+                    {%- unless product.has_only_default_variant -%}
+                    <product-variant-edit>
+                      <button type="button" class="toggle edit small-label flex align-items-center">Options {% render 'icons', icon: 'chevron-up' %}</button>
+                      <div class="variants expandable">
+                        <div class="variants-inner">
+                        {{ productVariants | replace: 'name="id"', '' }}
+                        </div>
+                      </div>
+                      <div class="info flex justify-content-between">
+                        <div data-variant-title="">
+                          {{defaultVariant.title}}
+                        </div>
+                      </div>
+                    </product-variant-edit>
+                    {%- endunless -%}
+                    <product-buttons>
+                      <button type="submit" class="btn add" style="display: none">
+                        <div class="flex justify-content-between">
+                          <span>{{ 'product_main.add_to_cart_button' | t }}</span>
+                          <product-price class="hide" data-multiply-quantity="true">
+                            <span class="compare {% unless defaultVariant.compare_at_price > defaultVariant.price %}hide{% endunless %}">
+                              {{defaultVariant.compare_at_price | money_without_trailing_zeros}}
+                            </span>
+                            <span class="final price-field">{{defaultVariant.price | money_without_trailing_zeros}}</span>
+                          </product-price>
+                        </div>
+                      </button>
+                      {% comment %} <div class="btn disabled sold-out-message" style="display: none">{{ 'product_main.sold_out_message' | t }}</div> {% endcomment %}
+                      <button class="btn klaviyo-bis-trigger sold-out-message" {% if defaultVariant.available %} style="display: none"{% endif %}>
+                        Notify Me When Available
+                      </button>
+                      {% if settings.variants_selection_required  %}<div class="btn disabled selection-required" style="display: none">{{ 'product_main.add_to_cart_button' | t }}</div>{% endif %}
+                    </product-buttons>
+                  </div>
+                </product-sticky-panel>
+              {%- endif -%}
+            </add-to-cart-form>
+
+            {%- if product.metafields.custom.cross_sell != blank -%}            
+              {%- assign crossSellBlock = section.blocks | where: 'type', 'cross_sell' -%}
+              {%- for block in crossSellBlock -%}
+                <div class="module cross block-{{block.id}}"  {{ block.shopify_attributes }}>
+                  {%- if block.settings.title != blank -%}
+                    <div class="cross-title p4">{{ block.settings.title }}</div>
+                  {%- endif -%}
+                  {%- render 'pdp_cross_sell_carousel' -%}                                
+                </div>
+              {%- endfor -%}
+            {%- endif -%}
+                
+
+          </div>
+
+          <script type="application/json" data-product-json="">
+            {"media": {{product.media | json}}, "options": {{ product.options | json }}, "variants": [{{ visibleVariants | remove_first: ',' }}]{% comment %}REF: FEATURE SELLING PLANS{% endcomment %} {% if selected_selling_plan_group.size > 0 and settings.subscriptions_enabled %}, "sellingPlanGroups": {{ selected_selling_plan_group | json }}, "requiresSellingPlan": {{ product.requires_selling_plan | json }}{% endif %} }
+          </script>
+        </sticky-updown>
+      </div>
+    </div>
+  </product-main>
+</div>
+
+{{ 'photoswipe.css' | asset_url | stylesheet_tag }}
+{%- render 'photoswipe' -%}
+{%- render 'klaviyo_BIS' , prod: product -%}
+
+
+{% schema %}
+  {
+    "name": "Product Main",
+    "class": "type_Product_Main",
+    "tag": "section",
+    "limit": 1,
+    "presets": [
+      {
+        "name": "Product Main",
+        "blocks": [
+          {
+            "type": "breadcrumb"
+          },
+          {
+            "type": "custom_badges"
+          },
+
+          {
+            "type": "vendor_type"
+          },
+          {
+            "type": "title"
+          },
+          {
+            "type": "price"
+          },
+          {
+            "type": "variants"
+          },
+          
+          {
+            "type": "selling_plans"
+          },
+          
+          {
+            "type": "button"
+          },
+
+          {
+            "type": "description"
+          }
+
+          ,{
+            "type": "enhanced_description"
+          }
+
+        ]
+      }
+    ],
+    "settings": [
+      {
+        "type": "product",
+        "id": "featured_product",
+        "label": "Featured Product",
+        "info": "Useful when the section is included in a custom page instead of the product template."
+      },
+      {
+        "type": "header",
+        "content": "Colors"
+      },
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "label": "Color scheme",
+        "default": "scheme-1"
+      },
+      {
+        "type": "header",
+        "content": "Gallery"
+      },
+      {
+        "type": "range",
+        "id": "main_gallery_width",
+        "min": 0,
+        "max": 80,
+        "step": 1,
+        "unit": "%",
+        "label": "Gallery width (Desktop)",
+        "default": 55
+      },
+      {
+        "type": "radio",
+        "id": "desktop_gallery",
+        "label": "Gallery style (Desktop)",
+        "options": [
+          {
+            "value": "carousel",
+            "label": "Carousel with thumbnails (horizontal)"
+          },
+          {
+            "value": "carousel_vertical",
+            "label": "Carousel with thumbnails (vertical)"
+          },
+          {
+            "value": "scrolling",
+            "label": "Scrolling image gallery"
+          },
+          {
+            "value": "scrolling full",
+            "label": "Scrolling image gallery (full)"
+          }
+        ],
+        "default": "carousel_vertical"
+      },
+      {
+        "type": "radio",
+        "id": "mobile_gallery",
+        "label": "Gallery style (Mobile)",
+        "options": [
+          {
+            "value": "thumbnails",
+            "label": "Carousel with thumbnails"
+          },
+          {
+            "value": "dots",
+            "label": "Carousel with dots"
+          }
+        ],
+        "default": "thumbnails"
+      },
+      {
+        "type": "range",
+        "id": "main_gallery_border_radius",
+        "min": 0,
+        "max": 3,
+        "step": 0.1,
+        "unit": "rem",
+        "label": "Main gallery border radius",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "thumbnails_border_radius",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "%",
+        "label": "Thumbnails border radius",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Sticky Add To Cart Panel"
+      },
+      {
+        "type": "select",
+        "id": "sticky_panel",
+        "label": "Sticky add to cart",
+        "options": [
+          {
+            "value": "",
+            "label": "None"
+          },
+          {
+            "value": "fixed",
+            "label": "Fixed"
+          },
+          {
+            "value": "slide",
+            "label": "Slide after scroll"
+          }
+        ],
+        "default": "slide"
+      },
+      {
+        "type": "checkbox",
+        "id": "sticky_panel_above_footer",
+        "label": "Sticky above footer",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Section settings"
+      },
+      {
+        "type": "range",
+        "id": "section_padding_top",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "unit": "%",
+        "label": "Padding top (Desktop)",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "section_padding_bottom",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "unit": "%",
+        "label": "Padding bottom (Desktop)",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "section_padding_top_mobile",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "unit": "%",
+        "label": "Padding top (Mobile)",
+        "default": 100,
+        "info": "Only applies to the product info section under the gallery."
+      },
+      {
+        "type": "range",
+        "id": "section_padding_bottom_mobile",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "unit": "%",
+        "label": "Padding bottom (Mobile)",
+        "default": 100
+      }
+    ],
+    "blocks": [
+      {
+        "type": "breadcrumb",
+        "name": "Breadcrumb",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "header",
+            "content": "Placement"
+          },
+          {
+            "type": "select",
+            "id": "placement",
+            "label": "Placement",
+            "options": [
+              {"value": "outside", "label": "Section on top"},
+              {"value": "inside", "label": "Flow as a Block"}
+            ],
+            "default": "outside",
+            "info": "Important: when 'Section on top' the breadcrumb block must be the first one of the section, otherwise it won't appear."
+          },
+          {
+            "type": "header",
+            "content": "Desktop settings"
+          },
+          {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "Color scheme",
+            "default": "scheme-2"
+          },
+          {
+            "type": "select",
+            "id": "text_align",
+            "label": "Text align",
+            "options": [
+              {"value": "start", "label": "left"},
+              {"value": "center", "label": "center"},
+              {"value": "end", "label": "right"}
+            ],
+            "default": "start"
+          },
+          {
+            "type": "checkbox",
+            "id": "over_first_section",
+            "label": "Overlap the first section",
+            "info": "When placement is 'Section on top'"
+          },
+          {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Padding top",
+            "default": 1.5
+          },
+          {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Padding bottom",
+            "default": 1.5
+          },
+          {
+            "type": "checkbox",
+            "id": "border_bottom",
+            "label": "Bottom border",
+            "default": false
+          },
+          {
+            "type": "header",
+            "content": "Mobile settings"
+          },
+          {
+            "type": "color_scheme",
+            "id": "color_scheme_mobile",
+            "label": "Color scheme",
+            "default": "scheme-2"
+          },
+          {
+            "type": "select",
+            "id": "text_align_mobile",
+            "label": "Text align",
+            "options": [
+              {"value": "start", "label": "left"},
+              {"value": "center", "label": "center"},
+              {"value": "end", "label": "right"}
+            ],
+            "default": "start"
+          },
+          {
+            "type": "checkbox",
+            "id": "hide_mobile",
+            "label": "Hide on Mobile Phones",
+            "default": false
+          },
+          {
+            "type": "checkbox",
+            "id": "over_first_section_mobile",
+            "label": "Overlap the first section",
+            "info": "When placement is 'Section on top'"
+          },
+          {
+            "type": "range",
+            "id": "padding_top_mobile",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Padding top",
+            "default": 1
+          },
+          {
+            "type": "range",
+            "id": "padding_bottom_mobile",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Padding bottom",
+            "default": 1
+          },
+          {
+            "type": "checkbox",
+            "id": "border_top_mobile",
+            "label": "Top border",
+            "default": false
+          },
+          {
+            "type": "checkbox",
+            "id": "border_bottom_mobile",
+            "label": "Bottom border",
+            "default": false
+          }
+        ]
+      },
+
+      {
+        "type": "custom_badges",
+        "name": "Custom badges",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "For creating custom Badges or changing the colors, visit the Product Badges tab of the Theme Settings."
+          },
+          {
+            "type": "select",
+            "id": "alignment",
+            "label": "Stack badges",
+            "options": [
+              {"value": "direction-row", "label": "Horizontally"},
+              {"value": "direction-column", "label": "Vertically"}
+            ],
+            "default": "direction-row",
+            "info": "Recommendation: stack vertically if the Product Title is the first block, stack horizontally if the first block is smaller like type/vendor or reviews."
+          },
+          {
+            "type": "range",
+            "id": "top_position",
+            "min": 0,
+            "max": 1,
+            "step": 0.1,
+            "unit": "em",
+            "label": "Top position",
+            "default": 0,
+            "info": "Recommendation: 0.6em if the Product Title is the first block, 0em if the first block is smaller like type/vendor or reviews."
+          }
+        ]
+      },
+
+      {
+        "type": "vendor_type",
+        "name": "Vendor / Type",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "checkbox",
+            "id": "vendor",
+            "label": "Vendor"
+          },
+          {
+            "type": "checkbox",
+            "id": "type",
+            "label": "Type",
+            "default": true
+          },
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Margin bottom",
+            "default": 1
+          }
+        ]
+      },
+      {
+        "type": "title",
+        "name": "Title",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Margin bottom",
+            "default": 2
+          }          
+        ]
+      },
+      {
+        "type": "price",
+        "name": "Price",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "checkbox",
+            "id": "badges",
+            "label": "Sale/Sold Out badges",
+            "info": "For more settings or changing the colors, visit the Product Badges tab of the Theme Settings.",
+            "default": true
+          },
+          {
+            "type": "checkbox",
+            "id": "payment_terms",
+            "label": "Payment terms",
+            "info": "Shop Pay Installments will be displayed here if you have it enabled."
+          },
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Margin bottom",
+            "default": 3
+          }
+        ]
+      },
+      {
+        "type": "variants",
+        "name": "Variant Picker",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "Settings"
+          },
+          {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "Color scheme",
+            "default": "scheme-1"
+          },
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Margin bottom",
+            "default": 3
+          },
+          {
+            "type": "range",
+            "id": "border_radius",
+            "min": 0,
+            "max": 10,
+            "step": 0.2,
+            "unit": "em",
+            "label": "Border radius",
+            "default": 0
+          },
+          {
+            "type": "checkbox",
+            "id": "border",
+            "label": "Border"
+          }
+        ]
+      },
+      {
+        "type": "sku",
+        "name": "SKU",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "text",
+            "id": "label",
+            "label": "Label",
+            "default": "SKU:"
+          },
+          {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "Color scheme",
+            "default": "scheme-2"
+          },
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Margin bottom",
+            "default": 3
+          },
+          {
+            "type": "range",
+            "id": "border_radius",
+            "min": 0,
+            "max": 10,
+            "step": 0.2,
+            "unit": "em",
+            "label": "Border radius",
+            "default": 0
+          },
+          {
+            "type": "checkbox",
+            "id": "border",
+            "label": "Border"
+          }
+        ]
+      },
+      {
+        "type": "button",
+        "name": "Add to cart",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "checkbox",
+            "id": "buy_now",
+            "label": "Buy Now button"
+          },
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Margin bottom",
+            "default": 3
+          }
+        ]
+      },
+      {
+        "type": "description",
+        "name": "Description",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "range",
+            "id": "text_size",
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "unit": "p",
+            "label": "Text size",
+            "default": 3
+          },
+          {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "Color scheme",
+            "default": "scheme-1"
+          },
+          {
+            "type": "range",
+            "id": "trunc_value",
+            "min": 0,
+            "max": 30,
+            "step": 1,
+            "unit": "wds",
+            "label": "Word limit",
+            "info": "Set to 0 to show the full description",
+            "default": 20
+          },
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Margin bottom",
+            "default": 3
+          },
+          {
+            "type": "range",
+            "id": "border_radius",
+            "min": 0,
+            "max": 10,
+            "step": 0.2,
+            "unit": "em",
+            "label": "Border radius",
+            "default": 0
+          },
+          {
+            "type": "checkbox",
+            "id": "border",
+            "label": "Border"
+          }
+        ]
+      },
+
+      {
+        "type": "enhanced_description",
+        "name": "Enhanced description",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "The content is pulled from the product description, created from each Heading 2 title and its content below. Additionally, 'Description Item' blocks are printed here."
+          },
+          {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "Color scheme",
+            "default": "scheme-1"
+          },
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Margin bottom",
+            "default": 3
+          },
+          {
+            "type": "range",
+            "id": "border_radius",
+            "min": 0,
+            "max": 10,
+            "step": 0.2,
+            "unit": "em",
+            "label": "Border radius",
+            "default": 0
+          },
+          {
+            "type": "checkbox",
+            "id": "border",
+            "label": "Border"
+          },
+          {
+            "type": "select",
+            "id": "description_layout",
+            "label": "Description Layout",
+            "options": [
+              {
+                "value": "accordions",
+                "label": "Accordions"
+              },
+              {
+                "value": "tabs",
+                "label": "Tabs"
+              }
+            ],
+            "default": "accordions"
+          },
+          {
+            "type": "select",
+            "id": "tab_style",
+            "label": "Tabs style",
+            "options": [
+              {"value": "v1","label": "Pills"},
+              {"value": "v2","label": "Line"}
+            ],
+            "default": "v1"
+          },
+          {
+            "type": "paragraph",
+            "content": "Accordion settings:"
+          },
+          {
+            "type": "checkbox",
+            "id": "accordions_expand_multiple",
+            "label": "Expand multiple blocks",
+            "default": true
+          },
+          {
+            "type": "checkbox",
+            "id": "accordions_first_expanded",
+            "label": "First block expanded",
+            "default": true
+          }
+        ]
+      },
+      {
+        "type": "description_item",
+        "name": "Description Item",
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "Blocks are printed together inside the Enhanced Description block"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "richtext",
+            "id": "content",
+            "label": "Content"
+          }
+        ]
+      },
+
+      {
+        "type": "share",
+        "name": "Social share",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "Color scheme",
+            "default": "scheme-1"
+          },
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Margin bottom",
+            "default": 3
+          },
+          {
+            "type": "range",
+            "id": "border_radius",
+            "min": 0,
+            "max": 10,
+            "step": 0.2,
+            "unit": "em",
+            "label": "Border radius",
+            "default": 0
+          },
+          {
+            "type": "checkbox",
+            "id": "border",
+            "label": "Border"
+          }
+        ]
+      },
+      {
+        "type": "richtext",
+        "name": "Rich Text",
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "Content"
+          },
+          {
+            "type": "richtext",
+            "id": "text",
+            "label": "Text",
+            "default": "<p>Lorem ipsum dolor sit amet</p>"
+          },
+          {
+            "type": "paragraph",
+            "content": "Settings"
+          },
+          {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "Color scheme",
+            "default": "scheme-2"
+          },
+          {
+            "type": "range",
+            "id": "text_size",
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "unit": "p",
+            "label": "Text size",
+            "default": 4
+          },
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Margin bottom",
+            "default": 3
+          },
+          {
+            "type": "range",
+            "id": "border_radius",
+            "min": 0,
+            "max": 10,
+            "step": 0.2,
+            "unit": "em",
+            "label": "Border radius",
+            "default": 0
+          },
+          {
+            "type": "checkbox",
+            "id": "border",
+            "label": "Border"
+          }
+        ]
+      },
+      {
+        "type": "benefits",
+        "name": "Benefits",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "Content"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "KEY BENEFITS"
+          },
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Margin bottom",
+            "default": 3
+          }
+        ]
+      },
+      {
+        "type": "cross_sell",
+        "name": "Cross Sell",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "This block will always be rendered at the end of the section."
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "PAIR WITH"
+          },
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Margin bottom",
+            "default": 3
+          }
+        ]
+      },
+      
+      {
+        "type": "selling_plans",
+        "name": "Selling plans",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "Content"
+          },
+          {
+            "type": "checkbox",
+            "id": "recharge",
+            "label": "Use Re-Charge widget"
+          },
+          {
+            "type": "paragraph",
+            "content": "Settings"
+          },
+          {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "Color scheme",
+            "default": "scheme-2"
+          },
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Margin bottom",
+            "default": 3
+          },
+          {
+            "type": "range",
+            "id": "border_radius",
+            "min": 0,
+            "max": 10,
+            "step": 0.2,
+            "unit": "em",
+            "label": "Border radius",
+            "default": 0
+          },
+          {
+            "type": "checkbox",
+            "id": "border",
+            "label": "Border"
+          }
+        ]
+      },
+      
+      {
+        "type": "pickup",
+        "name": "Pickup availability",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "Color scheme",
+            "default": "scheme-2"
+          },
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Margin bottom",
+            "default": 3
+          },
+          {
+            "type": "range",
+            "id": "border_radius",
+            "min": 0,
+            "max": 10,
+            "step": 0.2,
+            "unit": "em",
+            "label": "Border radius",
+            "default": 0
+          },
+          {
+            "type": "checkbox",
+            "id": "border",
+            "label": "Border"
+          }
+        ]
+      },
+
+      {
+        "type": "countdown",
+        "name": "Countdown",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Margin bottom",
+            "default": 3
+          },
+          {
+            "type": "paragraph",
+            "content": "Block disabled when the Date is empty (useful for dynamic source)."
+          },
+          {
+            "type": "text",
+            "id": "date",
+            "label": "Date (count down from)",
+            "default": "Jan 1, 2024 00:00:01",
+            "info": "For the countdown. Format: Jan 1, 2023 00:00:01."
+          },
+          {
+            "type": "text",
+            "id": "timezone",
+            "label": "Timezone",
+            "default": "-5",
+            "info": "Write -4 for EDT (summer time). Write -5 for EST (winter time)."
+          }, 
+          {
+            "type": "richtext",
+            "id": "text_while_countdown",
+            "label": "Text before time is up",
+            "info": "Show this text while the countdown is active."
+          }, 
+          {
+            "type": "richtext",
+            "id": "default",
+            "label": "Show when time is up",
+            "default": "<p>Time is up! You can always subscribe to our newsletter to get first dibs on our deals.</p>",
+            "info": "This text is displayed instead of the countdown when the time is up."
+          },
+          {
+            "type": "header",
+            "content": "Styles"
+          },
+          {
+            "type": "checkbox",
+            "id": "show_days",
+            "label": "Show 'days' module",
+            "default": true
+          },
+          {
+            "type": "select",
+            "id": "numbers_text_style",
+            "label": "Numbers text style",
+            "options": [
+              {"value": "normal","label": "Body"},
+              {"value": "heading-font","label": "Heading"}
+            ],
+            "default": "normal"
+          },
+          {
+            "type": "select",
+            "id": "size",
+            "label": "Size",
+            "options": [
+              {"value": "small","label": "Small"},
+              {"value": "medium","label": "Medium"},
+              {"value": "large","label": "Large"}
+            ],
+            "default": "small"
+          },
+          {
+            "type": "header",
+            "content": "Colors"
+          },
+          {
+            "type": "color_background",
+            "id": "background_color",
+            "label": "Background color",
+            "info": "Only the FIRST color of the gradient will be used, the rest will be ignored.",
+            "default": "linear-gradient(90deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6) 100%)"
+          },
+          {
+            "type": "color_background",
+            "id": "border_color",
+            "label": "Border color",
+            "info": "Only the FIRST color of the gradient will be used, the rest will be ignored.",
+            "default": "linear-gradient(90deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2) 100%)"
+          },
+          {
+            "type": "color",
+            "id": "label_color",
+            "label": "Label color",
+            "default": "#000000"
+          },
+          {
+            "type": "color_background",
+            "id": "extras_color",
+            "label": "Extras color",
+            "info": "Only the FIRST color of the gradient will be used, the rest will be ignored.",
+            "default": "linear-gradient(90deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4) 100%)"
+          }
+        ]
+      },
+
+      {
+        "type": "separator",
+        "name": "Separator",
+        "settings": [
+          {
+            "type": "checkbox",
+            "id": "border",
+            "label": "Border",
+            "default": true
+          },
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Margin bottom",
+            "default": 3
+          }
+        ]
+      },
+      {
+        "type": "liquid",
+        "name": "Liquid code",
+        "settings": [
+          {
+            "type": "liquid",
+            "id": "liquid",
+            "label": "Liquid code"
+          },
+          {
+            "type": "range",
+            "id": "margin_bottom",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "unit": "rem",
+            "label": "Margin bottom",
+            "default": 3
+          }
+        ]
+      },
+      {
+        "type": "option_info",
+        "name": "Variant option info",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Option name",
+            "info": "Product option name (case sensitive)."
+          },
+
+          {
+            "type": "richtext",
+            "id": "description",
+            "label": "Description",
+            "info": "Show the (i) icon and display this text on click or hover."
+          },
+
+          {
+            "type": "text",
+            "id": "link_text",
+            "label": "Additional info link text"
+          },
+          {
+            "type": "url",
+            "id": "link_target_url",
+            "label": "Link url",
+            "info": "The link opens the page in a new browser tab."
+          },
+          {
+            "type": "image_picker",
+            "id": "link_target_image",
+            "label": "Link target image",
+            "info": "The link opens a popup showing this image"
+          },
+          {
+            "type": "range",
+            "id": "link_target_image_width",
+            "min": 30,
+            "max": 130,
+            "step": 1,
+            "unit": "rem",
+            "label": "Target image width",
+            "default": 60
+          }
+        ]
+      },
+      
+      {
+        "type": "@app"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,28 @@
+{%- assign titlePart = link.title | split: '**' -%}
+{%- if printFirstLink -%}
+  {{ '<' }}{%- if link.url != "#" -%}a href="{{link.url}}" {% if link.url contains 'http' %}target="_blank"{% endif %}{%- else -%}div{%- endif %} class="item"{{ '>' }}
+    <div class="flex flex-wrap align-items-center">
+      <span>{{ titlePart[0] | strip }}</span> {%- if titlePart.size > 1 -%}<span class="badge smaller {{titlePart[1] | handle}}">{{titlePart[1] | strip}}</span>{%- endif -%}
+    </div>
+  {{ '</' }}{%- if link.url != "#" -%}a{%- else -%}div{%- endif -%}{{ '>' }}
+{%- endif -%}
+{%- if link.links != blank -%}
+  {%- for link_level2 in link.links -%}
+    {%- assign titlePart = link_level2.title | split: '**' -%}
+    {{ '<' }}{%- if link_level2.url != "#" -%}a href="{{link_level2.url}}" {% if link_level2.url contains 'http' %}target="_blank"{% endif %}{%- else -%}div{%- endif %} class="item {% if printFirstLink %}sublink{% endif %}"{{ '>' }}
+      <div class="flex flex-wrap align-items-center">
+        <span>{{ titlePart[0] | strip }}</span> {%- if titlePart.size > 1 -%}<span class="badge smaller {{titlePart[1] | handle}}">{{titlePart[1] | strip}}</span>{%- endif -%}
+      </div>
+    {{ '</' }}{%- if link_level2.url != "#" -%}a{%- else -%}div{%- endif -%}{{ '>' }}
+    {%- if link_level2.links != blank -%}
+      {%- for link_level3 in link_level2.links -%}
+        {%- assign titlePart = link_level3.title | split: '**' -%}
+        {{ '<' }}{%- if link_level3.url != "#" -%}a href="{{link_level3.url}}" {% if link_level3.url contains 'http' %}target="_blank"{% endif %}{%- else -%}div{%- endif %} class="item sublink {% if printFirstLink %}third{% endif %}"{{ '>' }}
+          <div class="flex flex-wrap align-items-center">
+            <span>{{ titlePart[0] }}</span> {%- if titlePart.size > 1 -%}<span class="badge smaller {{titlePart[1] | handle}}">{{titlePart[1] | strip}}</span>{%- endif -%}
+          </div>
+        {{ '</' }}{%- if link_level3.url != "#" -%}a{%- else -%}div{%- endif -%}{{ '>' }}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

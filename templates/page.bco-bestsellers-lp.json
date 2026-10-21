@@ -1,0 +1,1277 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page_hero": {
+      "type": "page_hero",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "title": "[Page Title]",
+            "title_size": 2
+          }
+        }
+      },
+      "block_order": [
+        "title"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".title {text-transform: uppercase;}"
+      ],
+      "settings": {
+        "show_image": false,
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "medium",
+        "image_height_mobile": "medium",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "text_width": 50,
+        "text_position": "center",
+        "text_align": "left",
+        "text_width_mobile": 30,
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "background_image_desktop": false,
+        "background_image_mobile": false,
+        "text_color": "#ffffff",
+        "tint_type": "box",
+        "tint_color": "#000000",
+        "tint_opacity": 20,
+        "tint_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "center",
+        "text_padding": 50,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "page_main": {
+      "type": "page_main",
+      "disabled": true,
+      "custom_css": [
+        "p strong {font-weight: 500;}",
+        "a {color: var(--scheme-body-color);}"
+      ],
+      "settings": {
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "center",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "start",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 0,
+        "text_padding_mobile": 0,
+        "section_padding_top": 0,
+        "section_padding_bottom": 100
+      }
+    },
+    "banner_krdPkT": {
+      "type": "banner",
+      "blocks": {
+        "content_title_GYjt4w": {
+          "type": "content_title",
+          "settings": {
+            "title": "Visibly brighter, balanced skin - without the guesswork.",
+            "is_h1": true,
+            "title_size": 2
+          }
+        },
+        "content_text_DFDqTm": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>Plum-powered skincare made to perform. Organic, fragrance-free, no parabens - for skin that glows and feels nourished.</p>",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        },
+        "content_button_PLBx8B": {
+          "type": "content_button",
+          "settings": {
+            "button": "Shop Bestsellers",
+            "link": "shopify://collections/bestsellers",
+            "cta_style": "btn",
+            "button_2": "",
+            "link_2": "",
+            "cta_style2": "btn v2"
+          }
+        }
+      },
+      "block_order": [
+        "content_title_GYjt4w",
+        "content_text_DFDqTm",
+        "content_button_PLBx8B"
+      ],
+      "custom_css": [
+        "* {text-wrap: balance;}"
+      ],
+      "name": "Banner",
+      "settings": {
+        "video_iframe_desktop": "",
+        "image_desktop": "shopify://shop_images/lp-bs-hero.jpg",
+        "video_iframe_mobile": "",
+        "image_mobile": "shopify://shop_images/lp-bs-hero-mobile-v2.jpg",
+        "content_color_scheme_desktop": "scheme-2",
+        "content_color_scheme_mobile": "",
+        "custom_background_desktop": "#999999",
+        "custom_background_mobile": "",
+        "section_color_scheme": "",
+        "tint_type": "full",
+        "tint_color": "#000000",
+        "tint_opacity": 0,
+        "tint_border_radius": 0,
+        "text_width": 40,
+        "text_padding": 80,
+        "text_position_desktop": "justify-content-start align-items-end",
+        "text_align_desktop": "text-left",
+        "text_width_mobile": 30,
+        "text_padding_mobile": 100,
+        "text_position_mobile": "justify-content-start align-items-end",
+        "text_align_mobile": "text-left",
+        "section_height": "medium",
+        "layout_mobile": "mobile-image-background",
+        "section_height_mobile": "large",
+        "full_width": true,
+        "full_width_mobile": true,
+        "border_radius": 0,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "banner_EwwXEF": {
+      "type": "banner",
+      "blocks": {
+        "content_title_zmwkpe": {
+          "type": "content_title",
+          "settings": {
+            "title": "FOR THE WOMEN YOU LOVE",
+            "is_h1": false,
+            "title_size": 4
+          }
+        },
+        "content_title_Hfg6LV": {
+          "type": "content_title",
+          "settings": {
+            "title": "A Gift For Her, A Gift For You",
+            "is_h1": true,
+            "title_size": 2
+          }
+        },
+        "content_text_XyrGQG": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>Buy one gift set or bundle, get a second<br/>at 50% off. Because the best gifts<br/>go both ways.</p>",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        },
+        "content_button_xCcaFq": {
+          "type": "content_button",
+          "settings": {
+            "button": "Mother's Day Shop",
+            "link": "shopify://collections/summer-sale",
+            "cta_style": "btn",
+            "button_2": "",
+            "link_2": "",
+            "cta_style2": "btn v2"
+          }
+        }
+      },
+      "block_order": [
+        "content_title_zmwkpe",
+        "content_title_Hfg6LV",
+        "content_text_XyrGQG",
+        "content_button_xCcaFq"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "* {text-wrap: balance;}"
+      ],
+      "name": "Banner",
+      "settings": {
+        "video_iframe_desktop": "",
+        "image_desktop": "shopify://shop_images/20260421-Mothers-Day-Sale-Promo-Phase-2-Hero-Desktop-1400x800.jpg",
+        "video_iframe_mobile": "",
+        "content_color_scheme_desktop": "scheme-3",
+        "content_color_scheme_mobile": "scheme-3",
+        "custom_background_desktop": "#999999",
+        "custom_background_mobile": "",
+        "section_color_scheme": "",
+        "tint_type": "full",
+        "tint_color": "#000000",
+        "tint_opacity": 38,
+        "tint_border_radius": 0,
+        "text_width": 40,
+        "text_padding": 80,
+        "text_position_desktop": "justify-content-start align-items-end",
+        "text_align_desktop": "text-left",
+        "text_width_mobile": 30,
+        "text_padding_mobile": 100,
+        "text_position_mobile": "justify-content-center align-items-center",
+        "text_align_mobile": "text-center",
+        "section_height": "medium",
+        "layout_mobile": "mobile-image-background",
+        "section_height_mobile": "small",
+        "full_width": true,
+        "full_width_mobile": true,
+        "border_radius": 0,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "info_cards_EaQMBL": {
+      "type": "info_cards",
+      "blocks": {
+        "item_VFcG6x": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/forbes-logo-black-transparent-1.png",
+            "title": "",
+            "subtitle": "",
+            "text": "",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_BE63aL": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/logo-wwd.png",
+            "title": "",
+            "subtitle": "",
+            "text": "",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_T9cJQM": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/logo-vogue-01.png",
+            "title": "",
+            "subtitle": "",
+            "text": "",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_keqDCH": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/byrdie-logo.png",
+            "title": "",
+            "subtitle": "",
+            "text": "",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_9ewNUU": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Le_Prunier_InStyle_c7a0e0b0-2f32-4114-8ded-60cce83e3423.png",
+            "title": "",
+            "subtitle": "",
+            "text": "",
+            "button": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_VFcG6x",
+        "item_BE63aL",
+        "item_T9cJQM",
+        "item_keqDCH",
+        "item_9ewNUU"
+      ],
+      "custom_css": [
+        ".custom-card .image-container .img {background-size: contain;}"
+      ],
+      "name": "Info Cards",
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "press_section",
+        "eyebrow": "",
+        "title": "",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "card_expandable": false,
+        "cards_color_scheme": "scheme-69860fa0-4129-45cd-9f64-d86ce54f9d3f",
+        "card_text_align": "center",
+        "card_title_size": 5,
+        "title_at_top": false,
+        "card_text_size": 3,
+        "cta_style": "btn",
+        "cta_size": "normal",
+        "cta_spacing": 0,
+        "card_border_radius": 0,
+        "card_border": false,
+        "card_padding_desktop": 0,
+        "card_padding_mobile": 0,
+        "image_position": "top",
+        "image_height": "auto",
+        "image_width": 60,
+        "image_offset": 0,
+        "image_border_radius": 0,
+        "image_padding": false,
+        "image_border": false,
+        "image_shadow": false,
+        "enable_custom_items": false,
+        "items_per_view_desktop": 5.4,
+        "items_per_view_tablet": 3.4,
+        "items_per_view_mobile": 2.5,
+        "show_dots": false,
+        "show_arrows": false,
+        "arrows_position": "top",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "carousel_width": "full",
+        "carousel_width_mobile": "full",
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 10,
+        "layout": "carousel",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "center",
+        "section_color_scheme": "scheme-69860fa0-4129-45cd-9f64-d86ce54f9d3f",
+        "content_color_scheme": "scheme-69860fa0-4129-45cd-9f64-d86ce54f9d3f",
+        "border_radius": 0,
+        "text_padding": 40,
+        "text_padding_mobile": 40,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "featured_products_RXD4QK": {
+      "type": "featured_products",
+      "custom_css": [
+        "h2 {text-wrap: balance;}",
+        ".richtext-wrap {text-wrap: balance;}",
+        ".section-carousel .keen-dots {margin-top: 0; text-align: center;}"
+      ],
+      "name": "Featured Products",
+      "settings": {
+        "collection": "bestsellers",
+        "collection_handle": "",
+        "custom_products": [],
+        "eyebrow": "",
+        "title": "Our Cult-Favorite Best Sellers",
+        "is_h1": false,
+        "title_size": 2,
+        "text": "<p>Powered by our cult-favorite, Plum Beauty Oil, these customer-loved formulas are designed to work together as a simple, effective skincare routine.</p>",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "items_per_view_desktop": 3,
+        "items_per_view_tablet": 2,
+        "items_per_view_mobile": 1.4,
+        "product_limit": 10,
+        "show_dots": true,
+        "show_arrows": true,
+        "arrows_position": "top",
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "carousel",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "cards_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 0,
+        "text_padding_mobile": 0,
+        "section_padding_top": 60,
+        "section_padding_bottom": 60
+      }
+    },
+    "featured_products_QYgnn8": {
+      "type": "featured_products",
+      "disabled": true,
+      "custom_css": [
+        "h2 {text-wrap: balance;}",
+        ".richtext-wrap {text-wrap: balance;}",
+        ".section-carousel .keen-dots {margin-top: 0; text-align: center;}"
+      ],
+      "name": "Featured Products",
+      "settings": {
+        "collection": "summer-sale",
+        "collection_handle": "",
+        "custom_products": [],
+        "eyebrow": "",
+        "title": "Mother's Day Shop",
+        "is_h1": false,
+        "title_size": 2,
+        "text": "<p>Buy 1 get 1 50% OFF. No code required. Discount reflected in cart.</p>",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "items_per_view_desktop": 3,
+        "items_per_view_tablet": 2,
+        "items_per_view_mobile": 1.4,
+        "product_limit": 10,
+        "show_dots": true,
+        "show_arrows": true,
+        "arrows_position": "top",
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "carousel",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "cards_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 0,
+        "text_padding_mobile": 0,
+        "section_padding_top": 60,
+        "section_padding_bottom": 60
+      }
+    },
+    "info_cards_7rcnJL": {
+      "type": "info_cards",
+      "blocks": {
+        "item_LzpiAj": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Excema-Association-Approved_square.png",
+            "title": "",
+            "subtitle": "NEA ACCEPTED",
+            "text": "",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_HCdddQ": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/ic-features-01.png",
+            "title": "",
+            "subtitle": "CRUELTY-FREE & VEGAN",
+            "text": "",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_dgfYbr": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/ic-features-02.png",
+            "title": "",
+            "subtitle": "Sustainable",
+            "text": "",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_VmKAnc": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/ic-features-04.png",
+            "title": "",
+            "subtitle": "DERMATOLOGIST APPROVED",
+            "text": "",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_8e4HrU": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/ic-no-fragrance.png",
+            "title": "",
+            "subtitle": "No Fragrance Added",
+            "text": "",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_tTNDpR": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/ic-features-03.png",
+            "title": "",
+            "subtitle": "Allergy Tested",
+            "text": "",
+            "button": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_LzpiAj",
+        "item_HCdddQ",
+        "item_dgfYbr",
+        "item_VmKAnc",
+        "item_8e4HrU",
+        "item_tTNDpR"
+      ],
+      "custom_css": [
+        ".section-multi-item {border-top: 10px solid #502b3a; border-bottom: 10px solid #502b3a;}",
+        ".custom-card {align-items: center;}"
+      ],
+      "name": "Info Cards",
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "press_section",
+        "eyebrow": "",
+        "title": "",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "card_expandable": false,
+        "cards_color_scheme": "scheme-69860fa0-4129-45cd-9f64-d86ce54f9d3f",
+        "card_text_align": "left",
+        "card_title_size": 6,
+        "title_at_top": false,
+        "card_text_size": 3,
+        "cta_style": "btn",
+        "cta_size": "normal",
+        "cta_spacing": 0,
+        "card_border_radius": 0,
+        "card_border": false,
+        "card_padding_desktop": 0,
+        "card_padding_mobile": 0,
+        "image_position": "left",
+        "image_height": "auto",
+        "image_width": 15,
+        "image_offset": 0,
+        "image_border_radius": 0,
+        "image_padding": true,
+        "image_border": false,
+        "image_shadow": false,
+        "enable_custom_items": false,
+        "items_per_view_desktop": 6,
+        "items_per_view_tablet": 3,
+        "items_per_view_mobile": 2,
+        "show_dots": false,
+        "show_arrows": false,
+        "arrows_position": "top",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "grid",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "scheme-69860fa0-4129-45cd-9f64-d86ce54f9d3f",
+        "content_color_scheme": "scheme-69860fa0-4129-45cd-9f64-d86ce54f9d3f",
+        "border_radius": 0,
+        "text_padding": 0,
+        "text_padding_mobile": 0,
+        "section_padding_top": 30,
+        "section_padding_bottom": 30
+      }
+    },
+    "info_cards_cK3Wjp": {
+      "type": "info_cards",
+      "blocks": {
+        "item_AjJrNw": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Oragnic_Icon_d0e4ec3a-4148-46d3-9117-ab93378796b4.svg",
+            "title": "Vegan + Cruelty-Free",
+            "subtitle": "",
+            "text": "<p>Formulated without any animal-derived ingredients. Never tested on animals.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_VwDq9K": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Group_48099032.svg",
+            "title": "Science-Backed Skincare",
+            "subtitle": "",
+            "text": "<p>Each product harnesses the power of nature and science for visible, lasting results.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_FRLK7m": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Group_1.png",
+            "title": "Clinically Proven Results",
+            "subtitle": "",
+            "text": "<p>Rigorous clinical testing ensures visible improvements in skin health and appearance.</p>",
+            "button": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_AjJrNw",
+        "item_VwDq9K",
+        "item_FRLK7m"
+      ],
+      "custom_css": [
+        ".info .title {text-transform: uppercase;}",
+        "* {text-wrap: balance;}"
+      ],
+      "name": "Info Cards",
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "press_section",
+        "eyebrow": "",
+        "title": "Why It Works",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "<p>Clean ingredients. Clinical proof. No compromise – see the results for yourself. </p>",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "card_expandable": false,
+        "cards_color_scheme": "scheme-1",
+        "card_text_align": "center",
+        "card_title_size": 5,
+        "title_at_top": false,
+        "card_text_size": 3,
+        "cta_style": "btn",
+        "cta_size": "normal",
+        "cta_spacing": 0,
+        "card_border_radius": 0,
+        "card_border": false,
+        "card_padding_desktop": 10,
+        "card_padding_mobile": 10,
+        "image_position": "top",
+        "image_height": "auto",
+        "image_width": 45,
+        "image_offset": 0,
+        "image_border_radius": 0,
+        "image_padding": true,
+        "image_border": false,
+        "image_shadow": false,
+        "enable_custom_items": false,
+        "items_per_view_desktop": 3,
+        "items_per_view_tablet": 2,
+        "items_per_view_mobile": 1.4,
+        "show_dots": true,
+        "show_arrows": true,
+        "arrows_position": "top",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "grid",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "center",
+        "section_color_scheme": "scheme-69860fa0-4129-45cd-9f64-d86ce54f9d3f",
+        "content_color_scheme": "scheme-69860fa0-4129-45cd-9f64-d86ce54f9d3f",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "banner_XRLAYF": {
+      "type": "banner",
+      "name": "Banner",
+      "settings": {
+        "video_iframe_desktop": "",
+        "image_desktop": "shopify://shop_images/peppernixLP22-0194_1.jpg",
+        "video_iframe_mobile": "",
+        "image_mobile": "shopify://shop_images/peppernixLP22-0194_1_1.jpg",
+        "content_color_scheme_desktop": "",
+        "content_color_scheme_mobile": "",
+        "custom_background_desktop": "#999999",
+        "custom_background_mobile": "",
+        "section_color_scheme": "",
+        "tint_type": "box",
+        "tint_color": "#000000",
+        "tint_opacity": 20,
+        "tint_border_radius": 0,
+        "text_width": 40,
+        "text_padding": 80,
+        "text_position_desktop": "justify-content-center align-items-center",
+        "text_align_desktop": "text-center",
+        "text_width_mobile": 30,
+        "text_padding_mobile": 100,
+        "text_position_mobile": "justify-content-center align-items-center",
+        "text_align_mobile": "text-center",
+        "section_height": "first_image",
+        "layout_mobile": "mobile-image-above",
+        "section_height_mobile": "first_image",
+        "full_width": true,
+        "full_width_mobile": true,
+        "border_radius": 0,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "info_cards_KQkWHg": {
+      "type": "info_cards",
+      "blocks": {
+        "item_jVabRy": {
+          "type": "item",
+          "settings": {
+            "title": "5",
+            "subtitle": "organic plum varietals blended",
+            "text": "",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_dyHccT": {
+          "type": "item",
+          "settings": {
+            "title": "Over 200K+",
+            "subtitle": "bottles of Plum BEAUTY Oil sold",
+            "text": "",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_wzbp7y": {
+          "type": "item",
+          "settings": {
+            "title": "4,000+",
+            "subtitle": "five-star customer reviews",
+            "text": "",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_WQ8LHU": {
+          "type": "item",
+          "settings": {
+            "title": "0",
+            "subtitle": "parabins, sulfates or added fragrance",
+            "text": "",
+            "button": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_jVabRy",
+        "item_dyHccT",
+        "item_wzbp7y",
+        "item_WQ8LHU"
+      ],
+      "custom_css": [
+        "* {text-wrap: balance;}",
+        ".small-label {margin-top: 5px;}"
+      ],
+      "name": "Info Cards",
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "press_section",
+        "eyebrow": "",
+        "title": "",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "card_expandable": false,
+        "cards_color_scheme": "scheme-3",
+        "card_text_align": "center",
+        "card_title_size": 2,
+        "title_at_top": false,
+        "card_text_size": 3,
+        "cta_style": "btn",
+        "cta_size": "normal",
+        "cta_spacing": 0,
+        "card_border_radius": 0,
+        "card_border": false,
+        "card_padding_desktop": 10,
+        "card_padding_mobile": 10,
+        "image_position": "top",
+        "image_height": "auto",
+        "image_width": 100,
+        "image_offset": 0,
+        "image_border_radius": 0,
+        "image_padding": true,
+        "image_border": false,
+        "image_shadow": false,
+        "enable_custom_items": false,
+        "items_per_view_desktop": 4,
+        "items_per_view_tablet": 3,
+        "items_per_view_mobile": 2,
+        "show_dots": false,
+        "show_arrows": false,
+        "arrows_position": "top",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "grid",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "center",
+        "section_color_scheme": "scheme-3",
+        "content_color_scheme": "scheme-3",
+        "border_radius": 0,
+        "text_padding": 0,
+        "text_padding_mobile": 0,
+        "section_padding_top": 30,
+        "section_padding_bottom": 30
+      }
+    },
+    "info_cards_DYkgEB": {
+      "type": "info_cards",
+      "blocks": {
+        "item_HXCCEd": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Snapinsta_12_1.jpg",
+            "title": "Sustainability",
+            "subtitle": "",
+            "text": "<p>Eco-friendly processes from orchard to bottle. We minimize waste and reduce environmental impact.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_zd9Gzf": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Snapinsta_12_2.jpg",
+            "title": "Power of Plum®",
+            "subtitle": "",
+            "text": "<p>Antioxidant-rich, organically grown plums. Patented ingredients with vitamins, polyphenols and fatty acids.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_VWUdyK": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Snapinsta_12_3.jpg",
+            "title": "Clean Skincare",
+            "subtitle": "",
+            "text": "<p>No parabens, sulfates, added fragrances or essential oils. Minimal, impactful formulas.</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_WQ7n7Y": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Snapinsta_12_3_1.jpg",
+            "title": "Tradition Meets Innovation®",
+            "subtitle": "",
+            "text": "<p>Family farm since 1916. We cultivate with the same care—pure, sustainable, rich in history.</p>",
+            "button": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_HXCCEd",
+        "item_zd9Gzf",
+        "item_VWUdyK",
+        "item_WQ7n7Y"
+      ],
+      "custom_css": [
+        "* {text-wrap: balance;}"
+      ],
+      "name": "Info Cards",
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "press_section",
+        "eyebrow": "",
+        "title": "From Our Farm to Your Skin",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "<p>Farm-grown. Farm-made. Clean beauty with a century of care behind it.</p>",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "card_expandable": false,
+        "cards_color_scheme": "scheme-69860fa0-4129-45cd-9f64-d86ce54f9d3f",
+        "card_text_align": "center",
+        "card_title_size": 4,
+        "title_at_top": false,
+        "card_text_size": 3,
+        "cta_style": "btn",
+        "cta_size": "normal",
+        "cta_spacing": 0,
+        "card_border_radius": 0,
+        "card_border": false,
+        "card_padding_desktop": 10,
+        "card_padding_mobile": 10,
+        "image_position": "top",
+        "image_height": "auto",
+        "image_width": 100,
+        "image_offset": 0,
+        "image_border_radius": 0,
+        "image_padding": true,
+        "image_border": false,
+        "image_shadow": false,
+        "enable_custom_items": false,
+        "items_per_view_desktop": 4,
+        "items_per_view_tablet": 2.4,
+        "items_per_view_mobile": 2,
+        "show_dots": true,
+        "show_arrows": true,
+        "arrows_position": "top",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "grid",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "center",
+        "section_color_scheme": "scheme-69860fa0-4129-45cd-9f64-d86ce54f9d3f",
+        "content_color_scheme": "scheme-69860fa0-4129-45cd-9f64-d86ce54f9d3f",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "info_cards_LCtdfp": {
+      "type": "info_cards",
+      "blocks": {
+        "item_fX3gpQ": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Group_4.svg",
+            "title": "",
+            "subtitle": "",
+            "text": "<p>The Plum Beauty Oil is everything. My skin has never looked or felt better. I use it head to toe.<br/><br/>— Amy H.  <br/>Plum Beauty Oil</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_cc3ARm": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Group_4.svg",
+            "title": "",
+            "subtitle": "",
+            "text": "<p>Plumscreen is the only SPF I'll use now. No white cast, no irritation—just glow and protection.<br/><br/>— Sara L.  <br/>Plumscreen®</p>",
+            "button": "",
+            "link": ""
+          }
+        },
+        "item_9mxkry": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Group_4.svg",
+            "title": "",
+            "subtitle": "",
+            "text": "<p>Clean ingredients, beautiful results. Le Prunier feels like a secret the skincare world needed.<br/><br/>— Kaitlyn R.  <br/>Plumtox™</p>",
+            "button": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_fX3gpQ",
+        "item_cc3ARm",
+        "item_9mxkry"
+      ],
+      "name": "Info Cards",
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "press_section",
+        "eyebrow": "",
+        "title": "What Our Community Says",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "<p>4.9 out of 5 from 4,000+ verified reviews. Real results, real people.</p>",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "card_expandable": false,
+        "cards_color_scheme": "scheme-1",
+        "card_text_align": "center",
+        "card_title_size": 5,
+        "title_at_top": false,
+        "card_text_size": 3,
+        "cta_style": "btn",
+        "cta_size": "normal",
+        "cta_spacing": 0,
+        "card_border_radius": 0,
+        "card_border": false,
+        "card_padding_desktop": 10,
+        "card_padding_mobile": 10,
+        "image_position": "top",
+        "image_height": "auto",
+        "image_width": 50,
+        "image_offset": 0,
+        "image_border_radius": 0,
+        "image_padding": true,
+        "image_border": false,
+        "image_shadow": false,
+        "enable_custom_items": false,
+        "items_per_view_desktop": 3,
+        "items_per_view_tablet": 2,
+        "items_per_view_mobile": 1.4,
+        "show_dots": true,
+        "show_arrows": true,
+        "arrows_position": "top",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "carousel",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "center",
+        "section_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "content_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "accordion_MrnKEP": {
+      "type": "accordion",
+      "blocks": {
+        "item_RBBDyN": {
+          "type": "item",
+          "settings": {
+            "title": "What makes Le Prunier different?",
+            "content": "<p>Le Prunier is 100% <a href=\"https://www.leprunier.com/pages/sustainability\">sustainable</a>. Our Plum Beauty Oil is created by cold-pressing upcycled plum kernels, which were previously a waste product on the farm. The remaining flesh of the fruit is then used to create juice, dried fruit, baby food, etc., so nothing goes to waste. Our farm has been 100% powered by solar for the last ten years and we’ve been committed to organic farming for over 30 years. From start to finish, Le Prunier products remain all natural, ethical, and eco-friendly.</p>"
+          }
+        },
+        "item_LPMj6t": {
+          "type": "item",
+          "settings": {
+            "title": "How do I get the free Mini Plumscreen®?",
+            "content": "<p>Spend over $100 and it will automatically be added to your cart.</p>"
+          }
+        },
+        "item_zWd97E": {
+          "type": "item",
+          "settings": {
+            "title": "Do you offer free shipping?",
+            "content": "<p>We offer Free US Shipping on all orders over $150.</p>"
+          }
+        },
+        "item_FnNgGJ": {
+          "type": "item",
+          "settings": {
+            "title": "Are your products safe for sensitive skin?",
+            "content": "<p>Our products are non-comedogenic, clinically tested and dermatologist approved. Our clinically tested formula is ideal for all skin types, especially acne prone and extremely sensitive or allergy prone skin, earning approval from the National Eczema Association.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_RBBDyN",
+        "item_LPMj6t",
+        "item_zWd97E",
+        "item_FnNgGJ"
+      ],
+      "name": "Accordion",
+      "settings": {
+        "category_dropdown": false,
+        "expand_multiple": false,
+        "expand_first": false,
+        "eyebrow": "",
+        "title": "Questions? We've Got Answers.",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "<p>Everything you need to know about our formulas and your order.</p>",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 50,
+        "text_position": "center",
+        "text_align": "center",
+        "text_position_mobile": "center",
+        "text_align_mobile": "center",
+        "text_border_radius": 0,
+        "content_vertical_alignment": "center",
+        "full_width": true,
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "banner_CUkhhp": {
+      "type": "banner",
+      "blocks": {
+        "content_title_VXzqcQ": {
+          "type": "content_title",
+          "settings": {
+            "title": "Your best skin starts with a single drop.",
+            "is_h1": false,
+            "title_size": 1
+          }
+        },
+        "content_button_wnfJpr": {
+          "type": "content_button",
+          "settings": {
+            "button": "Shop Bestsellers",
+            "link": "shopify://collections/bestsellers",
+            "cta_style": "btn",
+            "button_2": "",
+            "link_2": "",
+            "cta_style2": "btn v2"
+          }
+        }
+      },
+      "block_order": [
+        "content_title_VXzqcQ",
+        "content_button_wnfJpr"
+      ],
+      "custom_css": [
+        "* {text-wrap: balance;}",
+        ".hero-banner {border-bottom: 5px solid white;}"
+      ],
+      "name": "Banner",
+      "settings": {
+        "video_iframe_desktop": "",
+        "video_iframe_mobile": "",
+        "content_color_scheme_desktop": "",
+        "content_color_scheme_mobile": "scheme-3",
+        "custom_background_desktop": "rgba(0,0,0,0)",
+        "custom_background_mobile": "",
+        "section_color_scheme": "scheme-3",
+        "tint_type": "full",
+        "tint_color": "#000000",
+        "tint_opacity": 0,
+        "tint_border_radius": 0,
+        "text_width": 40,
+        "text_padding": 80,
+        "text_position_desktop": "justify-content-center align-items-center",
+        "text_align_desktop": "text-center",
+        "text_width_mobile": 100,
+        "text_padding_mobile": 100,
+        "text_position_mobile": "justify-content-center align-items-center",
+        "text_align_mobile": "text-center",
+        "section_height": "first_image",
+        "layout_mobile": "mobile-image-above",
+        "section_height_mobile": "medium",
+        "full_width": true,
+        "full_width_mobile": true,
+        "border_radius": 0,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "page_hero",
+    "page_main",
+    "banner_krdPkT",
+    "banner_EwwXEF",
+    "info_cards_EaQMBL",
+    "featured_products_RXD4QK",
+    "featured_products_QYgnn8",
+    "info_cards_7rcnJL",
+    "info_cards_cK3Wjp",
+    "banner_XRLAYF",
+    "info_cards_KQkWHg",
+    "info_cards_DYkgEB",
+    "info_cards_LCtdfp",
+    "accordion_MrnKEP",
+    "banner_CUkhhp"
+  ]
+}

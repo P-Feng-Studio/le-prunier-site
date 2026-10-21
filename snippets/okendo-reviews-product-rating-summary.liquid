@@ -1,0 +1,11 @@
+{% if product.metafields.okendo.summaryData.reviewCount > 0 or product.metafields.okendo.ReviewCount > 0 %}  
+  {% if product != blank %}
+    {% capture productDataAttribute %}data-oke-reviews-product-id="shopify-{{ product.id }}"{% endcapture %}
+  {% endif %}
+  <div
+    data-oke-star-rating
+    {{ productDataAttribute }}
+  >
+    {{ product.metafields.okendo.StarRatingSnippet }}
+  </div>
+{% endif %}

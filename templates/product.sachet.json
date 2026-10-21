@@ -1,0 +1,312 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "product_main": {
+      "type": "product_main",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "margin_bottom": 1.5
+          }
+        },
+        "price": {
+          "type": "price",
+          "disabled": true,
+          "settings": {
+            "badges": true,
+            "payment_terms": false,
+            "margin_bottom": 3
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "text_size": 4,
+            "color_scheme": "",
+            "trunc_value": 20,
+            "margin_bottom": 2,
+            "border_radius": 0,
+            "border": false
+          }
+        },
+        "variants": {
+          "type": "variants",
+          "settings": {
+            "color_scheme": "",
+            "margin_bottom": 3,
+            "border_radius": 0,
+            "border": false
+          }
+        },
+        "selling_plans_ebF9iE": {
+          "type": "selling_plans",
+          "disabled": true,
+          "settings": {
+            "recharge": false,
+            "color_scheme": "scheme-1",
+            "margin_bottom": 3,
+            "border_radius": 0,
+            "border": true
+          }
+        },
+        "button": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "buy_now": false,
+            "margin_bottom": 1.5
+          }
+        },
+        "afterpay_on_site_messaging_payments_messaging_wY3jFP": {
+          "type": "shopify://apps/afterpay-on-site-messaging/blocks/payments-messaging/f45a5524-d177-4475-bf59-281efd2215a8",
+          "disabled": true,
+          "settings": {
+            "text_align": "left",
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "color": "",
+            "size": "sm",
+            "intro_text": "or",
+            "show_interest_free": true,
+            "payment_amount_is_bold": false,
+            "show_with": true,
+            "logo_type": "lockup",
+            "logo_theme": "black",
+            "modal_link_style": "circled-info-icon",
+            "modal_theme": "white",
+            "breakpoint": 749,
+            "text_align_mobile": "inherit",
+            "margin_top_mobile": 0,
+            "margin_bottom_mobile": 4,
+            "show_lower_limit": true,
+            "show_upper_limit": true,
+            "show_if_outside_limits": true,
+            "product": "{{product}}"
+          }
+        },
+        "richtext_hK8kmx": {
+          "type": "richtext",
+          "disabled": true,
+          "settings": {
+            "text": "<p><strong>FREE STANDARD SHIPPING</strong> & Returns on al U.S. orders</p>",
+            "color_scheme": "scheme-1",
+            "text_size": 4,
+            "margin_bottom": 4,
+            "border_radius": 0,
+            "border": false
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "description",
+        "variants",
+        "selling_plans_ebF9iE",
+        "button",
+        "afterpay_on_site_messaging_payments_messaging_wY3jFP",
+        "richtext_hK8kmx"
+      ],
+      "custom_css": [
+        ".label-inner {width: auto; height: auto; border-radius: 0; padding: 0.85em 1em !important;}",
+        ".color-swatches label span {height: auto; width: auto; position: relative; opacity: 1; margin: 0;}"
+      ],
+      "settings": {
+        "featured_product": "",
+        "color_scheme": "",
+        "main_gallery_width": 52,
+        "desktop_gallery": "carousel_vertical",
+        "mobile_gallery": "dots",
+        "main_gallery_border_radius": 0,
+        "thumbnails_border_radius": 0,
+        "sticky_panel": "slide",
+        "sticky_panel_above_footer": true,
+        "section_padding_top": 100,
+        "section_padding_bottom": 0,
+        "section_padding_top_mobile": 30,
+        "section_padding_bottom_mobile": 0
+      }
+    },
+    "product_enhanced_description": {
+      "type": "product_enhanced_description",
+      "blocks": {
+        "default_content": {
+          "type": "default_content",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "default_content"
+      ],
+      "disabled": true,
+      "settings": {
+        "description_layout": "tabs",
+        "description_layout_mobile": "accordions",
+        "tab_style": "v2",
+        "accordions_expand_multiple": true,
+        "accordions_first_expanded": true,
+        "eyebrow": "",
+        "title": "",
+        "is_h1": false,
+        "title_size": 2,
+        "text": "",
+        "text_size": 4,
+        "text_width": 40,
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "image_text_multi_4jdAxM": {
+      "type": "image_text_multi",
+      "blocks": {
+        "tab_content_VwaMWQ": {
+          "type": "tab_content",
+          "repeater": "{{ product.metafields.custom.ingredients_tabs.value }}",
+          "settings": {
+            "title": "{{ block.repeater.tab.value }}",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "{{ block.repeater.text | metafield_tag }}",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "{{ block.repeater.image.value }}",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        }
+      },
+      "block_order": [
+        "tab_content_VwaMWQ"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "strong {font-weight: 500;}",
+        ".tabs-outer {margin: 5rem 0 6.5rem;}",
+        "@media (max-width: 66em) {h2 {font-size: 4rem; } .tabs-outer {margin: 1rem 0 2rem; } .image-text {padding-bottom: 2rem; }}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_tabs_1",
+        "tab_style": "v3",
+        "tabs_one_line_desktop": false,
+        "tabs_one_line_mobile": false,
+        "eyebrow": "",
+        "title": "PATENTED[br]INGREDIENTS",
+        "is_h1": false,
+        "title_size": 0,
+        "text": "",
+        "text_size": 4,
+        "button": "",
+        "link": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "cover",
+        "image_border_radius": 0,
+        "video_orientation": "landscape",
+        "image_padding": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 200,
+        "text_padding_mobile": 50,
+        "section_padding_top": 0,
+        "section_padding_bottom": 100,
+        "custom_class": ""
+      }
+    },
+    "featured_products_ALKdQG": {
+      "type": "featured_products",
+      "settings": {
+        "collection": "",
+        "collection_handle": "",
+        "custom_products": [
+          "plum-beauty-oil",
+          "plumscreen-spf-31-sunscreen-pa",
+          "plumbody"
+        ],
+        "eyebrow": "",
+        "title": "Shop Best Sellers",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "Shop All",
+        "link": "shopify://collections/all",
+        "button_style": "btn v2",
+        "button_position": "top",
+        "items_per_view_desktop": 4,
+        "items_per_view_tablet": 2.4,
+        "items_per_view_mobile": 1.4,
+        "product_limit": 10,
+        "show_dots": false,
+        "show_arrows": false,
+        "arrows_position": "sides",
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "carousel",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "cards_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "custom_code_gtVmLG": {
+      "type": "custom_code",
+      "settings": {
+        "code": "<script>\n  window.addEventListener('load', function() {\n  var _learnq = window._learnq || [];\n  function addedToCart() {\n   fetch(`${window.location.origin}/cart.js`)\n   .then(res => res.clone().json().then(data => {\n    var cart = {\n      total_price: data.total_price/100,\n      $value: data.total_price/100,\n      total_discount: data.total_discount,\n      original_total_price: data.original_total_price/100,\n      items: data.items\n    }\n    if (item !== 'undefined') {\n      cart = Object.assign(cart, item)\n    }\n    if (klAjax) {\n       _learnq.push(['track', 'Added to Cart', cart]);\n       klAjax = false;\n      }\n   }))\n  };\n  (function (ns, fetch) {\n    ns.fetch = function() {\n      const response = fetch.apply(this, arguments);\n      response.then(res => {\n        if (`${window.location.origin}/cart/add.js`\n          .includes(res.url) && res.url !== '') {\n              addedToCart()\n        }\n      });\n      return response\n     }\n  }(window, window.fetch));\n  var klAjax = true;\n  var atcButtons = document.querySelectorAll(\"form[action*='/cart/add'] button[type='submit']\");\n  for (var i = 0; i < atcButtons.length; i++) { \n    atcButtons[i].addEventListener(\"click\", function() {\n      if (klAjax) {\n        _learnq.push(['track', 'Added to Cart', item]);\n        klAjax = false;\n      }\n    })\n  }\n  });\n</script>",
+        "section_color_scheme": "",
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "product_main",
+    "product_enhanced_description",
+    "image_text_multi_4jdAxM",
+    "featured_products_ALKdQG",
+    "custom_code_gtVmLG"
+  ]
+}

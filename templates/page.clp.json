@@ -1,0 +1,371 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page_hero": {
+      "type": "page_hero",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "title": "[Page Title]",
+            "title_size": 1
+          }
+        },
+        "richtext_HFLk3X": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>[Page Content]</p>",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "richtext_HFLk3X"
+      ],
+      "custom_css": [
+        ".captions-wrap .title {text-transform: uppercase;}"
+      ],
+      "settings": {
+        "show_image": true,
+        "image": "shopify://shop_images/1_desktop.jpg",
+        "image_mobile": "shopify://shop_images/1_mobile.jpg",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_height_mobile": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_width_mobile": 30,
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "background_image_desktop": true,
+        "background_image_mobile": true,
+        "text_color": "#ffffff",
+        "tint_type": "full",
+        "tint_color": "#000000",
+        "tint_opacity": 20,
+        "tint_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "center",
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "page_main": {
+      "type": "page_main",
+      "disabled": true,
+      "settings": {
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 100,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": false,
+        "content_vertical_alignment": "start",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 0,
+        "text_padding_mobile": 0,
+        "section_padding_top": 100,
+        "section_padding_bottom": 100
+      }
+    },
+    "featured_products_ejXmqm": {
+      "type": "featured_products",
+      "custom_css": [
+        ".richtext-wrap .title {display: none;}"
+      ],
+      "settings": {
+        "collection": "wholesale",
+        "collection_handle": "",
+        "custom_products": [],
+        "eyebrow": "",
+        "title": "",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "items_per_view_desktop": 4,
+        "items_per_view_tablet": 2,
+        "items_per_view_mobile": 2,
+        "product_limit": 10,
+        "show_dots": true,
+        "show_arrows": true,
+        "arrows_position": "top",
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "full_width": false,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "grid",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "cards_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "banner_wiedAw": {
+      "type": "banner",
+      "blocks": {
+        "content_title_jyzFfe": {
+          "type": "content_title",
+          "settings": {
+            "title": "COLLECTION 1",
+            "is_h1": false,
+            "title_size": 1
+          }
+        },
+        "content_text_CbitU3": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>Preserving the planet for future generations through eco-friendly farming, zero-waste practices, and conscious beauty.</p>",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        }
+      },
+      "block_order": [
+        "content_title_jyzFfe",
+        "content_text_CbitU3"
+      ],
+      "settings": {
+        "video_iframe_desktop": "",
+        "image_desktop": "shopify://shop_images/2_desktop.jpg",
+        "video_iframe_mobile": "",
+        "image_mobile": "shopify://shop_images/2_mobile.jpg",
+        "content_color_scheme_desktop": "",
+        "content_color_scheme_mobile": "scheme-3",
+        "custom_background_desktop": "#999999",
+        "custom_background_mobile": "",
+        "section_color_scheme": "",
+        "tint_type": "full",
+        "tint_color": "#000000",
+        "tint_opacity": 20,
+        "tint_border_radius": 0,
+        "text_width": 40,
+        "text_padding": 80,
+        "text_position_desktop": "justify-content-start align-items-center",
+        "text_align_desktop": "text-left",
+        "text_width_mobile": 30,
+        "text_padding_mobile": 100,
+        "text_position_mobile": "justify-content-center align-items-center",
+        "text_align_mobile": "text-left",
+        "section_height": "first_image",
+        "layout_mobile": "mobile-image-background",
+        "section_height_mobile": "small",
+        "full_width": false,
+        "full_width_mobile": false,
+        "border_radius": 0,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "featured_products_xacBU4": {
+      "type": "featured_products",
+      "custom_css": [
+        ".richtext-wrap .title {display: none;}"
+      ],
+      "settings": {
+        "collection": "bestsellers",
+        "collection_handle": "",
+        "custom_products": [],
+        "eyebrow": "",
+        "title": "Featured Products",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "items_per_view_desktop": 4,
+        "items_per_view_tablet": 2,
+        "items_per_view_mobile": 2,
+        "product_limit": 10,
+        "show_dots": true,
+        "show_arrows": true,
+        "arrows_position": "top",
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "full_width": false,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "grid",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "cards_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "banner_9iedUa": {
+      "type": "banner",
+      "blocks": {
+        "content_title_9qFDqX": {
+          "type": "content_title",
+          "settings": {
+            "title": "COLLECTION 2",
+            "is_h1": false,
+            "title_size": 1
+          }
+        },
+        "content_text_VDHiAi": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>Preserving the planet for future generations through eco-friendly farming, zero-waste practices, and conscious beauty.</p>",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        }
+      },
+      "block_order": [
+        "content_title_9qFDqX",
+        "content_text_VDHiAi"
+      ],
+      "settings": {
+        "video_iframe_desktop": "",
+        "image_desktop": "shopify://shop_images/2_desktop.jpg",
+        "video_iframe_mobile": "",
+        "image_mobile": "shopify://shop_images/2_mobile.jpg",
+        "content_color_scheme_desktop": "",
+        "content_color_scheme_mobile": "scheme-3",
+        "custom_background_desktop": "#999999",
+        "custom_background_mobile": "",
+        "section_color_scheme": "",
+        "tint_type": "full",
+        "tint_color": "#000000",
+        "tint_opacity": 20,
+        "tint_border_radius": 0,
+        "text_width": 40,
+        "text_padding": 80,
+        "text_position_desktop": "justify-content-start align-items-center",
+        "text_align_desktop": "text-left",
+        "text_width_mobile": 30,
+        "text_padding_mobile": 100,
+        "text_position_mobile": "justify-content-center align-items-center",
+        "text_align_mobile": "text-left",
+        "section_height": "first_image",
+        "layout_mobile": "mobile-image-background",
+        "section_height_mobile": "small",
+        "full_width": false,
+        "full_width_mobile": false,
+        "border_radius": 0,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "featured_products_yzqtRj": {
+      "type": "featured_products",
+      "custom_css": [
+        ".richtext-wrap .title {display: none;}"
+      ],
+      "settings": {
+        "collection": "bestsellers",
+        "collection_handle": "",
+        "custom_products": [],
+        "eyebrow": "",
+        "title": "Featured Products",
+        "is_h1": false,
+        "title_size": 1,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "items_per_view_desktop": 4,
+        "items_per_view_tablet": 2,
+        "items_per_view_mobile": 2,
+        "product_limit": 10,
+        "show_dots": true,
+        "show_arrows": true,
+        "arrows_position": "top",
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "full_width": false,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "grid",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "cards_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "page_hero",
+    "page_main",
+    "featured_products_ejXmqm",
+    "banner_wiedAw",
+    "featured_products_xacBU4",
+    "banner_9iedUa",
+    "featured_products_yzqtRj"
+  ]
+}

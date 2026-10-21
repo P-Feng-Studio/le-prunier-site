@@ -1,0 +1,364 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page_hero": {
+      "type": "page_hero",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "title": "[Page Title]",
+            "title_size": 1
+          }
+        }
+      },
+      "block_order": [
+        "title"
+      ],
+      "disabled": true,
+      "settings": {
+        "show_image": true,
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "medium",
+        "image_height_mobile": "medium",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_width_mobile": 30,
+        "text_position_mobile": "center",
+        "text_align_mobile": "center",
+        "text_border_radius": 0,
+        "background_image_desktop": false,
+        "background_image_mobile": false,
+        "text_color": "#ffffff",
+        "tint_type": "box",
+        "tint_color": "#000000",
+        "tint_opacity": 20,
+        "tint_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "center",
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "page_main": {
+      "type": "page_main",
+      "disabled": true,
+      "settings": {
+        "video_iframe": "",
+        "video_iframe_mobile": "",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "video_height": 56,
+        "video_autoplay": false,
+        "text_width": 100,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": false,
+        "content_vertical_alignment": "start",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 0,
+        "text_padding_mobile": 0,
+        "section_padding_top": 100,
+        "section_padding_bottom": 100
+      }
+    },
+    "custom_code_p8NhBX": {
+      "type": "custom_code",
+      "settings": {
+        "code": "<!-- Start Stockist.co widget -->\n<stockist-store-locator data-stockist-widget-tag=\"u3007\" class=\"container\">\n  Loading store locator from <a href=\"https://stockist.co\">Stockist store locator</a>...\n</stockist-store-locator>\n<script async src=\"https://stockist.co/embed/v1/widget.min.js\"></script>\n<!-- End Stockist.co widget -->",
+        "section_color_scheme": "",
+        "section_padding_top": 100,
+        "section_padding_bottom": 100
+      }
+    },
+    "image_text_multi_pnRxkj": {
+      "type": "image_text_multi",
+      "blocks": {
+        "tab_content_hAmiKr": {
+          "type": "tab_content",
+          "settings": {
+            "title": "USA",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p><strong>Anthropologie<br/></strong>www.anthropologie.com</p><p><strong>Ayla<br/></strong>www.aylabeauty.com</p><p><strong>Beautylish</strong><br/>www.beautylish.com</p><p><strong>Cap Beauty<br/></strong>www.capbeauty.com</p><p><strong>Credo Beauty<br/></strong>www.credobeauty.com</p><p><strong>Free People<br/></strong>www.freepeople.com<strong><br/><br/>FWRD<br/></strong>www.fwrd.com</p><p><strong>Goop<br/></strong>www.goop.com</p><p><strong>Haldi<br/></strong>www.haldiskin.com</p><p><strong>Laurel & Reed<br/></strong>www.laurelandreed.com</p><p><strong>Moda Operandi<br/></strong>www.modaoperandi.com<strong><br/><br/>Neiman Marcus<br/></strong>www.neimanmarcus.com</p><p><strong>Quince<br/></strong>www.quince.com</p><p><strong>Revolve</strong><br/>www.revolve.com</p><p><strong>Sorette</strong><br/>www.sorette.com</p><p><strong>The Detox Market<br/></strong>www.thedetoxmarket.com</p><p><strong>Thrive Market<br/></strong>www.thrivemarket.com</p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Frame_1427.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        },
+        "tab_content_WKxkkE": {
+          "type": "tab_content",
+          "settings": {
+            "title": "CANADA",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p><strong>Inspire Beauty<br/></strong>www.inspirebeautyshop.com</p><p><strong>Secret Location<br/></strong>www.secretlocation.ca</p><p><strong>The Detox Market<br/></strong>www.thedetoxmarket.ca</p><p><strong>The GLW Shop<br/></strong>www.theglwshop.com</p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Frame_1427.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        },
+        "tab_content_RJPG8i": {
+          "type": "tab_content",
+          "settings": {
+            "title": "UK",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p><strong>Pfeffer Sal<br/></strong>www.pfeffersal.com</p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Frame_1427.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        },
+        "tab_content_gXGEdG": {
+          "type": "tab_content",
+          "settings": {
+            "title": "GERMANY",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p><strong>Niche Beauty</strong><br/>www.niche-beauty.com </p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Frame_1427.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        },
+        "tab_content_VamL4W": {
+          "type": "tab_content",
+          "settings": {
+            "title": "ITALY",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p><strong>Luisa Via Roma</strong><br/>www.luisaviaroma.com</p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Frame_1427.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        },
+        "tab_content_Ymdj9Q": {
+          "type": "tab_content",
+          "settings": {
+            "title": "Netherlands",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p><strong>Beautsy<br/></strong>www.beautsy.com</p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Frame_1427.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        },
+        "tab_content_jypbiH": {
+          "type": "tab_content",
+          "settings": {
+            "title": "Bahrain",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p><strong>Se7en Concept<br/></strong>www.se7enconcept.com</p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Frame_1427.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        },
+        "tab_content_ezhUxJ": {
+          "type": "tab_content",
+          "settings": {
+            "title": "Lebanon",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p><strong>Lynn's Apothecary<br/></strong>www.lynnsapothecary.com</p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Frame_1427.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        },
+        "tab_content_pb9XdR": {
+          "type": "tab_content",
+          "settings": {
+            "title": "UAE",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p><strong>Comptoir 102<br/></strong>www.comptoir102.com</p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Frame_1427.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        },
+        "tab_content_gm3tNe": {
+          "type": "tab_content",
+          "settings": {
+            "title": "korea",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p><strong>Label C<br/></strong>www.labelc.co.kr</p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Frame_1427.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        },
+        "tab_content_CtTpFD": {
+          "type": "tab_content",
+          "settings": {
+            "title": "taiwan",
+            "eyebrow": "",
+            "content_title": "",
+            "text": "<p><strong>Jeelas Boutique</strong><br/>www.jeelasboutique.com.tw</p>",
+            "table_1": "",
+            "button": "",
+            "link": "",
+            "image": "shopify://shop_images/Frame_1427.jpg",
+            "video_iframe": "",
+            "video_autoplay": false
+          }
+        }
+      },
+      "block_order": [
+        "tab_content_hAmiKr",
+        "tab_content_WKxkkE",
+        "tab_content_RJPG8i",
+        "tab_content_gXGEdG",
+        "tab_content_VamL4W",
+        "tab_content_Ymdj9Q",
+        "tab_content_jypbiH",
+        "tab_content_ezhUxJ",
+        "tab_content_pb9XdR",
+        "tab_content_gm3tNe",
+        "tab_content_CtTpFD"
+      ],
+      "custom_css": [
+        ".subheading {font-size: 75%; font-weight: 500;}",
+        ".text p {font-size: 0.875em;}",
+        ".text p strong {text-transform: uppercase; font-weight: 500;}",
+        ".util-tab.v1 {border-radius: 0; font-weight: 400; margin-right: 1em; margin-bottom: 1em; padding: 0.7em 1em;}"
+      ],
+      "settings": {
+        "enable_metafields_visibilty": false,
+        "metafield_key": "image_text_tabs_1",
+        "tab_style": "v1",
+        "tabs_one_line_desktop": false,
+        "tabs_one_line_mobile": false,
+        "eyebrow": "GLOBAL PRESENCE",
+        "title": "Online Retailers",
+        "is_h1": false,
+        "title_size": 2,
+        "text": "",
+        "text_size": 4,
+        "button": "",
+        "link": "",
+        "section_color_scheme": "scheme-cf1a57c9-bf93-4975-9047-a63a606eb8a5",
+        "content_color_scheme": "scheme-cf1a57c9-bf93-4975-9047-a63a606eb8a5",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "auto",
+        "image_border_radius": 0,
+        "video_orientation": "landscape",
+        "image_padding": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_position_mobile": "start",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "full_width": true,
+        "content_vertical_alignment": "center",
+        "column_gap": false,
+        "text_overlaps_media": false,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0,
+        "custom_class": ""
+      }
+    },
+    "17395790494b67228f": {
+      "type": "apps",
+      "blocks": {
+        "instafeed_app_block_teMfDA": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "Follow Us",
+            "title_color": "#000000",
+            "title_size_v2": 0,
+            "alignment": "left",
+            "instafeed_margin_top": 0,
+            "instafeed_margin_bottom": 0,
+            "instafeed_margin_sides": 0,
+            "show_instagram_link": false,
+            "link_alignment": "left",
+            "link_color": "#000000",
+            "background_color": "#ffffff",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_teMfDA"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "page_hero",
+    "page_main",
+    "custom_code_p8NhBX",
+    "image_text_multi_pnRxkj",
+    "17395790494b67228f"
+  ]
+}

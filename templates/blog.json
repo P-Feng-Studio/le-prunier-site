@@ -1,0 +1,148 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "blog_hero": {
+      "type": "blog_hero",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "title": "[Blog Title]",
+            "title_size": 0
+          }
+        },
+        "quantity": {
+          "type": "quantity",
+          "settings": {
+            "text_style": "subheading",
+            "text_size": 3
+          }
+        },
+        "navbar": {
+          "type": "navbar",
+          "settings": {
+            "tags_check": true,
+            "custom_tags": ":All posts\ntag1\nTag2:Custom Label",
+            "tab_style": "v1"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "quantity",
+        "navbar"
+      ],
+      "custom_css": [],
+      "settings": {
+        "show_image": true,
+        "image": "shopify://shop_images/Blog-Section-1_1.jpg",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-4c1bceca-bb26-4cba-b41b-b148a7642107",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 100,
+        "image_height": "auto",
+        "image_height_mobile": "small",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "text_width": 37,
+        "text_position": "start",
+        "text_align": "left",
+        "text_width_mobile": 30,
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "background_image_desktop": true,
+        "background_image_mobile": false,
+        "text_color": "#ffffff",
+        "tint_type": "full",
+        "tint_color": "#000000",
+        "tint_opacity": 20,
+        "tint_border_radius": 0,
+        "content_vertical_alignment": "center",
+        "full_width": true,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "blog_main": {
+      "type": "blog_main",
+      "settings": {
+        "featured_blog": "",
+        "cards_color_scheme": "scheme-673367b0-537b-4fae-8fcb-7d263696b209",
+        "pagination_mode": "pager",
+        "page_size": 9,
+        "items_per_row": 3,
+        "items_per_row_tablet": 3,
+        "items_per_row_mobile": 1,
+        "grid_align": "flex-start"
+      }
+    },
+    "blog_sidebar": {
+      "type": "blog_sidebar",
+      "blocks": {
+        "search": {
+          "type": "search",
+          "settings": {
+            "title": ""
+          }
+        },
+        "featured_posts": {
+          "type": "featured_posts",
+          "settings": {
+            "title": "Featured Posts",
+            "article1": "",
+            "article2": "",
+            "article3": "",
+            "article4": "",
+            "article5": "",
+            "article6": ""
+          }
+        },
+        "recent_posts": {
+          "type": "recent_posts",
+          "settings": {
+            "title": "Recent Posts"
+          }
+        },
+        "categories": {
+          "type": "categories",
+          "settings": {
+            "title": "Categories"
+          }
+        }
+      },
+      "block_order": [
+        "search",
+        "featured_posts",
+        "recent_posts",
+        "categories"
+      ],
+      "custom_css": [
+        ".field {border: 0;}"
+      ],
+      "settings": {
+        "width": 23,
+        "color_scheme": "scheme-4c1bceca-bb26-4cba-b41b-b148a7642107",
+        "border_radius": 0,
+        "border": false,
+        "articles_border_radius": 0
+      }
+    }
+  },
+  "order": [
+    "blog_hero",
+    "blog_main",
+    "blog_sidebar"
+  ]
+}

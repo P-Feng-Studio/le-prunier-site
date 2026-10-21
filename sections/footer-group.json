@@ -1,0 +1,61 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Bottom sections group",
+  "type": "footer",
+  "sections": {
+    "richtext": {
+      "type": "richtext",
+      "blocks": {
+        "content_title_ReDyeV": {
+          "type": "content_title",
+          "settings": {
+            "title": "Plum Beauty Products & Nourishing Skincare",
+            "is_h1": false,
+            "title_size": 5
+          }
+        },
+        "content_text_CyYyDc": {
+          "type": "content_text",
+          "settings": {
+            "text": "<p>Discover luxurious plum-based skincare that transforms your daily routine. Our bestselling collection features antioxidant-rich formulas that brighten, balance, and restore your skin's natural glow. From award-winning SPF protection to hydrating body crème, experience the power of sustainable plum extracts in every application.<br/></p>",
+            "text_style": "normal",
+            "text_size": 5
+          }
+        }
+      },
+      "block_order": [
+        "content_title_ReDyeV",
+        "content_text_CyYyDc"
+      ],
+      "disabled": true,
+      "settings": {
+        "section_color_scheme": "scheme-1",
+        "content_color_scheme": "scheme-1",
+        "text_width": 100,
+        "text_position": "center",
+        "text_align": "center",
+        "text_position_mobile": "center",
+        "text_align_mobile": "center",
+        "text_border_radius": 0,
+        "full_width": true,
+        "full_width_mobile": true,
+        "text_padding": 10,
+        "text_padding_mobile": 10,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0,
+        "hide_pdp": false
+      }
+    }
+  },
+  "order": [
+    "richtext"
+  ]
+}

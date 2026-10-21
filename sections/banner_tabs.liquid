@@ -1,0 +1,355 @@
+<style>
+  #shopify-section-{{ section.id }} {
+    --section-padding-top: calc(var(--global-sections-padding) * {{section.settings.section_padding_top | divided_by: 100.00}});
+    --section-padding-bottom: calc(var(--global-sections-padding) * {{section.settings.section_padding_bottom | divided_by: 100.00}});
+    --text-padding: calc(var(--global-sections-padding) * {{section.settings.text_padding | divided_by: 100.00}});
+    --height: {{ section.settings.height_desktop }};
+    {% assign tintOpacity = section.settings.tint_opacity | divided_by: 100.00 %}
+    --tint: {{section.settings.tint_color | color_modify: 'alpha', tintOpacity}};
+  }
+
+  @media (max-width: {{settings.breakpoint_tablet}}) {
+    #shopify-section-{{section.id}} {
+      --text-padding: calc(var(--global-sections-padding) * {{section.settings.text_padding_mobile | divided_by: 100.00}});
+      --height: {{ section.settings.height_mobile }};
+    }
+  }
+</style>
+
+{%- assign imageHtml = '' -%}
+{%- assign tabButtons = '' -%}
+{%- assign tabPanels = '' -%}
+
+{%- for block in section.blocks -%}
+  {%- capture imageHtml -%}
+    {{- imageHtml -}}
+
+    {%- if block.settings.image != blank -%}
+      <div class="media-wrap" data-block="{{block.id}}" {% if forloop.index > 1 %}style="display: none;"{% endif %}>
+        <img alt="{{block.settings.image.alt}}" class="img media lazyload" data-sizes="auto" src="{% render 'image_placeholder', image: block.settings.image %}" data-srcset="{% render 'lazy_src', image: block.settings.image %}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" {% if block.settings.image.presentation.focal_point != blank %}style="object-position: {{block.settings.image.presentation.focal_point}};"{% endif %} />
+      </div>
+    {%- elsif block.settings.video_mp4 != blank or block.settings.video_iframe != blank -%}  
+      <div class="media-wrap video-wrap {% if block.settings.video_autoplay %}has-autoplay{% endif %}" data-block="{{block.id}}" {% if forloop.index > 1 %}style="display: none;"{% endif %}>
+        {%- render 'media_video_html', section: block -%}
+      </div>
+    {%- endif -%} 
+
+  {%- endcapture -%}
+
+  {%- capture tabButtons -%}
+    {{ tabButtons }}
+    <button class="util-tab" type="button" role="tab" aria-selected="true" data-block="{{block.id}}" id="btn-block-{{block.id}}" aria-controls="content-block-{{block.id}}" {{ block.shopify_attributes }}>{{block.settings.title | replace: '®', '<sup class="registered">®</sup>'}}</button>
+  {%- endcapture -%}
+  {%- capture tabPanels -%}
+    {{ tabPanels }}
+    <div tabindex="0" role="tabpanel" id="content-block-{{block.id}}" aria-labelledby="btn-block-{{block.id}}" {% if forloop.index > 1 %} hidden="hidden"{% endif %} {{ block.shopify_attributes }}>
+      <div class="tab-content richtext-wrap">
+        {%- if block.settings.text != blank and block.settings.text != '<p></p>' -%}
+          <div class="text {{section.settings.text_size | prepend: 'p'}}">{{block.settings.text}}</div>
+        {%- endif -%}
+        {%- if block.settings.button != blank -%}
+          <div class="btn-wrap">
+            <a href="{{block.settings.link}}" class="btn v2">{{block.settings.button}}</a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endcapture -%}
+{%- endfor -%}
+
+{%- capture tabsHtml -%}
+  <util-tabs class="richtext-wrap" data-match-height="true">
+    <div class="tabs-outer">
+      <div class="tabs-inner flex">
+        <div class="tabs-wrap flex flex-wrap jutify-content-center medium-down--align-items-center medium-down--text-center medium-down--direction-column" role="tablist" aria-label="{{section.settings.tabs_title}}">
+          {{ tabButtons }}
+        </div>
+      </div>
+    </div>
+    {{ tabPanels }}
+  </util-tabs>
+  <script src="{{ 'util_tabs.js' | asset_url }}" defer="defer"></script>
+{%- endcapture -%}
+
+
+
+{{ 'banner_tabs.css' | asset_url | stylesheet_tag }}
+
+<div class="banner-tabs-container scheme color-{{section.settings.section_color_scheme}}">
+  <div class="container">
+    <div class="media-container">
+      {{ imageHtml }}
+      <div class="overlay"></div>
+    </div>
+    <div class="content flex direction-column justify-content-center text-center">
+
+      {%- if section.settings.title != blank -%}
+        {{ '<' }}{%- if section.settings.is_h1 -%}h1{%- else -%}h2{%- endif %} class="title {{section.settings.title_size | replace: 0, '1-xl' | replace: -1, '1-xxl' | prepend: 'h' }}"{{ '>' }}
+          {{ section.settings.title | replace: '[br]', '<br/>' | replace: '[hi]', '<span class="highlight">' | replace: '[/hi]', '</span>' |  replace: '[hi2]', '<span class="highlight2">' | replace: '[/hi2]', '</span>' }}
+        {{ '</' }}{%- if section.settings.is_h1 -%}h1{%- else -%}h2{%- endif %}{{ '>' }}
+      {%- endif -%}
+
+      {%- if section.settings.text != blank -%}
+        <div class="text {{section.settings.text_size | prepend: 'p'}}">
+          {{ section.settings.text }}
+        </div>
+      {%- endif -%}
+
+      <div class="tabs">
+        {{ tabsHtml }}
+      </div>
+     
+    </div>
+
+      
+  </div>
+</div>
+
+<script type="module">
+  var section = document.getElementById('shopify-section-{{section.id}}');
+  var utilTabs = section.querySelector('util-tabs');
+  utilTabs.addEventListener('tabChange', function(e) {
+    var tab = e.detail.activeTab;
+    var prevTab = e.detail.previousTab;
+    var image;
+    if (prevTab) {
+      image = section.querySelector('.media-container [data-block="'+prevTab.dataset.block+'"]');
+      if (image) {
+        image.style.display = 'none';
+        $s.pauseAllMedia(image);        
+      }
+    }
+    image = section.querySelector('.media-container [data-block="'+tab.dataset.block+'"]');
+    if (image) {
+      image.style.display = '';
+    }
+
+    var tabMediaWrap = document.querySelector('.media-container [data-block="'+prevTab.dataset.block+'"]');
+    if(tabMediaWrap && tabMediaWrap.classList.contains('has-autoplay')){
+      $s.playAllMedia(tabMediaWrap);
+    }
+
+
+  });
+</script>
+
+<script src="{{ 'util_tabs.js' | asset_url }}" defer="defer"></script>
+
+
+{% schema %}
+  {
+    "name": "Banner (Tabs)",
+    "class": "banner-tabs",
+    "tag": "section",
+    "presets": [
+      {
+        "name": "Banner (Tabs)"
+      }
+    ],
+	  "settings": [
+      
+      {
+        "type": "header",
+        "content": "Head"
+      },
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+      	"default": "Lorem ipsum dolor"
+      },
+      {
+        "type": "checkbox",
+        "id": "is_h1",
+        "label": "This is the first title of the page (H1)"
+      },
+      {
+        "type": "range",
+        "id": "title_size",
+        "min": -1,
+        "max": 6,
+        "step": 1,
+        "unit": "h",
+        "label": "Title size",
+        "default": 1,
+        "info": "Equivalent to the heading tags."
+      },
+      {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text"
+      },
+      {
+        "type": "range",
+        "id": "text_size",
+        "min": 1,
+        "max": 5,
+        "step": 1,
+        "unit": "p",
+        "label": "Text size",
+        "default": 3
+      },
+      {
+        "type": "text",
+        "id": "button",
+        "label": "Button"
+      },
+      {
+        "type": "url",
+        "id": "link",
+        "label": "Link"
+      },
+      {
+        "type": "header",
+        "content": "Text protection"
+      },
+      {
+        "type": "paragraph",
+        "content": "Helps your text be more readable."
+      },     
+      {
+        "type": "color",
+        "id": "tint_color",
+        "label": "Color",
+        "default": "#000"
+      },
+      {
+        "type": "range",
+        "id": "tint_opacity",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "%",
+        "label": "Opacity",
+        "default": 20
+      },
+      {
+        "type": "header",
+        "content": "Colors"
+      },
+      {
+        "type": "color_scheme",
+        "id": "section_color_scheme",
+        "label": "Section color scheme",
+        "default": "scheme-1"
+      },
+      {
+        "type": "header",
+        "content": "Section Settings"
+      },
+      {
+        "type": "range",
+        "id": "text_padding",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "unit": "%",
+        "label": "padding (Desktop)",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "text_padding_mobile",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "unit": "%",
+        "label": "padding (Mobile)",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "section_padding_top",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "unit": "%",
+        "label": "Extra padding top",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "section_padding_bottom",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "unit": "%",
+        "label": "Extra padding bottom",
+        "default": 0
+      },
+      {
+        "type": "text",
+        "id": "height_desktop",
+        "label": "Height (Desktop)",
+      	"default": "730px"
+      },
+      {
+        "type": "text",
+        "id": "height_mobile",
+        "label": "Height (Mobile)",
+      	"default": "575px"
+      }
+    ],
+	  "blocks": [
+      {
+        "type": "tab_content",
+        "name": "Tab Image + Text",
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "IMPORTANT: Make sure the set height in this section can contain all the content set in the tabs."
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Tab",
+            "default": "Tab"
+          },          
+          {
+            "type": "richtext",
+            "id": "text",
+            "label": "Text",
+            "default": "<p>Lorem ipsum dolor sit amet, consectur adipiscing elit. Nunc eu eros augue. Cras tempus finibus mi, at aliquet orci vestibulum sit amet.</p>"
+          },
+          {
+            "type": "text",
+            "id": "button",
+            "label": "Button",
+            "default": "Button"
+          },
+          {
+            "type": "url",
+            "id": "link",
+            "label": "Link"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+          },
+          {
+            "type": "video",
+            "id": "video_mp4",
+            "label": "Video (MP4)"
+          },
+          {
+            "type": "video_url",
+            "id": "video_iframe",
+            "label": "Video (Youtube/Vimeo)",
+            "accept": ["youtube", "vimeo"]
+          },
+          {
+            "type": "checkbox",
+            "id": "video_autoplay",
+            "label": "Video autoplay"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

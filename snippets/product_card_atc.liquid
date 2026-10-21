@@ -1,0 +1,231 @@
+{%- comment -%}
+    Renders a product card
+
+    Accepts:
+    - productCard:* {Object} Product Liquid object
+    - imgMode: {String} "hover" (shows the last image on hover) or "static"
+    - colorSwatches: {Boolean} Make the color swatches always visible. Default: true
+    - quickView: {Boolean} Enables quick view. Default: true
+    - quickAdd: {Boolean} Enables quick add. Default: true
+    - quickAddStyle: {String} Default: "expand"
+      -- "normal" The form is always visible
+      -- "expand" The form is hidden and shows up when the user clicks the quickAdd button. 
+    - showQuantity: {Boolean} Only when QuickAdd is enabled. Default: false
+
+    Usage:
+    {%- render 'product_card_atc', productCard: product, showQuantity: true -%}
+
+    Rquirements:
+    {{ 'product_card_atc.css' | asset_url | stylesheet_tag }}
+    {%- render 'product_main_js_inc' -%}
+
+{%- endcomment -%}
+{%- liquid
+  assign imgMode = imgMode | default: settings.product_card_img_mode, allow_false: true
+  assign colorSwatches = colorSwatches | default: settings.product_card_swatches, allow_false: true
+  assign quickView = quickView | default: settings.product_card_quick_view, allow_false: true
+  assign quickAdd = quickAdd | default: settings.product_card_quick_add, allow_false: true | default: false, allow_false: true 
+  assign quickAddStyle = quickAddStyle | default: settings.product_card_atc_style | default: 'normal'
+  assign defaultVariant = defaultVariant | default: productCard.selected_or_first_available_variant
+  assign manualSelect = manualSelect | default: true, allow_false: true
+  assign border = border | default: settings.product_card_border, allow_false: true
+  assign colorSwatchesOptions = settings.product_color_swatches | replace: ', ', ',' | split: ','
+  assign labelSwatchesOptions = settings.product_label_swatches | replace: ', ', ',' | split: ','
+
+  assign contentColorScheme = contentColorScheme | append: '' | default: section.settings.content_color_scheme
+  assign cardsColorScheme = cardsColorScheme | append: '' | default: section.settings.cards_color_scheme
+
+  assign cardTitle = productCard.metafields.custom.card_title | default: productCard.title | replace: '®', '<sup class="registered">®</sup>' 
+
+  if quickAdd
+    assign visibleVariants = ''
+    for variant in productCard.variants
+      unless variant.metafields.custom.hide_variant == true
+        assign visibleVariants = variant | json | prepend: ',' | prepend: visibleVariants
+        if defaultVariant.metafields.custom.hide_variant == true
+          assign defaultVariant = variant
+        endif
+      endunless
+    endfor
+  endif
+-%}
+
+{%- capture quickViewBtn -%}
+  <button type="button" tabindex="0" class="cta {% if settings.product_card_cta_style == 'buttons' %}btn smaller flex align-items-center justify-content-center{% endif %} quick-view-trigger" data-url="{{ productCard.url }}" aria-label="{{ 'product_card_atc.quick_view_button' | t | escape }}">
+    <span class="circle flex align-items-center justify-content-center {% unless settings.product_card_cta_style == 'buttons' %}ease-animation highlight-hover{% endunless %}">{%- render 'icons', icon: 'eye' -%}</span>
+    <span class="tooltip {% unless settings.product_card_cta_style == 'buttons' %}ease-animation badge medium-down--visually-hidden{% endunless %}">{{ 'product_card_atc.quick_view_button' | t }}</span>
+  </button>
+{%- endcapture -%}
+{%- capture quickShopBtn -%}
+  <button type="button" class="cta {% if settings.product_card_cta_style == 'buttons' %}btn smaller flex align-items-center justify-content-center{% endif %} atc-options" aria-label="{{ 'product_card_atc.quick_shop_button' | t | escape }}">
+    <span class="circle flex align-items-center justify-content-center {% unless settings.product_card_cta_style == 'buttons' %}ease-animation highlight-hover{% endunless %}">{%- render 'icons', icon: 'cart' -%}</span>
+    <span class="tooltip {% unless settings.product_card_cta_style == 'buttons' %}ease-animation badge medium-down--visually-hidden{% endunless %}">{{ 'product_card_atc.quick_shop_button' | t }}</span>
+  </button>
+{%- endcapture -%}
+{%- capture badges -%}
+  {%- render 'product_badges', product: productCard, defaultVariant: defaultVariant, saleRound: settings.sale_round -%}
+{%- endcapture -%}
+
+{%- if quickAdd -%}
+  {%- liquid
+    if quickAddStyle == 'normal'
+      assign colorSwatches = false
+    endif
+  -%}
+
+{% assign app_id = '5859381' %}
+{% assign selected_selling_plan_group = productCard.selling_plan_groups | where: 'app_id', app_id %}
+
+<product-card-atc data-manual-select="{% if manualSelect != true %}{{ manualSelect }}{% else %}{% unless productCard.has_only_default_variant %}{{ productCard.options | join: ',' | escape }}{% endunless %}{% endif %}" data-section="{{section.id}}-{{ productCard.id }}" data-product-id="{{ productCard.id }}" class="product-card common-card trigger-floating-buttons text-left product-main-element atc {% if product.available %}available{% endif %} {{quickAddStyle}} {{colorSwatches | replace: true, 'colors-out'}} {% if settings.product_card_border %}scheme-border-box{% endif %} {% if settings.product_card_image_full_width %}image-full-width{% endif %} {% if cardsColorScheme != blank %}scheme color-{{cardsColorScheme}}{% endif %} same-scheme-{%- if cardsColorScheme == contentColorScheme -%}true{%- else -%}false{%- endif -%}">
+  <div class="image-container ease-animation">
+    {%- render 'product_card_img', productCard: productCard, imgMode: imgMode -%}
+    
+    <div class="product-badges">
+      {{ badges }}
+    </div>
+    
+    <div class="floating-buttons {{settings.product_card_cta_style}} flex flex-wrap {% if settings.product_card_cta_style == 'bubbles' %}direction-column{% endif %}">
+      {%- if quickView -%}
+        {{quickViewBtn}}
+      {%- endif -%}
+      {{quickShopBtn}}
+    </div>
+  </div>
+  <div class="info">
+    <div class="info-inner flex flex-wrap align-items-start justify-content-between">
+      <div class="one-whole scheme color-scheme-1">{% render 'okendo-reviews-product-rating-summary', product: productCard %}</div>
+      <a href="{{ productCard.url }}" class="product-card-url no-highlight-hover">
+        <span class="title flex-1">{{ cardTitle }}</span>
+      </a>
+      <product-price class="price flex">
+        <span class="compare {% unless defaultVariant.compare_at_price > defaultVariant.price %}hide{% endunless %}">
+          <span class="visually-hidden">. Original price: </span>
+          {{defaultVariant.compare_at_price | money_without_trailing_zeros}}
+        </span>
+        <span class="final price-field">
+          <span class="visually-hidden">. Final price: </span>
+          {{defaultVariant.price | money_without_trailing_zeros}}
+        </span>
+      </product-price>
+    </div>
+    {%- if productCard.metafields.custom.excerpt != blank -%}
+      <div class="excerpt"> {{ productCard.metafields.custom.excerpt }}</div>
+    {%- endif -%}
+    <add-to-cart-form>
+      <div class="atc-options-wrapper">
+        <form action="{{ routes.cart_url }}/add" method="post" autocomplete="off">
+          
+          
+          <button type="button" class="close" aria-label="{{ 'product_card_atc.close_quick_add_caption' | t | escape }}">
+            {%- render 'icons', icon: 'chevron-down' -%}
+          </button>
+          <product-variants>
+            {%- unless productCard.has_only_default_variant -%}
+              {%- for option in productCard.options -%}
+                {%- if colorSwatchesOptions contains option -%}
+                  <product-swatch class="product-swatch color-swatches block" {% if settings.use_variant_images_as_swatches %} data-use-img="true"{% endif %} data-option="{{forloop.index}}" data-label="{{option}}"></product-swatch>
+                {%- elsif labelSwatchesOptions contains option -%}
+                  <product-swatch class="product-swatch block" data-option="{{forloop.index}}" data-label="{{option}}"></product-swatch>
+                {%- else -%}
+                  <product-dropdown data-option="{{forloop.index}}" data-label="{{option}}"></product-dropdown>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endunless -%}
+            <input class="single-option-selector" data-variant-id="true" type="hidden" name="id" value="{{defaultVariant.id}}" />
+
+          </product-variants>
+
+          {%- if showQuantity -%}
+          {%- render 'product_card_quantity', productCard: productCard, minValue: 1 -%}
+          {%- endif -%}
+
+          {%- comment -%}
+          REF: FEATURE SELLING PLANS
+          {%- endcomment -%}
+          {%- if selected_selling_plan_group.size > 0 and settings.subscriptions_enabled -%}
+            <product-selling-plan>
+              {%- if settings.subscriptions_default_option == 'onetime' and product.requires_selling_plan != true -%}
+                {%- assign defaultPlan = productCard.selected_selling_plan.id -%}
+              {%- else -%}
+                {%- assign defaultPlan = productCard.selected_or_first_available_selling_plan_allocation.selling_plan.id -%}
+              {%- endif -%}
+              <input type="hidden" name="selling_plan" value="{{ defaultPlan | default: '' }}">
+              <input type="hidden" name="selling_plan_frequency">
+              <label class="small-label option-name {% if settings.subscriptions_options_title == blank%}visually-hidden{% endif %}">{{settings.subscriptions_options_title | default: 'Purchase options'}}</label>
+              <div data-groups></div>
+            </product-selling-plan>
+          {%- endif -%}
+
+          <product-buttons>
+            <button type="submit" class="btn smaller add" style="display: none">
+              <span class="flex flex-wrap align-items-center justify-content-center">
+                {{ 'product_card_atc.add_to_cart_button' | t }}<span class="bar"></span>
+                <product-price class="flex">
+                  <span class="compare {% unless defaultVariant.compare_at_price > defaultVariant.price %}hide{% endunless %}">
+                    {{defaultVariant.compare_at_price | money}}
+                  </span>
+                  <span class="final price-field">{{defaultVariant.price | money}}</span>
+                </product-price>
+              </span>
+            </button>
+            <div class="sold-out-message" style="display: none">
+              <div class="btn smaller disabled">{{ 'product_card_atc.sold_out_message' | t }}</div>
+            </div>
+            <div class="btn smaller disabled selection-required" style="display: none">&nbsp;</div>
+          </product-buttons>
+
+          <script type="application/json" data-product-json="">
+            {"options": {{ productCard.options | json }}, "variants": [{{ visibleVariants | remove_first: ',' }}]{% if selected_selling_plan_group.size > 0 %}, "sellingPlanGroups": {{ selected_selling_plan_group | json }}, "requiresSellingPlan": {{ productCard.requires_selling_plan | json }}{% endif %} }
+          </script>
+        </form>
+      </div>
+    </add-to-cart-form>
+    <div class="description hide">
+      {{productCard.description | replace: '</h1>', ':||' | replace: '</h2>', ':||' | replace: '</h3>', ':||' | replace: '<p></p>', '' | replace: '</p>', '||' | replace: '<li>', '• ' | replace: '</li>', '||' | strip_html | truncatewords: 50 | replace: '||', '<br/>' }}
+    </div>
+  </div>
+</product-card-atc>
+{%- else -%}
+<product-card class="product-card common-card trigger-floating-buttons text-left {% if settings.product_card_border %}scheme-border-box{% endif %} {% if settings.product_card_image_full_width %}image-full-width{% endif %} {% if cardsColorScheme != blank %}scheme color-{{cardsColorScheme}}{% endif %} same-scheme-{%- if cardsColorScheme == contentColorScheme -%}true{%- else -%}false{%- endif -%}">
+  <div class="image-container ease-animation">
+    {%- render 'product_card_img', productCard: productCard, productImage: productCard.featured_image, imgMode: imgMode -%}
+    <div class="product-badges">
+      {{ badges }}
+    </div>
+    {%- if quickView -%}
+      <div class="floating-buttons flex flex-wrap {% if settings.product_card_cta_style == 'bubbles' %}direction-column{% endif %}">
+        {{quickViewBtn}}
+      </div>
+    {%- endif -%}
+  </div>
+  <div class="info">
+    {% render 'okendo-reviews-product-rating-summary', product: productCard %}
+
+    <div class="info-inner flex align-items-start justify-content-between flex-wrap">      
+      <a href="{{ productCard.url }}" class="product-card-url no-highlight-hover">
+        <span class="title flex-1">{{ cardTitle }}</span>
+      </a>
+      <div class="price flex">
+        {%- if productCard.price_min != productCard.price_max -%}<div class="from">From</div>{%- endif -%}
+        <span class="compare {% unless productCard.compare_at_price_min > productCard.price_min %}hide{% endunless %}">
+          <span class="visually-hidden">. Original price: </span>
+          {{ productCard.compare_at_price | money | remove: '.00' }}
+        </span>
+        <span class="final">
+          <span class="visually-hidden">. Final price: </span>
+          {{ productCard.price_min | money | remove: '.00' }}
+        </span>
+      </div>
+    </div>
+    {%- if productCard.metafields.custom.excerpt != blank -%}
+      <div class="excerpt"> {{ productCard.metafields.custom.excerpt }}</div>
+    {%- endif -%}
+    {%- if colorSwatches -%}
+      {%- render 'product_card_swatches', productCard: productCard -%}
+    {%- endif -%}
+    <div class="description hide">
+      {{productCard.description | replace: '</h1>', ':||' | replace: '</h2>', ':||' | replace: '</h3>', ':||' | replace: '<p></p>', '' | replace: '</p>', '||' | replace: '<li>', '• ' | replace: '</li>', '||' | strip_html | truncatewords: 60 | replace: '||', '<br/>' }}
+    </div>
+  </div>
+</product-card>
+{%- endif -%}

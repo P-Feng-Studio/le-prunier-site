@@ -1,0 +1,49 @@
+{%- if settings.social_instagram != '' or settings.social_facebook != '' or settings.social_twitter != '' or settings.social_pinterest != '' or settings.social_tiktok != '' or settings.social_snapchat != '' or settings.social_linkedin != '' or settings.social_vimeo != '' or settings.social_youtube != '' -%}
+  <div class="social-links flex flex-wrap">
+    {%- if settings.social_instagram != '' -%}
+      <a target="_blank" href="{{ settings.social_instagram }}" aria-label="Follow us on Instagram" title="Opens new window" rel="noopener">
+        {% render 'icons', icon: 'instagram' %}
+      </a>
+    {%- endif -%}
+    {%- if settings.social_facebook != '' -%}
+      <a target="_blank" href="{{ settings.social_facebook }}" aria-label="Follow us on Facebook" title="Opens new window" rel="noopener">
+        {% render 'icons', icon: 'facebook' %}
+      </a>
+    {%- endif -%}
+    {%- if settings.social_twitter != '' -%}
+      <a target="_blank" href="{{ settings.social_twitter }}" aria-label="Follow us on Twitter" title="Opens new window" rel="noopener">
+        {% render 'icons', icon: 'twitter' %}
+      </a>
+    {%- endif -%}
+    {%- if settings.social_pinterest != '' -%}
+      <a target="_blank" href="{{ settings.social_pinterest }}" aria-label="Follow us on Pinterest" title="Opens new window" rel="noopener">
+        {% render 'icons', icon: 'pinterest' %}
+      </a>
+    {%- endif -%}
+    {%- if settings.social_tiktok != '' -%}
+      <a target="_blank" href="{{ settings.social_tiktok }}" aria-label="Follow us on Ticktok" title="Opens new window" rel="noopener">
+        {% render 'icons', icon: 'tiktok' %}
+      </a>
+    {%- endif -%}
+    {%- if settings.social_snapchat != '' -%}
+      <a target="_blank" href="{{ settings.social_snapchat }}" aria-label="Follow us on Snapchat" title="Opens new window" rel="noopener">
+        {% render 'icons', icon: 'snapchat' %}
+      </a>
+    {%- endif -%}
+    {%- if settings.social_linkedin != '' -%}
+      <a target="_blank" href="{{ settings.social_linkedin }}" aria-label="Follow us on Linkedin" title="Opens new window" rel="noopener">
+        {% render 'icons', icon: 'linkedin' %}
+      </a>
+    {%- endif -%}
+    {%- if settings.social_vimeo != '' -%}
+      <a target="_blank" href="{{ settings.social_vimeo }}" aria-label="Follow us on Vimeo" title="Opens new window" rel="noopener">
+        {% render 'icons', icon: 'vimeo' %}
+      </a>
+    {%- endif -%}
+    {%- if settings.social_youtube != '' -%}
+      <a target="_blank" href="{{ settings.social_youtube }}" aria-label="Follow us on Youtube" title="Opens new window" rel="noopener">
+        {% render 'icons', icon: 'youtube' %}
+      </a>
+    {%- endif -%}
+  </div>
+{%- endif -%}

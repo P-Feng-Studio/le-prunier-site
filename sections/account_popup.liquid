@@ -1,0 +1,134 @@
+<div id="account-popup" data-allow-ajax="{{ section.settings.enable_account_ajax_post }}" class="slide-in-modal ease-animation {% unless request.design_mode %}open{% endunless %}">
+  <style>
+  #account-popup #customer-login .title, #account-popup #customer-register .title {display: none;}
+  #account-popup #customer-recover-password .title {font-size: 1.5em;}
+  #account-popup .btn {width: 100%;}
+  #account-popup form > * {margin-bottom: 1.8rem;}
+  #account-popup .note.side {margin-left: 1em;}
+  #account-popup .util-tab {justify-content: center;}
+  #account-popup [role="tablist"] {padding: var(--slide-in-modal-padding);}
+  #account-popup .tab-content {padding: var(--slide-in-modal-padding); padding-top: 0;}
+  #account-popup .error-msg:empty {display: none;}
+  #account-popup .error-msg {margin-bottom: 0.5em;}
+  #account-popup .error-msg ul {margin: 0;}
+  #account-popup .customer-portal-menu {width: 100%; padding: var(--slide-in-modal-padding)}
+  #account-popup .customer-portal-menu .links a {display: table; padding: 0.5em 0;}
+  #account-popup .customer-portal-menu .btn {margin-top: 1.5em;}
+  #account-popup .help-link svg {margin-right: 0.5em; margin-top: 0.3em;}
+  #account-popup .help-link {margin: 2rem 0 .5em;}
+  </style>
+  <div class="content flex direction-column">
+    <div class="head scheme color-{{settings.modals_heading_color_scheme}} {% if settings.modals_heading_border %}scheme-border-bottom{% endif %}">
+      <div class="title heading-font">{{ 'account.popup.title' | t }}</div>
+      <button class="close" aria-label="{{ 'general.close_caption' | t | escape}}">
+        {% render 'icons', icon: 'close' %}
+      </button>
+    </div>
+    <div class="wrap scheme color-{{settings.modals_main_color_scheme}} flex-1">
+      {%- if request.design_mode and settings.enable_account_popup == 'disabled'-%}
+        <div class="error-msg container block"><br><strong>Preview only</strong><br>The account popup is disabled in Theme Settings -&gt; Customer Portal &amp; Login</div>
+      {%- endif -%}
+
+      {%- if customer -%}
+        {%- if request.design_mode and settings.enable_account_popup == 'login'-%}
+          <div class="error-msg container block"><br><strong>Preview only</strong><br>The account menu popup isn't enabled in Theme Settings -&gt; Customer Portal &amp; Login</div>
+        {%- endif -%}
+        <div class="account">
+          {%- capture menuContent -%}
+          {%- render 'customer_portal_menu', template: template -%}
+          {%- endcapture -%}
+          {{ menuContent | replace: 'scheme', '_noscheme'}}
+        </div>
+      {%- else -%}
+        <div class="customer-form-page text-center">
+          <div>
+            <util-tabs>
+              <div class="flex justify-content-center" role="tablist" aria-label="{{section.settings.title}}">
+                <button class="util-tab {{section.settings.tab_style}}" role="tab" aria-selected="true" id="btn-account-login" aria-controls="content-account-login">{{ 'account.login.title' | t }}</button>
+                <button class="util-tab {{section.settings.tab_style}}" role="tab" aria-selected="true" id="btn-account-register" aria-controls="content-account-register">{{ 'account.register.title' | t }}</button>
+              </div>
+              <div tabindex="0" role="tabpanel" id="content-account-login" aria-labelledby="btn-account-login">
+                <div class="tab-content scrollable login">
+                  {%- render 'form_login', section: section -%}
+                </div>
+              </div>
+              <div tabindex="0" role="tabpanel" id="content-account-register" aria-labelledby="btn-account-register" hidden="hidden">
+                <div class="tab-content scrollable register">
+                  {%- render 'form_register', section: section -%}
+                </div>
+              </div>
+            </util-tabs>
+          </div>
+          <script src="{{ 'util_tabs.js' | asset_url }}" defer="defer"></script>
+          {%- render 'customer_forms_js_inc' -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+<script src="{{ 'account_popup.js' | asset_url }}" defer="defer"></script>
+{% if request.design_mode %}
+<script type="module">
+  var section = document.getElementById('shopify-section-{{section.id}}');
+  var popup = document.getElementById('account-popup');
+  popup.hide();
+  section.addEventListener('shopify:section:select', (e)=>{
+    popup.show();
+  });
+  section.addEventListener('shopify:section:deselect', (e)=>{
+    popup.hide();
+  });
+</script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Account Popup",
+  "class": "type_Account_Popup",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_account_ajax_post",
+      "label": "Enable ajax post?",
+      "info": "CRITICAL: Do not use if the store has captcha enabled for login, register and password recovery forms.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "login_redirect_url",
+      "label": "Login redirect url",
+      "default": "/account",
+      "info": "Leave empty to reload on current page."
+    },
+    {
+      "type": "text",
+      "id": "register_redirect_url",
+      "label": "Register redirect url",
+      "default": "/account",
+      "info": "Leave empty to reload on current page. Only works with AJAX post."
+    },
+    {
+      "type": "select",
+      "id": "tab_style",
+      "label": "Tabs style",
+      "options": [
+        {"value": "v1","label": "Pills"},
+        {"value": "v2","label": "Line"}
+      ],
+      "default": "v1"
+    },
+    {
+      "type": "text",
+      "id": "manage_subscription_url",
+      "label": "Manage Subscription URL",
+      "default": "/apps/retextion/"
+    },
+    {
+      "type": "text",
+      "id": "manage_subscription_text",
+      "label": "Manage Subscription Text",
+      "default": "Manage Subscription"
+    }
+  ]
+}
+{% endschema %}

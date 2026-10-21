@@ -1,0 +1,237 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "article_hero": {
+      "type": "article_hero",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "title": "[Article Title]",
+            "title_size": 2
+          }
+        },
+        "richtext_xFQ36r": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>[Article Excerpt]</p>",
+            "text_style": "normal",
+            "text_size": 3
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_title": "SHARE"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "richtext_xFQ36r",
+        "share"
+      ],
+      "settings": {
+        "show_image": true,
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "image_position": "row-reverse",
+        "image_position_mobile": "normal",
+        "image_width": 50,
+        "image_height": "large",
+        "image_height_mobile": "large",
+        "image_border_radius": 0,
+        "image_padding": false,
+        "text_width": 50,
+        "text_position": "start",
+        "text_align": "left",
+        "text_width_mobile": 30,
+        "text_position_mobile": "center",
+        "text_align_mobile": "left",
+        "text_border_radius": 0,
+        "background_image_desktop": false,
+        "background_image_mobile": false,
+        "text_color": "#ffffff",
+        "tint_type": "box",
+        "tint_color": "#000000",
+        "tint_opacity": 20,
+        "tint_border_radius": 0,
+        "content_vertical_alignment": "center",
+        "full_width": true,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "article_main": {
+      "type": "article_main",
+      "settings": {
+        "show_excerpt": false,
+        "comments_color_scheme": "",
+        "comments_border_radius": 0,
+        "comments_border": false
+      }
+    },
+    "blog_sidebar": {
+      "type": "blog_sidebar",
+      "blocks": {
+        "search": {
+          "type": "search",
+          "settings": {
+            "title": ""
+          }
+        },
+        "featured_posts": {
+          "type": "featured_posts",
+          "settings": {
+            "title": "Featured Posts",
+            "article1": "",
+            "article2": "",
+            "article3": "",
+            "article4": "",
+            "article5": "",
+            "article6": ""
+          }
+        },
+        "recent_posts": {
+          "type": "recent_posts",
+          "settings": {
+            "title": "Recent Posts"
+          }
+        },
+        "categories": {
+          "type": "categories",
+          "settings": {
+            "title": "Categories"
+          }
+        }
+      },
+      "block_order": [
+        "search",
+        "featured_posts",
+        "recent_posts",
+        "categories"
+      ],
+      "custom_css": [
+        ".field {border: 0;}"
+      ],
+      "settings": {
+        "width": 23,
+        "color_scheme": "scheme-4c1bceca-bb26-4cba-b41b-b148a7642107",
+        "border_radius": 0,
+        "border": false,
+        "articles_border_radius": 0
+      }
+    },
+    "recommended_products_6aQwpY": {
+      "type": "recommended_products",
+      "custom_css": [
+        ".richtext-wrap .title {font-family: var(--heading-font); font-weight: 500; text-transform: uppercase;}"
+      ],
+      "settings": {
+        "custom_products": "{{ article.metafields.custom.featured_product.value }}",
+        "recommendation_intent": "related",
+        "eyebrow": "",
+        "title": "Shop Product",
+        "is_h1": false,
+        "title_size": 5,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "items_per_view_desktop": 4,
+        "items_per_view_tablet": 2.4,
+        "items_per_view_mobile": 2,
+        "show_dots": true,
+        "show_arrows": true,
+        "arrows_position": "top",
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "carousel",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "",
+        "cards_color_scheme": "",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    },
+    "related_articles": {
+      "type": "related_articles",
+      "custom_css": [
+        ".article-card {padding: 0;}"
+      ],
+      "settings": {
+        "blog_url": "",
+        "related_tags_allowed": "",
+        "custom_tags_filter": "",
+        "pull_articles_tagged_by_handle": false,
+        "eyebrow": "",
+        "title": "Related Articles",
+        "is_h1": false,
+        "title_size": 2,
+        "text": "",
+        "text_size": 3,
+        "button": "",
+        "link": "",
+        "button_style": "btn",
+        "button_position": "top",
+        "items_per_view_desktop": 4,
+        "items_per_view_tablet": 2.4,
+        "items_per_view_mobile": 1.4,
+        "show_dots": true,
+        "show_arrows": true,
+        "arrows_position": "top",
+        "carousel_width": "container",
+        "carousel_width_mobile": "full",
+        "carousel_autoplay": 0,
+        "carousel_automove": 0,
+        "full_width": true,
+        "head_position": "top",
+        "head_width": 20,
+        "layout": "carousel",
+        "grid_collapsible": "none",
+        "items_spacing_desktop": 100,
+        "items_spacing_mobile": 100,
+        "text_align": "left",
+        "section_color_scheme": "",
+        "content_color_scheme": "scheme-1",
+        "cards_color_scheme": "scheme-cd7b7d83-0344-415e-a0a4-2b87e2fda4d9",
+        "border_radius": 0,
+        "text_padding": 100,
+        "text_padding_mobile": 100,
+        "section_padding_top": 0,
+        "section_padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "article_hero",
+    "article_main",
+    "blog_sidebar",
+    "recommended_products_6aQwpY",
+    "related_articles"
+  ]
+}

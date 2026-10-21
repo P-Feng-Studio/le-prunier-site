@@ -1,0 +1,107 @@
+{%- comment -%}REF: PROMOTIONS LOOP{%- endcomment -%}
+<script src="{{ 'component_carousel.js' | asset_url }}" defer="defer"></script>
+{%- for i in (1..10) -%}
+  {%- assign promoKey = 'promo_name_' | append: i -%}
+  {%- if settings[promoKey] != blank -%}
+    {%- assign samplesCollectionKey = 'promo_action_samples_collection_' | append: i -%}
+    {%- if settings[samplesCollectionKey] != blank -%}
+      {%- liquid
+        assign promoVariantsIdsKey = 'promo_action_variants_id_' | append: i
+        assign maxSamplesKey = 'promo_action_max_samples_' | append: i
+        assign variantsIdsSearchData = ',' | append: settings[promoVariantsIdsKey] | append: ',' | replace: ' ', '' | replace: ',', ':,'
+      -%}
+
+      {% comment %}Optional: HIDE FREE SAMPLES FROM THE CART {% endcomment %}
+      {% comment %}
+      <script type="module">
+        document.querySelectorAll('.cart-items .item[data-promo="{{settings[promoKey]}}"]').forEach(item=>item.classList.add('hidden'));
+      </script>
+      {% endcomment %}
+
+      {%- capture sampleItems %}
+        {%- for currentProduct in settings[samplesCollectionKey].products -%}
+          {%- liquid
+            if currentProduct.available == false
+              continue
+            endif
+            assign variantIds = '' | split: ','
+            assign variantTitles = '' | split: ','
+            for currentVariant in currentProduct.variants
+              assign variantIdSearch = '_' | append: currentVariant.id | append: ':'
+              if variantsIdsSearchData contains variantIdSearch and currentVariant.available
+                assign arrId = currentVariant.id | split: ','
+                assign arrTitle = currentVariant.title | split: '|notexistingkey||'
+                assign variantIds = variantIds | concat: arrId
+                assign variantTitles = variantTitles | concat: arrTitle
+              endif
+            endfor
+            if variantIds.size == 0
+              continue
+            endif
+          -%}
+
+          <div class="keen-slider-slide"> 
+            <free-sample-card class="product-card common-card item-sample" data-edit="none" data-product-id="{{currentProduct.id}}" data-promo="{{settings[promoKey]}}">
+              <div class="img-wrap">
+                <img alt="" class="img lazyload" data-sizes="auto" src="{% render 'image_placeholder', image: currentProduct.images[0] %}" data-srcset="{% render 'lazy_src', image: currentProduct.images[0] %}" width="{{ currentProduct.images[0].logo.width }}" height="{{ currentProduct.images[0].height }}" />
+              </div>
+              <div class="info">
+                <div class="title">{{currentProduct.title}}</div>
+              </div>
+              <div class="actions-wrapper add-form">
+                {%- if variantIds.size == 1 -%}
+                  <input type="hidden" name="id" value="{{variantIds.first}}" />
+                {%- else -%}
+                  <select name="id">
+                  {%- for currentVariantId in variantIds -%}
+                    {%- assign variantIdSearch = '_' | append: currentVariantId | append: ':' -%}
+                    <option value="{{ currentVariantId }}">{{ variantTitles[forloop.index0] }}</option>
+                  {%- endfor -%}
+                </select>
+                {%- endif -%}
+
+                <button type="button" class="link remove-sample">{{ 'cart.promo_samples_selector.remove_button' | t }}</button>
+
+                <div class="add-form-quantity">
+                  <input type="hidden" name="properties[_locked]" value="true" />
+                  <input type="hidden" name="properties[_promo]" value="{{settings[promoKey]}}" />
+                  
+                  {%- if settings.promo_property_name != blank -%}
+                  <input type="hidden" name="properties[{{settings.promo_property_name}}]" value="{{settings[promoKey]}}" />
+                  {%- endif -%}
+
+                  <button type="button" class="btn add">{{ 'cart.promo_samples_selector.add_button' | t }}</button>
+                </div>
+                <quantity-input class="quantity-box field no-label">
+                  <button class="quantity-button minus" type="button" aria-hidden="true" tabindex="-1">
+                    {% render 'icons', icon:'minus' %}
+                  </button>
+                  <input class="quantity-input"
+                    type="number"
+                    value="0"
+                    min="0"
+                    aria-label="{{ 'general.product_quantity.quantity_of_product_caption' | t: product_title: currentProduct.title | escape }}"
+                    readonly="readonly"
+                  >
+                  <button class="quantity-button plus" type="button" aria-hidden="true" tabindex="-1">
+                    {% render 'icons', icon:'plus' %}
+                  </button>
+                </quantity-input>
+              </div>
+            </free-sample-card>
+          </div>
+        {%- endfor -%}
+      {%- endcapture -%}
+
+      <section class="free-samples-selector products-slider scheme {% if section.settings.extras_color_scheme != blank %}{{section.settings.extras_color_scheme}} {% if section.settings.extras_border %}scheme-border-box{% endif %}{% else %}{{settings.modals_extras_color_scheme}} {% if settings.modals_extras_border %}scheme-border-box{% endif %}{% endif %}" data-promo="{{settings[promoKey]}}" style="display: none;" data-max-items="{{settings[maxSamplesKey]}}">
+        {%- capture headContentHtml -%}
+          <h2 class="section-title single">{{ 'cart.promo_samples_selector.title_allowed_single' | t | replace: '[allowed]', '<span class="allowed"></span>' | replace: '[selected]', '<span class="selected"></span>' }}</h2>
+          <h2 class="section-title multiple">{{ 'cart.promo_samples_selector.title_allowed_multiple' | t | replace: '[allowed]', '<span class="allowed"></span>' | replace: '[selected]', '<span class="selected"></span>' }}</h2>
+          <div class="section-text single">{{ 'cart.promo_samples_selector.text_allowed_single' | t | replace: '[allowed]', '<span class="allowed"></span>' | replace: '[selected]', '<span class="selected"></span>' }}</div>
+          <div class="section-text multiple">{{ 'cart.promo_samples_selector.text_allowed_multiple' | t | replace: '[allowed]', '<span class="allowed"></span>' | replace: '[selected]', '<span class="selected"></span>' }}</div>
+        {%- endcapture -%}
+        {%- render 'products_slider_content', headContentHtml: headContentHtml, itemsHtml: sampleItems, initOndemand: true, itemsDesktop: itemsDesktop, itemsTablet: itemsTablet, itemsMobile: itemsMobile -%}
+      </section>
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
