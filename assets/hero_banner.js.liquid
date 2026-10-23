@@ -18,8 +18,8 @@ if(!customElements.get('hero-banner')) {
       }
 
       setTimeout(()=>{ //The timeout is for the customizer
-        this.initVideos();
         this.initCarousel();
+        this.initVideos();
       }, 1);
 
       this.bindCustomizerEvents();
@@ -45,6 +45,8 @@ if(!customElements.get('hero-banner')) {
           });
         });
         window.addEventListener('mediaChange', ()=>{this.updateVideos()});
+        document.addEventListener('visibilitychange', ()=>{this.updateVideos()});
+        window.addEventListener('pageshow', ()=>{this.updateVideos()});
         
         const observer = new IntersectionObserver((entries)=>{
           this.isInViewPort = entries.pop().isIntersecting; 
@@ -56,23 +58,27 @@ if(!customElements.get('hero-banner')) {
 
     updateVideos() {
       var currentSlide = this.getCurrentSlide();
-      if(this.isInViewPort) {
+      if (!currentSlide) return;
+
+      const activeVideos = new Set();
+      if(this.isInViewPort && !document.hidden) {
         this.loadVideos(currentSlide);
-        this.slidesWrapper.querySelectorAll(".video-element").forEach((video)=>{
-          this.pauseVideo(video);
-        });
         currentSlide.querySelectorAll('.video-element').forEach((video)=>{
           const videoWrap = video.closest('.media-wrap');
           const autoplay = $s.media.isMediumDown ? videoWrap.dataset.autoplayMobile : videoWrap.dataset.autoplayDesktop;
-          if($s.isVisible(video) && (autoplay !== 'false' || videoWrap.userPlayed)) {
-            this.playVideo(video);
+          if($s.isVisible(video) && !videoWrap.userPaused && (autoplay !== 'false' || videoWrap.userPlayed)) {
+            activeVideos.add(video);
           }
         });
-      } else {
-        this.slidesWrapper.querySelectorAll('.video-element').forEach((video)=>{
-          this.pauseVideo(video);
-        });
       }
+
+      // Stop outgoing/hidden videos before starting the active slide.
+      this.slidesWrapper.querySelectorAll('.video-element').forEach((video)=>{
+        if (!activeVideos.has(video)) {
+          this.pauseVideo(video);
+        }
+      });
+      activeVideos.forEach((video)=>{this.playVideo(video, true)});
     }
 
     hasVideos() {
@@ -99,11 +105,13 @@ if(!customElements.get('hero-banner')) {
               videoWrap.querySelector('.play').focus();
             }
           });
-          video.querySelectorAll('source[data-src]').forEach((source)=>{
+          const deferredSources = video.querySelectorAll('source[data-src]');
+          deferredSources.forEach((source)=>{
             source.setAttribute('src', source.dataset.src);
           });
           video.dataset.initialized = true;
-          video.load();
+          // Existing src attributes already start loading. Reload only deferred sources.
+          if (deferredSources.length) video.load();
         }
       });
       /*
@@ -152,22 +160,42 @@ if(!customElements.get('hero-banner')) {
       
     }
 
-    playVideo(video) {
+    playVideo(video, automatic = false) {
       if(video) {
         let videoWrap = video.closest('.media-wrap');
         if (videoWrap.userPaused) {
           return;
         }
+        if (automatic && video.autoplayBlocked) return;
+        if (!automatic) video.autoplayBlocked = false;
+        if (video.playPending || (video.tagName == 'VIDEO' && !video.paused && !video.ended)) return;
+
+        video.playPending = true;
         const request = video.playbackRequest = (video.playbackRequest || 0) + 1;
+        const onFailure = (error)=>{
+          if (video.playbackRequest !== request) return;
+          video.playPending = false;
+          video.playbackIntent = 'pause';
+          video.autoplayBlocked = automatic && error.name == 'NotAllowedError';
+          if (error.name != 'NotAllowedError' && error.name != 'AbortError') console.warn(error);
+        };
+        video.playbackIntent = 'play';
         var doAction = ()=> {
           if (video.playbackRequest !== request) return;
           try {
-            if (video.player) {
+            if (video.tagName == 'VIDEO') {
+              // Catch asynchronous autoplay rejection without changing manual click handling.
+              const playback = video.play();
+              Promise.resolve(playback).then(()=>{
+                if (video.playbackRequest === request) video.playPending = false;
+              }).catch(onFailure);
+            } else if (video.player) {
               video.player.playVideo();
             } else {
               $s.playMedia(videoWrap.querySelector('.video-element'));
             }
             if (video.tagName!='VIDEO') {
+              video.playPending = false;
               videoWrap.querySelector('.play').setAttribute('style', 'display: none !important');
               videoWrap.querySelector('.pause').setAttribute('style', 'display: flex !important');
               if (this.needButtonFocus) {
@@ -175,13 +203,13 @@ if(!customElements.get('hero-banner')) {
                 videoWrap.querySelector('.pause').focus();
               }
             }
-          } catch (e) {console.warn(e)}
+          } catch (e) {onFailure(e)}
         }
         
         if (video.whenready) {
           video.whenready.then(()=>{
             doAction();
-          });
+          }).catch(onFailure);
         } else {
           doAction();
         }
@@ -192,6 +220,9 @@ if(!customElements.get('hero-banner')) {
     pauseVideo(video) {
       if(video) {
         let videoWrap = video.closest('.media-wrap');
+        if (video.playbackIntent == 'pause' && !video.playPending && (video.tagName != 'VIDEO' || video.paused)) return;
+        video.playbackIntent = 'pause';
+        video.playPending = false;
         const request = video.playbackRequest = (video.playbackRequest || 0) + 1;
         var doAction = ()=> {
           if (video.playbackRequest !== request) return;
