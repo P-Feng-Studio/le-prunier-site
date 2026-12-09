@@ -10,6 +10,7 @@
     - quickAddStyle: {String} Default: "expand"
       -- "normal" The form is always visible
       -- "expand" The form is hidden and shows up when the user clicks the quickAdd button. 
+    - badge_entries: {Array} Optional shared product_badge metaobject entries
     - showQuantity: {Boolean} Only when QuickAdd is enabled. Default: false
 
     Usage:
@@ -62,8 +63,12 @@
     <span class="tooltip {% unless settings.product_card_cta_style == 'buttons' %}ease-animation badge medium-down--visually-hidden{% endunless %}">{{ 'product_card_atc.quick_shop_button' | t }}</span>
   </button>
 {%- endcapture -%}
-{%- capture badges -%}
+{%- capture legacy_badges -%}
   {%- render 'product_badges', product: productCard, defaultVariant: defaultVariant, saleRound: settings.sale_round -%}
+{%- endcapture -%}
+
+{%- capture badges -%}
+  {%- render 'product_metaobject_badges', product: productCard, badge_entries: badge_entries, legacy_badges: legacy_badges -%}
 {%- endcapture -%}
 
 {%- if quickAdd -%}
@@ -80,9 +85,7 @@
   <div class="image-container ease-animation">
     {%- render 'product_card_img', productCard: productCard, imgMode: imgMode -%}
     
-    <div class="product-badges">
-      {{ badges }}
-    </div>
+    {{ badges }}
     
     <div class="floating-buttons {{settings.product_card_cta_style}} flex flex-wrap {% if settings.product_card_cta_style == 'bubbles' %}direction-column{% endif %}">
       {%- if quickView -%}
@@ -189,9 +192,7 @@
 <product-card class="product-card common-card trigger-floating-buttons text-left {% if settings.product_card_border %}scheme-border-box{% endif %} {% if settings.product_card_image_full_width %}image-full-width{% endif %} {% if cardsColorScheme != blank %}scheme color-{{cardsColorScheme}}{% endif %} same-scheme-{%- if cardsColorScheme == contentColorScheme -%}true{%- else -%}false{%- endif -%}">
   <div class="image-container ease-animation">
     {%- render 'product_card_img', productCard: productCard, productImage: productCard.featured_image, imgMode: imgMode -%}
-    <div class="product-badges">
-      {{ badges }}
-    </div>
+    {{ badges }}
     {%- if quickView -%}
       <div class="floating-buttons flex flex-wrap {% if settings.product_card_cta_style == 'bubbles' %}direction-column{% endif %}">
         {{quickViewBtn}}

@@ -1,3 +1,4 @@
+{%- assign badge_entries = shop.metaobjects.product_badge.values -%}
 <style>
   .collection-grid {
     --items-per-row: {{section.settings.items_per_row}};
@@ -101,7 +102,7 @@
                 {%- for product in collection.products -%}
                   {%- assign orderIndex = orderIndex | plus: 1 -%}
                   <div class="grid-item product-item" style="order: {{orderIndex}}" data-page="{{paginate.current_page}}">
-                    {%- render 'product_card_atc', productCard: product, defaultVariant: product.first_available_variant -%}
+                    {%- render 'product_card_atc', badge_entries: badge_entries, productCard: product, defaultVariant: product.first_available_variant -%}
                   </div>
                 {%- endfor -%}
                 <page-results-end></page-results-end>

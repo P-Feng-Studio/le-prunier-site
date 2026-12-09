@@ -1,0 +1,84 @@
+PRODUCT BADGES — SHOPIFY SETUP
+
+Theme code is implemented on the Staging branch. This does not create the
+Shopify metaobject definition or entries, or publish the theme.
+
+In Shopify Admin > Settings > Custom data > Metaobjects, add this definition:
+  Name: Product badge
+  Type: product_badge (must match exactly)
+  Display name field: Internal label
+  Storefront access: enabled
+
+Fields (keys must match exactly):
+  Internal label     internal_label     Single-line text, required
+  Badge label        badge_label        Single-line text
+  Background color   background_color   Color
+  Image              image              File, images only
+  Width              width              Integer, minimum 1 (CSS pixels)
+  Position           position           Single-line text, choices: left, right
+  Tag                tag                Single-line text, required
+
+Set each entry's internal label as its admin display name. The internal label
+is not printed on the storefront. If entry publishing is enabled, entries must
+be Active. Metaobjects do not need their own webpage/template.
+
+Example entry:
+  Internal label: Best seller badge
+  Badge label: Best Seller
+  Background color: choose a brand color
+  Position: left
+  Tag: badge-best-seller
+
+Assign the exact tag badge-best-seller to any product that should display it.
+Use lowercase badge- prefixed tags; matches are case-sensitive and exact.
+Keep each entry's Tag unique. More than one matching entry renders more than
+one badge. The badge- prefix alone is not a valid badge tag.
+
+Image takes precedence over Badge label. Background color is only used for
+text badges; text automatically uses black or white for better contrast.
+If background is empty, text badges inherit the theme's badge color scheme.
+Width is only used for image badges; if omitted, the default width is 40px.
+Images keep their aspect ratio and are constrained to fit their stack. Set
+meaningful image alt text, or supply Badge label as the accessible fallback.
+Entries without an image and without a label are skipped.
+
+Background/width conditions are storefront behavior: the admin fields are not
+conditionally hidden. Left/right fields default to left when omitted/invalid.
+
+Keep the registry at 50 entries or fewer. Shopify's ordinary Liquid values
+loop exposes at most 50 entries. More entries require a separate strategy;
+do not add nested pagination inside the collection's product pagination.
+Entries render in the order Shopify supplies them; no priority field exists.
+
+PLACEMENTS
+  - Standard product cards, including collection/search results, featured and
+    recommended products, cart recommendations, and the AJAX card endpoint.
+  - Selected-product mega menu cards, including image overrides.
+  - First image in the PDP product.media list and its matching thumbnail.
+    A leading video is skipped. A product with no images has no PDP badge target.
+    Badges stay with this media ID, including when variant filtering hides it.
+    They do not follow the active slide or appear in the zoom/lightbox.
+  - Thumbnails only appear where enabled by the existing gallery settings.
+    Duplicate thumbnail badge content is hidden from screen readers.
+
+Existing standard card badges retain their rules and appear before the new
+left badges. Right badges stack separately. Native product-info badges are
+unchanged. No additional JavaScript or JSON registry is required: collection
+filters and pagination receive already-rendered badge HTML.
+
+STAGING CHECKS AFTER CREATING THE DEFINITION
+  1. Product without badge- tags: existing badges only, no new overlays.
+  2. Exact tag match: label/background; near matches must not render.
+  3. Image and label populated: image only; verify configured width and alt.
+  4. Multiple tags: left and right stacks; inspect mobile/desktop spacing.
+  5. Collection filters, sorting, load more/infinite scroll, back/forward.
+  6. Mega menu product mode and custom mode featured-product cards.
+  7. First PDP image and matching thumbnail across carousel/scrolling layouts;
+     click thumbnail, swipe, change variants, and open image zoom.
+  8. Shopify Markets/languages: translate Badge label and image alt text using
+     the store's translation workflow; keep machine tags unchanged.
+
+The shared renderer and its overlay styles are a candidate for the reference
+library after staging review. Generalize the metaobject type/key contract and
+retain the prefix gate, shared entries argument, accessible thumbnail behavior,
+and compatibility with descendant image CSS. The shared library was not edited.

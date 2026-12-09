@@ -1,3 +1,4 @@
+{%- assign badge_entries = shop.metaobjects.product_badge.values -%}
 {%- comment -%}Include mega_menu.css only once{%- endcomment -%}
 {%- for i in (1..5) -%}
   {%- assign menuId = 'mega_menu_' | append: i -%}
@@ -99,7 +100,7 @@
               {%- endif -%}
               {%- if block.settings[featuredProduct] != blank -%}
                 <div class="featured-product module inline-{{block.settings[featuredProductInline]}}">
-                  {%- render 'product_card_atc', productCard: block.settings[featuredProduct], quickView: false -%}
+                  {%- render 'product_card_atc', badge_entries: badge_entries, productCard: block.settings[featuredProduct], quickView: false -%}
                 </div>
               {%- endif -%}
             {%- endfor -%}

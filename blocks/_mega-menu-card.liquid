@@ -1,3 +1,4 @@
+{%- assign badge_entries = shop.metaobjects.product_badge.values -%}
 {%- liquid
   assign card = block.settings
   assign selected_product = card.product_target
@@ -27,6 +28,7 @@
               height="{{ selected_image.height }}"
               loading="lazy"
             >
+            {%- render 'product_metaobject_badges', product: selected_product, badge_entries: badge_entries -%}
           </a>
         {%- endif -%}
         <div class="lpm-mega-product-rating">
@@ -112,7 +114,7 @@
       {%- endif -%}
       {%- if card[featuredProduct] != blank -%}
         <div class="featured-product module inline-{{ card[featuredProductInline] }}">
-          {%- render 'product_card_atc', productCard: card[featuredProduct], quickView: false -%}
+          {%- render 'product_card_atc', badge_entries: badge_entries, productCard: card[featuredProduct], quickView: false -%}
         </div>
       {%- endif -%}
     {%- endfor -%}

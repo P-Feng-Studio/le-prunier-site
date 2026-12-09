@@ -17,6 +17,11 @@
 -%}
 
 {%- assign product = section.settings.featured_product | default: product | default: collections['all'].products.first -%}
+{%- assign badge_entries = shop.metaobjects.product_badge.values -%}
+{%- assign badge_media = product.media | where: 'media_type', 'image' | first -%}
+{%- capture gallery_badges -%}
+  {%- render 'product_metaobject_badges', product: product, badge_entries: badge_entries -%}
+{%- endcapture -%}
 {%- assign stickyPanel = section.settings.sticky_panel | default: '' -%}
 {%- if settings.product_card_type != 'quickadd' -%}
   {%- render 'product_main_js_inc' -%}
@@ -85,6 +90,7 @@
                     {%- when 'image' -%}
                       <div class="image-wrap media-wrap" data-media-id="{{media.id}}" {% if section.settings.desktop_gallery contains 'scrolling' and media.alt contains 'pdp-grid-width' %}style="flex-basis: {{media.alt | split: 'pdp-grid-width' | last | split: ';' | first | remove: ':' | strip}}"{% endif %}>
                         <img src="{% render 'image_placeholder', image: media %}" data-srcset="{% render 'lazy_src', image: media %}" data-sizes="auto" data-file="{{media | image_url}}" class="lazyload" itemprop="image" alt="{%- unless media.alt contains ':' or media.alt == product.title -%}{{media.alt}}{%- endunless -%}" width="{{ media.width }}" height="{{ media.height }}" />
+                        {%- if media.id == badge_media.id -%}{{ gallery_badges }}{%- endif -%}
                       </div>
                     {%- when 'video' -%}
                       <div class="video-wrap media-wrap" data-media-id="{{media.id}}">
@@ -136,6 +142,9 @@
                   <div class="items-wrapper">
                     {%- for media in product.media -%}
                       <div class="thumb-wrap" data-media-id="{{media.id}}">
+                        {%- if media.id == badge_media.id -%}
+                          <div aria-hidden="true">{{ gallery_badges }}</div>
+                        {%- endif -%}
                         {%- if media.media_type == 'video' -%}
                           <img src="{% render 'image_placeholder', image: media.preview_image %}" data-srcset="{% render 'lazy_src', image: media.preview_image %}" data-sizes="auto" class="lazyload img" itemprop="image" alt="{%- unless media.alt contains ':' or media.alt == product.title -%}{{media.alt}}{%- endunless -%}" width="{{ media.preview_image.width }}" height="{{ media.preview_image.height }}" />
                         {%- else -%}

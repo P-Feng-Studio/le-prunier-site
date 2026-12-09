@@ -1,0 +1,84 @@
+{%- comment -%}
+  Tag-driven overlays from the product_badge metaobject definition.
+  Accepts product, badge_entries (optional), and legacy_badges (optional HTML).
+  The fallback lookup and matching loop run only after the badge- prefix check.
+  Keep the registry within Shopify's ordinary 50-entry Liquid loop limit.
+{%- endcomment -%}
+{%- liquid
+  assign left_badges = legacy_badges | default: ''
+  assign right_badges = ''
+  assign has_badge_tag = false
+  for tag in product.tags
+    assign tag_prefix = tag | slice: 0, 6
+    if tag_prefix == 'badge-'
+      assign has_badge_tag = true
+      break
+    endif
+  endfor
+-%}
+
+{%- if has_badge_tag -%}
+  {%- liquid
+    if badge_entries == nil
+      assign badge_entries = shop.metaobjects.product_badge.values
+    endif
+  -%}
+  {%- for entry in badge_entries -%}
+    {%- liquid
+      assign badge_tag = entry.tag.value | strip
+      assign tag_prefix = badge_tag | slice: 0, 6
+      assign badge_label = entry.badge_label.value
+      assign badge_image = entry.image.value
+      if tag_prefix != 'badge-' or badge_tag == 'badge-'
+        continue
+      endif
+      unless product.tags contains badge_tag
+        continue
+      endunless
+      if badge_image == blank and badge_label == blank
+        continue
+      endif
+      assign position = entry.position.value | default: 'left'
+    -%}
+    {%- capture badge_html -%}
+      {%- if badge_image != blank -%}
+        {%- liquid
+          assign badge_width = entry.width.value | default: 40 | at_least: 1
+          assign source_width = badge_width | times: 2 | at_most: badge_image.width
+          assign badge_alt = badge_image.alt | default: badge_label
+        -%}
+        <span class="lpm-meta-badge lpm-meta-badge--image" style="--badge-image-width: {{ badge_width }}px;">
+          {{- badge_image | image_url: width: source_width | image_tag: class: 'lpm-meta-badge__image', alt: badge_alt, loading: 'lazy' -}}
+        </span>
+      {%- else -%}
+        {%- liquid
+          assign background = entry.background_color.value
+          assign text_color = ''
+          if background != blank
+            assign white_contrast = background | color_contrast: '#ffffff'
+            assign black_contrast = background | color_contrast: '#000000'
+            assign text_color = '#000000'
+            if white_contrast > black_contrast
+              assign text_color = '#ffffff'
+            endif
+          endif
+        -%}
+        <span class="badge lpm-meta-badge lpm-meta-badge--text"{% if background != blank %} style="background-color: {{ background | escape }}; color: {{ text_color }};"{% endif %}>{{ badge_label | escape }}</span>
+      {%- endif -%}
+    {%- endcapture -%}
+    {%- liquid
+      if position == 'right'
+        assign right_badges = right_badges | append: badge_html
+      else
+        assign left_badges = left_badges | append: badge_html
+      endif
+    -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- if left_badges != blank -%}
+  <div class="lpm-badge-stack lpm-badge-stack--left">{{ left_badges }}</div>
+{%- endif -%}
+{%- if right_badges != blank -%}
+  <div class="lpm-badge-stack lpm-badge-stack--right">{{ right_badges }}</div>
+{%- endif -%}

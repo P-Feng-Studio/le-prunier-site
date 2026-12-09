@@ -1,0 +1,72 @@
+/* Shared overlays for cards, mega menu products, and the first PDP image. */
+.product-card .image-container,
+.lpm-mega-featured-product .lpm-mega-product-image,
+product-gallery .media-wrap,
+product-thumbs .thumb-wrap {
+  position: relative;
+}
+
+.lpm-badge-stack {
+  position: absolute;
+  top: 0.5em;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5em;
+  max-width: calc(50% - 0.75em);
+  pointer-events: none;
+}
+
+.lpm-badge-stack--left {
+  left: 0.5em;
+}
+
+.lpm-badge-stack--right {
+  right: 0.5em;
+  align-items: flex-end;
+}
+
+.lpm-badge-stack .badge {
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.lpm-meta-badge--image {
+  display: block;
+  width: var(--badge-image-width);
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+/* Override the theme's descendant image rules without changing media images. */
+.product-card .lpm-meta-badge__image,
+.lpm-mega-menu .lpm-mega-product-image .lpm-meta-badge__image,
+product-gallery .lpm-meta-badge__image,
+product-thumbs .lpm-meta-badge__image {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 0;
+  transform: none;
+}
+
+product-thumbs .lpm-badge-stack {
+  top: 0.25em;
+  gap: 0.25em;
+  font-size: 50%;
+}
+
+product-thumbs .lpm-badge-stack--left {
+  left: 0.25em;
+}
+
+product-thumbs .lpm-badge-stack--right {
+  right: 0.25em;
+}
