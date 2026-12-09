@@ -145,7 +145,7 @@
           {%- if selected_selling_plan_group.size > 0 and settings.subscriptions_enabled -%}
             <product-selling-plan>
               {%- if settings.subscriptions_default_option == 'onetime' and product.requires_selling_plan != true -%}
-                {%- assign defaultPlan = productCard.selected_selling_plan.id -%}
+                {%- assign defaultPlan = '' -%}
               {%- else -%}
                 {%- assign defaultPlan = productCard.selected_or_first_available_selling_plan_allocation.selling_plan.id -%}
               {%- endif -%}

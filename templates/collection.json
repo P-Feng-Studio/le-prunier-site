@@ -91,8 +91,8 @@
       "custom_css": [],
       "settings": {
         "show_image": true,
-        "section_color_scheme": "scheme-3",
-        "content_color_scheme": "scheme-3",
+        "section_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "content_color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
         "image_position": "row-reverse",
         "image_position_mobile": "normal",
         "image_width": 100,
@@ -108,7 +108,7 @@
         "text_align_mobile": "left",
         "text_border_radius": 0,
         "background_image_desktop": true,
-        "background_image_mobile": false,
+        "background_image_mobile": true,
         "text_color": "#000000",
         "tint_type": "full",
         "tint_color": "#000000",
@@ -171,46 +171,6 @@
     "collection_main": {
       "type": "collection_main",
       "blocks": {
-        "featured_item_a87JFc": {
-          "type": "featured_item",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/plumbeautyoil_60mL_hp.png",
-            "video_iframe": "",
-            "link": "",
-            "title": "Complimentary Organic Plum Beauty Oil 60mL ($126 value)",
-            "show_object_title": false,
-            "text": "<p>with any order $250+</p>",
-            "show_object_info": false,
-            "button": "",
-            "cta_style": "btn",
-            "text_position": "justify-content-start align-items-end",
-            "text_align": "center",
-            "title_size": 6,
-            "text_size": 5,
-            "cta_size": "smaller",
-            "cta_spacing": 0.5,
-            "text_padding": 25,
-            "text_padding_mobile": 25,
-            "content_color_scheme": "scheme-3",
-            "custom_background": "#101010",
-            "tint_type": "box",
-            "tint_color": "#000000",
-            "tint_opacity": 80,
-            "newsletter": false,
-            "success_message": "<p>Thanks for subscribing!</p>",
-            "submit_style": "arrow",
-            "submit_label": "Subscribe",
-            "width": "single",
-            "border_radius": 0,
-            "show_on_page_number": 1,
-            "hide_on_filter": true,
-            "hide_on_sort": true,
-            "flex_order_desktop": 1,
-            "flex_order_tablet": 1,
-            "flex_order_mobile": 1
-          }
-        },
         "featured_item_a7xpWP": {
           "type": "featured_item",
           "disabled": true,
@@ -253,7 +213,6 @@
         }
       },
       "block_order": [
-        "featured_item_a87JFc",
         "featured_item_a7xpWP"
       ],
       "custom_css": [],

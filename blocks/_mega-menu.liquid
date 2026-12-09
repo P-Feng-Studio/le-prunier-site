@@ -1,0 +1,364 @@
+{%- liquid
+  assign mega_settings = block.settings
+  assign target_handle = mega_settings.parent_link | handleize
+  assign normalized_target_handle = target_handle | remove: '-' | remove: '_'
+  assign target_link = blank
+  if target_handle != blank
+    for navigation_link in linklists[section.settings.menu].links
+      assign normalized_link_handle = navigation_link.handle | remove: '-' | remove: '_'
+      if navigation_link.handle == target_handle or normalized_link_handle == normalized_target_handle
+        assign target_link = navigation_link
+        break
+      endif
+    endfor
+  endif
+  assign has_third_level = false
+  assign has_simple_links = false
+  if target_link != blank
+    for second_level in target_link.links
+      if second_level.links != blank
+        assign has_third_level = true
+      else
+        assign has_simple_links = true
+      endif
+    endfor
+  endif
+  assign max_rows = mega_settings.max_height | divided_by: 32
+  if max_rows < 1
+    assign max_rows = 1
+  endif
+  assign flat_rows = target_link.links.size
+  if flat_rows > max_rows
+    assign flat_rows = max_rows
+  endif
+  if flat_rows < 1
+    assign flat_rows = 1
+  endif
+-%}
+{%- if target_link != blank -%}
+<style>
+  /* Prevent the native dropdown from flashing for this configured L1. */
+  .header-main-menu [data-parent="{{ target_link.handle }}"] > .submenu:not(.lpm-mega-menu) {
+    visibility: hidden !important;
+    pointer-events: none;
+  }
+</style>
+<div
+  class="submenu scheme color-{{ settings.mega_menu_color_scheme }} expandable mega-menu width-{{ settings.mega_menu_width }} lpm-mega-menu lpm-title-{{ mega_settings.title_style }} lpm-text-size-{{ mega_settings.text_size }}"
+  data-mega-block="{{ block.id }}"
+  data-target-handle="{{ target_handle }}"
+  style="--columns-padding: {{ mega_settings.columns_padding }}em; --titles-size: {{ mega_settings.title_size }}%; --lpm-mega-max-height: {{ mega_settings.max_height }}px; --lpm-flat-rows: {{ flat_rows }};"
+  hidden
+  {{ block.shopify_attributes }}
+>
+  {{ 'mega_menu.css' | asset_url | stylesheet_tag }}
+  <style>
+    .lpm-mega-menu {
+      --lpm-mega-gap: var(--columns-padding);
+      font-family: 'GT America Ext', var(--body-font-family), sans-serif;
+    }
+    .lpm-mega-menu .lpm-mega-layout {
+      display: flex; align-items: flex-start; gap: var(--lpm-mega-gap);
+      width: 100%; box-sizing: border-box; padding-bottom: 30px !important;
+      /* Limit the link list height, not the card content or the bottom spacing. */
+      max-height: none; overflow: visible;
+    }
+    /* Match the same full-width container and horizontal insets as the header. */
+    header .item .lpm-mega-menu .mega-menu-content.lpm-mega-layout {
+      max-width: calc(var(--container-width) + var(--container-padding) * 2);
+      margin: 0 auto;
+      padding: 30px var(--container-padding);
+      box-sizing: border-box;
+    }
+    .lpm-mega-menu .lpm-mega-nav { flex: 1 1 0; min-width: 0; max-height: var(--lpm-mega-max-height); }
+    .lpm-mega-menu .lpm-mega-nav--flat {
+      display: grid; grid-auto-flow: column;
+      grid-template-rows: repeat(var(--lpm-flat-rows), 17.6px);
+      grid-auto-columns: minmax(min(10rem, 100%), 1fr);
+      column-gap: var(--lpm-mega-gap); row-gap: 14px; align-content: start;
+      overflow-x: auto; overflow-y: hidden;
+    }
+    .lpm-mega-menu .lpm-mega-nav--grouped {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+      gap: 1.25em var(--lpm-mega-gap); overflow-y: auto; align-content: start;
+    }
+    .lpm-mega-menu .lpm-mega-link-group { min-width: 0; }
+    .lpm-mega-menu .lpm-mega-simple-links {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+    }
+    .lpm-mega-menu .lpm-mega-l2, .lpm-mega-menu .lpm-mega-l3 {
+      display: block; width: fit-content; max-width: 100%;
+      font-family: 'GT America Ext', var(--body-font-family), sans-serif;
+      font-style: normal; font-weight: 400; text-decoration: none;
+      word-wrap: break-word; color: inherit;
+    }
+    .lpm-mega-menu .lpm-mega-l2 {
+      font-size: 16px; line-height: 1.1; letter-spacing: .05em;
+      text-transform: uppercase; padding: 0; margin: 0;
+    }
+    /* Override the legacy .mega-menu a:not(.btn) text-transform rule for L2 links. */
+    .lpm-mega-menu .lpm-mega-nav .lpm-mega-l2 { text-transform: uppercase; }
+    .lpm-mega-menu .lpm-mega-nav--grouped .lpm-mega-link-group:not(.lpm-mega-simple-links) > .lpm-mega-l2 {
+      margin-bottom: 24px;
+    }
+    .lpm-mega-menu .lpm-mega-l3 {
+      font-size: 16px; line-height: 1.6; letter-spacing: 0;
+      text-transform: none; padding: 0; margin: 0;
+    }
+    .lpm-mega-menu .oke-sr-label-text, .lpm-mega-menu .oke-sr-count-number {
+      font-size: 12px !important;
+    }
+    .lpm-mega-menu .lpm-mega-link-group > .lpm-mega-l3 + .lpm-mega-l3 {
+      margin-top: 6px;
+    }
+    .lpm-mega-menu .lpm-mega-card-group {
+      flex: 0 0 var(--lpm-card-group-width); width: var(--lpm-card-group-width); min-width: 0;
+      max-height: none; overflow: visible;
+    }
+    .lpm-mega-menu .lpm-mega-card-group--left { order: -1; }
+    .lpm-mega-menu .lpm-mega-card-group--right { order: 1; }
+    .lpm-mega-menu .lpm-mega-card-group:not(:has(.lpm-mega-card)) { display: none; }
+    .lpm-mega-menu .lpm-mega-card-track {
+      display: flex; flex-wrap: nowrap; gap: var(--lpm-mega-gap); align-items: flex-start;
+      overflow-x: auto; max-width: 100%;
+    }
+    .lpm-mega-menu .lpm-mega-card { flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 0; }
+    /* All text in new mega-menu cards, including captions, reviews, and product titles. */
+    .lpm-mega-menu .lpm-mega-card,
+    .lpm-mega-menu .lpm-mega-card a,
+    .lpm-mega-menu .lpm-mega-card p,
+    .lpm-mega-menu .lpm-mega-card span,
+    .lpm-mega-menu .lpm-mega-card .caption {
+      text-transform: uppercase;
+    }
+    .lpm-mega-menu .lpm-mega-product-image { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: var(--scheme-fields-background-color, #f4f4f4); }
+    .lpm-mega-menu .lpm-mega-product-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .lpm-mega-menu .lpm-mega-product-rating {
+      margin-top: 10px; min-height: 0;
+      font-family: 'GT America Ext', var(--body-font-family), sans-serif;
+      font-size: 12px; font-weight: 400; font-style: normal;
+      line-height: 1.6; letter-spacing: 0;
+    }
+    .lpm-mega-menu .lpm-mega-product-rating [data-oke-star-rating] {
+      font: inherit; letter-spacing: 0;
+    }
+    .lpm-mega-menu .lpm-mega-product-rating [data-oke-star-rating] svg {
+      width: 80px; height: 16px; border-radius: .5px;
+    }
+    .lpm-mega-menu .lpm-mega-product-rating .okeReviews-starRating-indicator-layer--foreground {
+      color: #512838; fill: #512838;
+    }
+    .lpm-mega-menu .lpm-mega-product-rating .okeReviews-starRating-indicator-layer--foreground svg path {
+      fill: #512838;
+    }
+    .lpm-mega-menu .lpm-mega-product-title {
+      display: block; margin-top: .35em;
+      font-family: 'GT America Ext', var(--body-font-family), sans-serif;
+      font-size: 14px; font-weight: 500; font-style: normal;
+      line-height: 1.2; letter-spacing: 0; text-transform: uppercase;
+    }
+    .lpm-mega-menu .lpm-mega-product-rating:not(:has([data-oke-star-rating])) { display: none; }
+    .lpm-mega-menu .lpm-mega-featured-product:not(:has([data-oke-star-rating])) .lpm-mega-product-title { margin-top: 10px; }
+    .lpm-mega-menu .lpm-mega-product-price { margin-top: .35em; font-size: .85em; }
+    .lpm-mega-menu .lpm-mega-product-price s { opacity: .6; margin-right: .4em; }
+    .lpm-mega-menu .lpm-mega-product-placeholder { border: 1px dashed currentColor; padding: 1em; font-size: .85em; }
+    .lpm-mega-menu .lpm-mega-card .module:not(:last-child) { margin-bottom: 1em; }
+    .lpm-mega-menu .lpm-mega-card .mm-title { margin-bottom: 1em; font-size: var(--titles-size); }
+    .lpm-mega-menu.lpm-title-heading-font .lpm-mega-card-title { font-family: var(--heading-font-family); }
+    .lpm-mega-menu.lpm-title-subheading .lpm-mega-card-title { text-transform: uppercase; font-weight: 600; }
+    .lpm-mega-menu.lpm-title-small-label .lpm-mega-card-title { text-transform: uppercase; font-size: .85em; }
+    .lpm-mega-menu.lpm-text-size-1 .lpm-mega-card-text { font-size: .75em; }
+    .lpm-mega-menu.lpm-text-size-2 .lpm-mega-card-text { font-size: .85em; }
+    .lpm-mega-menu.lpm-text-size-3 .lpm-mega-card-text { font-size: .95em; }
+    .lpm-mega-menu.lpm-text-size-4 .lpm-mega-card-text { font-size: 1em; }
+    .lpm-mega-menu.lpm-text-size-5 .lpm-mega-card-text { font-size: 1.15em; }
+    .lpm-mega-menu .lpm-mega-card.text-left { text-align: left; }
+    .lpm-mega-menu .lpm-mega-card.text-center { text-align: center; }
+    .lpm-mega-menu .lpm-mega-card.text-right { text-align: right; }
+    .lpm-mega-menu .lpm-mega-card .img-simple-overlay img { width: 100%; }
+    .lpm-mega-menu .lpm-mega-card .img-simple-overlay .caption.position-outside {
+      margin-top: 10px;
+    }
+    .lpm-mega-menu .lpm-mega-card .img-simple-overlay .caption.position-outside,
+    .lpm-mega-menu .lpm-mega-card .img-simple-overlay .caption.position-outside p {
+      font-family: 'GT America Ext', var(--body-font-family), sans-serif;
+      font-size: 16px; font-weight: 400; font-style: normal;
+      line-height: 1.1; letter-spacing: .05em; text-transform: uppercase;
+    }
+    @media (max-width: 900px) {
+      .lpm-mega-menu .lpm-mega-layout { gap: .75em; }
+      .lpm-mega-menu .lpm-mega-nav--grouped { grid-template-columns: repeat(auto-fit, minmax(min(9rem,100%), 1fr)); }
+    }
+  </style>
+  <div class="mega-menu-content lpm-mega-layout body-font">
+    <nav class="lpm-mega-nav {% if has_third_level %}lpm-mega-nav--grouped{% else %}lpm-mega-nav--flat{% endif %}" aria-label="{{ target_link.title | escape }} submenu">
+      {%- if has_third_level -%}
+        {%- if has_simple_links -%}
+          <div class="lpm-mega-link-group lpm-mega-simple-links">
+            {%- for level2 in target_link.links -%}
+              {%- if level2.links == blank -%}
+                {%- assign titleParts = level2.title | split: '**' -%}
+                {%- if level2.url != '#' -%}
+                  <a class="lpm-mega-l2" href="{{ level2.url }}" {% if level2.url contains 'http' %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ titleParts[0] | strip }}</a>
+                {%- else -%}
+                  <span class="lpm-mega-l2">{{ titleParts[0] | strip }}</span>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        {%- for level2 in target_link.links -%}
+          {%- if level2.links != blank -%}
+            {%- assign titleParts = level2.title | split: '**' -%}
+            <div class="lpm-mega-link-group">
+              {%- if level2.url != '#' -%}
+                <a class="lpm-mega-l2" href="{{ level2.url }}" {% if level2.url contains 'http' %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ titleParts[0] | strip }}</a>
+              {%- else -%}
+                <span class="lpm-mega-l2">{{ titleParts[0] | strip }}</span>
+              {%- endif -%}
+              {%- for level3 in level2.links -%}
+                {%- assign titleParts3 = level3.title | split: '**' -%}
+                {%- if level3.url != '#' -%}
+                  <a class="lpm-mega-l3" href="{{ level3.url }}" {% if level3.url contains 'http' %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ titleParts3[0] | strip }}</a>
+                {%- else -%}
+                  <span class="lpm-mega-l3">{{ titleParts3[0] | strip }}</span>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for level2 in target_link.links -%}
+          {%- assign titleParts = level2.title | split: '**' -%}
+          {%- if level2.url != '#' -%}
+            <a class="lpm-mega-l2" href="{{ level2.url }}" {% if level2.url contains 'http' %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ titleParts[0] | strip }}</a>
+          {%- else -%}
+            <span class="lpm-mega-l2">{{ titleParts[0] | strip }}</span>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </nav>
+    {% content_for 'block', type: '_mega-menu-content-group', id: 'card-group' %}
+  </div>
+</div>
+<script>
+    (() => {
+      const menu = document.querySelector('[data-mega-block={{ block.id | json }}]');
+      const handle = {{ target_handle | json }};
+      const normalizedHandle = value => String(value || '').replace(/[^a-z0-9]/gi, '').toLowerCase();
+      const target = [...document.querySelectorAll('.header-main-menu [data-parent]')]
+        .find(element => normalizedHandle(element.dataset.parent) === normalizedHandle(handle));
+      if (!menu || !target) return;
+
+      // Multiple L1 targets are supported, but never duplicate one target.
+      if (target.querySelector(':scope > .lpm-mega-menu')) {
+        menu.hidden = true;
+        return;
+      }
+      target.querySelectorAll(':scope > .submenu').forEach(dropdown => dropdown.remove());
+      target.appendChild(menu);
+      menu.hidden = false;
+      target.classList.add('has-dropdown', 'mega-menu-trigger');
+      const trigger = target.querySelector(':scope > a, :scope > button');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+
+      // Legacy mega menu #1 is still fetched by global.js; prevent it from
+      // replacing the new block while keeping the legacy files untouched.
+      const removeLegacy = () => target.querySelectorAll(':scope > .submenu').forEach(submenu => {
+        if (submenu !== menu) submenu.remove();
+      });
+      new MutationObserver(removeLegacy).observe(target, { childList: true });
+
+      if (window.$s && typeof $s.setHeaderSubmenus === 'function') $s.setHeaderSubmenus();
+    })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Mega menu",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "parent_link",
+      "label": "L1 link title",
+      "info": "Must match a first-level link in the Header menu."
+    },
+    {
+      "type": "range",
+      "id": "columns_padding",
+      "min": 0.5,
+      "max": 3,
+      "step": 0.5,
+      "unit": "em",
+      "label": "Columns padding",
+      "default": 1.5
+    },
+    {
+      "type": "select",
+      "id": "title_style",
+      "label": "Title style",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Body"
+        },
+        {
+          "value": "heading-font",
+          "label": "Heading"
+        },
+        {
+          "value": "subheading",
+          "label": "Subheading"
+        },
+        {
+          "value": "small-label",
+          "label": "Small label"
+        }
+      ],
+      "default": "heading-font"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 80,
+      "max": 180,
+      "step": 1,
+      "unit": "%",
+      "label": "Titles size",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "unit": "p",
+      "label": "Text size",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "max_height",
+      "min": 200,
+      "max": 800,
+      "step": 25,
+      "unit": "px",
+      "label": "Maximum menu height",
+      "default": 425
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_mega-menu-content-group"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mega menu"
+    }
+  ]
+}
+{% endschema %}

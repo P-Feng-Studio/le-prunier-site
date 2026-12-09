@@ -8,44 +8,328 @@
  * ------------------------------------------------------------
  */
 {
-  "name": "Top sections group",
   "type": "header",
+  "name": "Header group",
   "sections": {
-    "richtext": {
-      "type": "richtext",
+    "announcement_bar": {
+      "type": "announcement_bar",
       "blocks": {
-        "content_text-0": {
-          "type": "content_text",
+        "announcement_GmePee": {
+          "type": "announcement",
           "settings": {
-            "text": "<p>Top Global Sections<\/p>",
-            "text_style": "subheading",
-            "text_size": 3
+            "text": "<p>FREE SHIPPING ON ORDERS $150+</p>",
+            "link": ""
           }
         }
       },
       "block_order": [
-        "content_text-0"
+        "announcement_GmePee"
       ],
-      "disabled": true,
       "settings": {
-        "section_color_scheme": "",
-        "content_color_scheme": "",
-        "text_width": 100,
-        "text_position": "center",
-        "text_align": "center",
-        "text_position_mobile": "center",
-        "text_align_mobile": "center",
-        "text_border_radius": 0,
-        "full_width": true,
-        "full_width_mobile": true,
-        "text_padding": 10,
-        "text_padding_mobile": 10,
-        "section_padding_top": 0,
-        "section_padding_bottom": 0
+        "color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "border": false,
+        "text_alignment": "text-center",
+        "text_size": 5,
+        "padding_desktop": 0.9,
+        "padding_mobile": 0.9,
+        "autoplay": 8
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "navigation": {
+          "type": "_navigation-bar",
+          "settings": {},
+          "blocks": {
+            "mega-menu": {
+              "type": "_mega-menu",
+              "name": "Skin Care Mega menu",
+              "settings": {
+                "parent_link": "Skin Care",
+                "columns_padding": 1.5,
+                "title_style": "heading-font",
+                "title_size": 110,
+                "text_size": 4,
+                "max_height": 425
+              },
+              "blocks": {
+                "card-group": {
+                  "type": "_mega-menu-content-group",
+                  "static": true,
+                  "settings": {
+                    "width": 25,
+                    "position": "right"
+                  },
+                  "blocks": {
+                    "skin-promo": {
+                      "type": "_mega-menu-card",
+                      "settings": {
+                        "display_mode": "product",
+                        "product_target": "the-plum-beauty-oil-duo",
+                        "text_align": "left",
+                        "images_border_radius": 0,
+                        "title1": "",
+                        "text1": "",
+                        "button1": "",
+                        "button_link1": "",
+                        "cta_style1": "link",
+                        "image_link1": "",
+                        "image_text1": "",
+                        "image_text_position1": "outside",
+                        "image_text_shadow1": false,
+                        "linklist1": "",
+                        "linklist_filter1": "",
+                        "featured_product1": "",
+                        "featured_product_inline1": false,
+                        "title2": "",
+                        "text2": "",
+                        "button2": "",
+                        "button_link2": "",
+                        "cta_style2": "btn",
+                        "image_link2": "",
+                        "image_text2": "",
+                        "image_text_position2": "inside",
+                        "image_text_shadow2": true,
+                        "linklist2": "",
+                        "linklist_filter2": "",
+                        "featured_product2": "",
+                        "featured_product_inline2": false
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "skin-promo"
+                  ]
+                }
+              },
+              "block_order": []
+            },
+            "mega-menu-pantry": {
+              "type": "_mega-menu",
+              "name": "Pantry Mega menu",
+              "settings": {
+                "parent_link": "Pantry",
+                "columns_padding": 1.5,
+                "title_style": "heading-font",
+                "title_size": 110,
+                "text_size": 4,
+                "max_height": 425
+              },
+              "blocks": {
+                "card-group": {
+                  "type": "_mega-menu-content-group",
+                  "static": true,
+                  "settings": {
+                    "width": 70,
+                    "position": "right"
+                  },
+                  "blocks": {
+                    "pantry-product-1": {
+                      "type": "_mega-menu-card",
+                      "settings": {
+                        "display_mode": "product",
+                        "product_target": "california-organic-dried-plums",
+                        "text_align": "left",
+                        "images_border_radius": 0,
+                        "title1": "Custom title",
+                        "text1": "",
+                        "button1": "",
+                        "button_link1": "",
+                        "cta_style1": "btn",
+                        "image_link1": "",
+                        "image_text1": "<p><em>Eyebrow</em></p><p><strong>Title here</strong></p><p>This is a text lorem ipsum.</p>",
+                        "image_text_position1": "inside",
+                        "image_text_shadow1": true,
+                        "linklist1": "",
+                        "linklist_filter1": "",
+                        "featured_product1": "",
+                        "featured_product_inline1": false,
+                        "title2": "",
+                        "text2": "",
+                        "button2": "",
+                        "button_link2": "",
+                        "cta_style2": "btn",
+                        "image_link2": "",
+                        "image_text2": "",
+                        "image_text_position2": "inside",
+                        "image_text_shadow2": true,
+                        "linklist2": "",
+                        "linklist_filter2": "",
+                        "featured_product2": "",
+                        "featured_product_inline2": false
+                      },
+                      "blocks": {}
+                    },
+                    "pantry-product-2": {
+                      "type": "_mega-menu-card",
+                      "settings": {
+                        "display_mode": "product",
+                        "product_target": "harvest-smoke-candle",
+                        "text_align": "left",
+                        "images_border_radius": 0,
+                        "title1": "Custom title",
+                        "text1": "",
+                        "button1": "",
+                        "button_link1": "",
+                        "cta_style1": "btn",
+                        "image_link1": "",
+                        "image_text1": "<p><em>Eyebrow</em></p><p><strong>Title here</strong></p><p>This is a text lorem ipsum.</p>",
+                        "image_text_position1": "inside",
+                        "image_text_shadow1": true,
+                        "linklist1": "",
+                        "linklist_filter1": "",
+                        "featured_product1": "",
+                        "featured_product_inline1": false,
+                        "title2": "",
+                        "text2": "",
+                        "button2": "",
+                        "button_link2": "",
+                        "cta_style2": "btn",
+                        "image_link2": "",
+                        "image_text2": "",
+                        "image_text_position2": "inside",
+                        "image_text_shadow2": true,
+                        "linklist2": "",
+                        "linklist_filter2": "",
+                        "featured_product2": "",
+                        "featured_product_inline2": false
+                      },
+                      "blocks": {}
+                    },
+                    "pantry-product-3": {
+                      "type": "_mega-menu-card",
+                      "settings": {
+                        "display_mode": "product",
+                        "product_target": "spring-bloom-candle",
+                        "text_align": "left",
+                        "images_border_radius": 0,
+                        "title1": "Custom title",
+                        "text1": "",
+                        "button1": "",
+                        "button_link1": "",
+                        "cta_style1": "btn",
+                        "image_link1": "",
+                        "image_text1": "<p><em>Eyebrow</em></p><p><strong>Title here</strong></p><p>This is a text lorem ipsum.</p>",
+                        "image_text_position1": "inside",
+                        "image_text_shadow1": true,
+                        "linklist1": "",
+                        "linklist_filter1": "",
+                        "featured_product1": "",
+                        "featured_product_inline1": false,
+                        "title2": "",
+                        "text2": "",
+                        "button2": "",
+                        "button_link2": "",
+                        "cta_style2": "btn",
+                        "image_link2": "",
+                        "image_text2": "",
+                        "image_text_position2": "inside",
+                        "image_text_shadow2": true,
+                        "linklist2": "",
+                        "linklist_filter2": "",
+                        "featured_product2": "",
+                        "featured_product_inline2": false
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "pantry-product-1",
+                    "pantry-product-2",
+                    "pantry-product-3"
+                  ]
+                }
+              },
+              "block_order": []
+            },
+            "side-cart": {
+              "type": "_side-cart",
+              "static": true,
+              "settings": {
+                "inner_scroll_items": true,
+                "payment_terms": false,
+                "show_additional_checkout_buttons": false
+              },
+              "blocks": {}
+            },
+            "account-popup": {
+              "type": "_account-popup",
+              "static": true,
+              "settings": {
+                "enable_account_ajax_post": false,
+                "login_redirect_url": "/account",
+                "register_redirect_url": "/account",
+                "tab_style": "v1",
+                "manage_subscription_url": "https://leprunier.com/apps/retextion/",
+                "manage_subscription_text": "Manage Subscription"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "mega-menu",
+            "mega-menu-pantry"
+          ]
+        },
+        "drawer": {
+          "type": "_mobile-drawer",
+          "settings": {
+            "main_menu_mobile": "rebuild-mobile-menu",
+            "mobile_menu_position": "left",
+            "top_position": "page",
+            "mobile_menu_submenu_animation": "slide",
+            "borders": "true",
+            "font_style": "body-font",
+            "font_weight": 400,
+            "text_transform": "uppercase",
+            "font_size": 100,
+            "letter_spacing": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "navigation",
+        "drawer"
+      ],
+      "settings": {
+        "behavior": "sticky",
+        "behavior_mobile": "drop_header",
+        "layout": "logo-center menu-left",
+        "logo": "shopify://shop_images/LEPRUNIER_LOGO-01-01_1.png",
+        "logo_width": 20,
+        "logo_width_mobile": 16,
+        "logo_margin_vertical": 1.9,
+        "logo_margin_vertical_mobile": 0.8,
+        "logo_margin_horizontal": 4,
+        "menu": "nov-4-2026-menu",
+        "menu_font_style": "body-font",
+        "menu_transform": "none",
+        "menu_size": 88,
+        "menu_weight": 500,
+        "menu_letter_spacing": 0,
+        "menu_margin_horizontal": 0.2,
+        "menu_margin_vertical": 1.5,
+        "top_utils_badge_style": "right",
+        "top_utils_icons_size": 110,
+        "top_utils_icons_size_mobile": 125,
+        "top_utils_show_labels": false,
+        "top_utils_labels_position": "right",
+        "search_form_style": "dropdown",
+        "color_scheme": "",
+        "submenu_color_scheme": "",
+        "shadow": "false",
+        "border": "false",
+        "menu_color_scheme": "",
+        "menu_border_top": false,
+        "menu_border_bottom": false
       }
     }
   },
   "order": [
-    "richtext"
+    "announcement_bar",
+    "header"
   ]
 }

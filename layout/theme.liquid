@@ -85,27 +85,13 @@
     <a class="skip-to-content-link visually-hidden" href="#footer" onclick="document.querySelector('footer').focus()">
       {{ 'general.skip_to_footer_button' | t }}
     </a>
-
-    {%- section 'announcement_bar' -%} {%- comment -%}Announcement Bar can go above <header> or above {section 'header'}{%- endcomment -%}
-    <header id="header" class="header-outer" role="banner">
-    {%- section 'header' -%}
-    </header>
-
+    
     {% sections 'header-group' %}
 
-    {%- comment -%}MOBILE MENU LOADED THROUGH AJAX, look for loadMobileMenu() on global.js {%- endcomment -%}
-    {%- liquid
-    if request.design_mode
-      section 'mobile_menu'
-    endif
-    -%}
-
+    {%- comment -%}Legacy mega menu sections remain as AJAX compatibility endpoints.{%- endcomment -%}
     {%- comment -%}MEGAMENUS LOADED THROUGH AJAX, look for loadSideCart() on global.js {%- endcomment -%}
     {%- liquid
     if request.design_mode
-      if settings.mega_menu_1_parent_link != blank
-        section 'mega_menu_1'
-      endif
       if settings.mega_menu_2_parent_link != blank
         section 'mega_menu_2'
       endif
@@ -121,14 +107,7 @@
     endif
     -%}
 
-    {%- comment -%}SIDE CART LOADED THROUGH AJAX, look for loadSideCart() on global.js {%- endcomment -%}
-    {%- liquid
-    if request.design_mode
-      section 'side_cart'
-      section 'account_popup'
-    endif
-    -%}
-
+    {%- comment -%}The side cart and account popup now render as header theme blocks.{%- endcomment -%}
     {%- if settings.product_card_quick_add -%}
       {{ 'product_card_atc.css' | asset_url | stylesheet_tag }}
       {%- render 'product_main_js_inc' -%}

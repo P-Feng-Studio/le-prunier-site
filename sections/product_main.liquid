@@ -301,20 +301,25 @@
                         <div class="module block-{{block.id}}" {{ block.shopify_attributes }}>
                           <div class="flex qtty-atc medium-down--direction-column">
                             {%- render 'product_card_quantity', productCard: product, minValue: 1 -%}
-                            <product-buttons>
-                              <button type="submit" class="btn add" style="display: none">
-                                {%- if product.metafields.custom.pre_order_date -%}
-                                  {{ 'product_main.pre_order_button' | t }}
-                                {%- else -%}
-                                  {{ 'product_main.add_to_cart_button' | t }}
-                                {%- endif -%}
-                              </button>
-                              {% comment %} <div class="btn disabled sold-out-message" style="display: none">{{ 'product_main.sold_out_message' | t }}</div> {% endcomment %}
-                              <a class="btn klaviyo-bis-trigger sold-out-message" href="#" {% if defaultVariant.available %} style="display: none"{% endif %}>
-                                Notify Me When Available
-                              </a>
-                              <div class="btn disabled selection-required" style="display: none">&nbsp;</div>
-                            </product-buttons>
+                            {% if product.title contains 'Plumscreen' %}
+                                <a class="btn ps-bis-trigger sold-out-message" href="#">Notify Me When Available</a>
+                                <div class="btn disabled selection-required" style="display: none">&nbsp;</div>
+                            {%  else %}
+                              <product-buttons>
+                                <button type="submit" class="btn add" style="display: none">
+                                  {%- if product.metafields.custom.pre_order_date -%}
+                                    {{ 'product_main.pre_order_button' | t }}
+                                  {%- else -%}
+                                    {{ 'product_main.add_to_cart_button' | t }}
+                                  {%- endif -%}
+                                </button>
+                                {% comment %} <div class="btn disabled sold-out-message" style="display: none">{{ 'product_main.sold_out_message' | t }}</div> {% endcomment %}
+                                <a class="btn klaviyo-bis-trigger sold-out-message" href="#" {% if defaultVariant.available %} style="display: none"{% endif %}>
+                                  Notify Me When Available
+                                </a>
+                                <div class="btn disabled selection-required" style="display: none">&nbsp;</div>
+                              </product-buttons>
+                            {% endif %}
                             
                           </div>
                           {%- if product.metafields.custom.pre_order_date -%}
@@ -342,7 +347,7 @@
                             <div class="module block-{{block.id}} scheme color-{{block.settings.color_scheme}} {% if block.settings.color_scheme == section.settings.color_scheme %}same-scheme{% endif %}" style="border-radius: {{block.settings.border_radius}}em;"  {{ block.shopify_attributes }}>
                                <product-selling-plan>
                                 {%- if settings.subscriptions_default_option == 'onetime' and product.requires_selling_plan != true -%}
-                                  {%- assign defaultPlan = selected_selling_plan_group[0].selling_plans[0].id -%}
+                                  {%- assign defaultPlan = '' -%}
                                 {%- else -%}
                                   {%- assign defaultPlan = selected_selling_plan_group[0].selling_plans[0].id -%}
                                 {%- endif -%}
@@ -474,24 +479,29 @@
                       </div>
                     </product-variant-edit>
                     {%- endunless -%}
-                    <product-buttons>
-                      <button type="submit" class="btn add" style="display: none">
-                        <div class="flex justify-content-between">
-                          <span>{{ 'product_main.add_to_cart_button' | t }}</span>
-                          <product-price class="hide" data-multiply-quantity="true">
-                            <span class="compare {% unless defaultVariant.compare_at_price > defaultVariant.price %}hide{% endunless %}">
-                              {{defaultVariant.compare_at_price | money_without_trailing_zeros}}
-                            </span>
-                            <span class="final price-field">{{defaultVariant.price | money_without_trailing_zeros}}</span>
-                          </product-price>
-                        </div>
-                      </button>
-                      {% comment %} <div class="btn disabled sold-out-message" style="display: none">{{ 'product_main.sold_out_message' | t }}</div> {% endcomment %}
-                      <button class="btn klaviyo-bis-trigger sold-out-message" {% if defaultVariant.available %} style="display: none"{% endif %}>
-                        Notify Me When Available
-                      </button>
-                      {% if settings.variants_selection_required  %}<div class="btn disabled selection-required" style="display: none">{{ 'product_main.add_to_cart_button' | t }}</div>{% endif %}
-                    </product-buttons>
+                    {% if product.title contains 'Plumscreen' %}
+                      <a class="btn ps-bis-trigger sold-out-message" href="#">Notify Me When Available</a>
+                      <div class="btn disabled selection-required" style="display: none">&nbsp;</div>
+                    {%  else %}
+                      <product-buttons>
+                        <button type="submit" class="btn add" style="display: none">
+                          <div class="flex justify-content-between">
+                            <span>{{ 'product_main.add_to_cart_button' | t }}</span>
+                            <product-price class="hide" data-multiply-quantity="true">
+                              <span class="compare {% unless defaultVariant.compare_at_price > defaultVariant.price %}hide{% endunless %}">
+                                {{defaultVariant.compare_at_price | money_without_trailing_zeros}}
+                              </span>
+                              <span class="final price-field">{{defaultVariant.price | money_without_trailing_zeros}}</span>
+                            </product-price>
+                          </div>
+                        </button>
+                        {% comment %} <div class="btn disabled sold-out-message" style="display: none">{{ 'product_main.sold_out_message' | t }}</div> {% endcomment %}
+                        <button class="btn klaviyo-bis-trigger sold-out-message" {% if defaultVariant.available %} style="display: none"{% endif %}>
+                          Notify Me When Available
+                        </button>
+                        {% if settings.variants_selection_required  %}<div class="btn disabled selection-required" style="display: none">{{ 'product_main.add_to_cart_button' | t }}</div>{% endif %}
+                      </product-buttons>
+                    {% endif %}
                   </div>
                 </product-sticky-panel>
               {%- endif -%}

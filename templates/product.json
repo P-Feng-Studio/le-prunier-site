@@ -75,6 +75,7 @@
         },
         "flair_product_badges_j7r7hD": {
           "type": "shopify://apps/flair/blocks/product-badges/51d5ae10-f90f-4540-9ec6-f09f14107bf4",
+          "disabled": true,
           "settings": {
             "heading": "Flair badges",
             "layout": "",

@@ -1,0 +1,233 @@
+<header id="header" role="banner">
+<style>
+/* Uppercase the new header's level-one navigation labels. */
+#header .header-main-menu .nav-1 { text-transform: uppercase; }
+/* Match the reference header's desktop utility order without editing legacy snippets. */
+#header .top-utils.right .top-utils-wrap > .trigger-cart { order: 1; }
+#header .top-utils.right .top-utils-wrap > .trigger-account { order: 2; }
+#header .top-utils.right .top-utils-wrap > .trigger-search { order: 3; }
+
+@media (min-width: {{settings.breakpoint_tablet | plus: 0.001}}em) {
+  {%- if section.settings.behavior == 'sticky' -%}
+  .header-outer {position: sticky; top: 0px;}
+  {%- endif -%}
+  {%- if section.settings.behavior == 'drop_header' -%}
+  .header-outer.animate {transition: transform var(--animation-speed-fast) ease-out;}
+  .header-outer.header-hidden {transform: translateY(-100%);}
+  .header-outer.header-sticky {position: sticky; top: 0px;}
+  .header-sticky:not(.header-hidden) ~ main .sticky-below-header {top: var(--header-height) !important; transition-delay: 20ms !important;}
+  .header-sticky:not(.header-hidden) ~ main .page-top-wrap.sticky + .page-top-shadow,
+  .header-sticky:not(.header-hidden) ~ main .customer-portal-menu-shadow {top: calc(var(--header-height) + 4em) !important; transition-delay: 20ms !important;}
+  .header-outer.header-hidden.animate {transition-delay: 20ms !important;}
+  {%- endif -%}
+
+  .header-outer {
+    --header-logo-width: {{section.settings.logo_width}}rem;
+    --header-logo-margin-vertical: {{section.settings.logo_margin_vertical}}rem;
+    --header-logo-margin-horizontal: {{section.settings.logo_margin_horizontal}}%;
+    --header-links-margin-horizontal: {{section.settings.menu_margin_horizontal}}rem;
+    --header-links-margin-vertical: {{section.settings.menu_margin_vertical}}rem;
+    --header-links-size: {{section.settings.menu_size}}%;
+    --header-links-weight: {{section.settings.menu_weight}};
+    --header-links-transform: {{section.settings.menu_transform}};
+    --header-links-letter-spacing: {{section.settings.menu_letter_spacing | divided_by: 10.00}}em;
+    --header-top-utils-icons-size: {{section.settings.top_utils_icons_size}}%;
+  }
+}
+
+@media (max-width: {{settings.breakpoint_tablet}}) {
+  {%- if section.settings.behavior_mobile == 'sticky' -%}
+  .header-outer {position: sticky; top: 0px;}
+  {%- endif -%}
+  {%- if section.settings.behavior_mobile == 'drop_header' -%}
+  .header-outer.animate {transition: transform var(--animation-speed-fast) ease-out;}
+  .header-outer.header-hidden {transform: translateY(-100%);}
+  .header-outer.header-sticky {position: sticky; top: 0px;}
+  .header-sticky:not(.header-hidden) ~ main .sticky-below-header {top: var(--header-height) !important; transition-delay: 20ms !important;}
+  .header-sticky:not(.header-hidden) ~ main .customer-portal-menu-shadow,
+  .header-sticky:not(.header-hidden) ~ main .page-top-shadow {top: calc(var(--header-height) + 4em) !important; transition-delay: 20ms !important;}
+  .header-outer.header-hidden.animate {transition-delay: 20ms !important;}
+  {%- endif -%}
+
+  .header-outer {
+    --header-logo-width: {{section.settings.logo_width_mobile}}rem;
+    --header-logo-margin-vertical: {{section.settings.logo_margin_vertical_mobile }}rem;
+    --header-top-utils-icons-size: {{section.settings.top_utils_icons_size_mobile}}%;
+  }
+}
+</style>
+
+{%- assign megaMenuTriggers = '' | split: ',' -%}
+{%- for i in (2..5) -%}
+  {%- assign settingKey = 'mega_menu_' | append: i | append: '_parent_link' -%}
+  {%- if settings[settingKey] != blank -%}
+    {%- assign megaMenuTriggers = settings[settingKey] | handleize | split: ',' | concat: megaMenuTriggers -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign layout = section.settings.layout -%} 
+{%- assign menuLimit = 0 -%} 
+<div class="header-content desktop-mode--{{section.settings.behavior}} mobile-mode--{{section.settings.behavior_mobile}} scheme color-{{section.settings.color_scheme}} {{layout}} border-{{section.settings.border}} shadow-{{section.settings.shadow}}">
+
+  <div class="container flex align-items-center">
+
+    <div class="left-content flex align-items-center justify-content-between">
+      {%- render 'top_utils_left', section: section, layout: layout -%}
+      {%- if layout == 'logo-center menu-split' or layout == 'logo-center menu-left' -%}
+        {%- if layout contains 'menu-split' -%}
+          {%- assign justify = 'end' -%}
+          {%- assign menuLimit = linklists[section.settings.menu].links.size | divided_by: 2.0 | ceil -%}
+        {%- else -%}
+          {%- assign justify = 'start' -%}
+          {%- assign menuLimit = linklists[section.settings.menu].links.size -%}
+        {%- endif -%}
+        <nav class="header-main-menu medium-down--hide large--flex large--flex-wrap large--justify-content-{{justify}}">
+          {%- for link in linklists[section.settings.menu].links limit: menuLimit -%}
+            {%- render 'main_menu_item', link: link, megaMenuTriggers: megaMenuTriggers -%}
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.logo != blank -%}
+      <a href="{{ routes.root_url }}" class="logo flex align-items-center">
+        <img class="main" 
+          src="{{section.settings.logo | image_url: width: 300}}"
+          srcset="
+            {{ section.settings.logo | image_url: width: 200 }} 200w,
+            {{ section.settings.logo | image_url: width: 400 }} 400w,
+            {{ section.settings.logo | image_url: width: 600 }} 600w,
+            {{ section.settings.logo | image_url: width: 800 }} 800w
+          "
+          alt="{{shop.name}}"
+          width="300"
+          height="{{ 300 | divided_by: section.settings.logo.aspect_ratio | round }}" />
+      </a>
+    {%- else -%}
+      <a href="{{ routes.root_url }}" class="logo text">
+        <div class="shop-name heading-font">{{shop.name}}</div>
+      </a>
+    {%- endif -%}
+
+    <div class="right-content flex align-items-center justify-content-between">
+      {%- unless layout contains 'bottom' -%}
+        <nav class="header-main-menu medium-down--hide large--flex large--flex-wrap">
+          {%- for link in linklists[section.settings.menu].links offset: menuLimit -%}
+            {%- render 'main_menu_item', link: link, megaMenuTriggers: megaMenuTriggers -%}
+          {%- endfor -%}
+        </nav>
+      {%- endunless -%}
+      {%- unless layout == 'logo-left menu-center' -%}
+        {%- render 'top_utils_right', section: section, layout: layout -%}
+      {%- endunless -%}
+    </div>
+    {%- if layout == 'logo-left menu-center' -%}
+      {%- render 'top_utils_right', section: section, layout: layout -%}
+    {%- endif -%}
+
+  </div>
+
+  {%- if layout contains 'bottom' -%}
+    <div class="menu-bottom-wrapper scheme color-{{section.settings.menu_color_scheme}} {% if section.settings.menu_border_top %}scheme-border-top{% endif %} {% if section.settings.menu_border_bottom %}scheme-border-bottom{% endif %}">
+      <div class="container">
+        <nav class="header-main-menu medium-down--hide large--flex large--flex-wrap {% if layout contains 'logo-center' %}justify-content-center{% endif %}">
+          {%- for link in linklists[section.settings.menu].links offset: menuLimit -%}
+            {%- render 'main_menu_item', link: link, megaMenuTriggers: megaMenuTriggers -%}
+          {%- endfor -%}
+        </nav>
+      </div>
+    </div>
+  {%- endif -%}
+  
+</div>
+
+<header-scroll data-behavior-desktop="{{ section.settings.behavior }}" data-behavior-mobile="{{ section.settings.behavior_mobile }}"></header-scroll>
+
+<script type="module">
+  function setVariablesHeaderStyle() {
+    var headerHeight = document.querySelector('.header-inner').offsetHeight - 1;
+    var announcementBarHeight = 0;
+    if(document.querySelector('.announcement-bar')){
+      announcementBarHeight = document.querySelector('.announcement-bar').offsetHeight;
+    }
+    var initialHeaderTotalHeight = headerHeight + announcementBarHeight;
+    var initialHeaderHeight = headerHeight + announcementBarHeight;
+    if(window.getComputedStyle(document.querySelector('.header-inner')).position == 'absolute'){
+      initialHeaderHeight = announcementBarHeight;
+    }
+    var scrollHeaderHeight = headerHeight;
+    if(document.querySelector('.announcement-bar') && document.querySelector('.announcement-bar').closest('.header-outer')){
+      scrollHeaderHeight = headerHeight + announcementBarHeight;
+    }
+    var headerOffset;
+    if($s.media.isLarge){ 
+      {%- if section.settings.behavior == 'sticky' -%}
+        headerOffset = scrollHeaderHeight;
+      {%- else -%}
+        headerOffset = 0;
+      {%- endif -%}
+    }
+    if($s.media.isMediumDown){ 
+      {%- if section.settings.behavior_mobile == 'sticky' -%}
+        headerOffset = scrollHeaderHeight;
+      {%- else -%}
+        headerOffset = 0;
+      {%- endif -%}
+    }
+    document.documentElement.style.setProperty('--header-offset', headerOffset + 'px');
+    document.documentElement.style.setProperty('--initial-header-total-height', initialHeaderTotalHeight + 'px');
+    document.documentElement.style.setProperty('--initial-header-height', initialHeaderHeight + 'px');
+    document.documentElement.style.setProperty('--header-height', scrollHeaderHeight + 'px');
+  }
+  window.addEventListener('mediaChange', $s.debounce(setVariablesHeaderStyle, 1000, true)); //1000ms delay before calculating height to allow animations to end.
+  setVariablesHeaderStyle();
+</script>
+</header>
+
+{% content_for 'block', type: '_side-cart', id: 'side-cart' %}
+{% content_for 'block', type: '_account-popup', id: 'account-popup' %}
+{% content_for 'blocks' %}
+<script>
+  // Retain the native L2 dropdown when the new mega menu targets another L1.
+  // The old AJAX loader still runs, so preserve the original submenu before it
+  // removes it and suppress only legacy Mega Menu 1's injected markup.
+  (() => {
+    const oldTarget = {{ settings.mega_menu_1_parent_link | handleize | json }};
+    const originalParent = [...document.querySelectorAll('.header-main-menu [data-parent]')]
+      .find(item => item.dataset.parent === oldTarget);
+    const originalSubmenu = originalParent?.querySelector(':scope > .submenu:not(.mega-menu)');
+    const fallbackMarkup = originalSubmenu ? originalSubmenu.cloneNode(true) : null;
+
+    function preserveNewNavigation() {
+      document.querySelectorAll('.header-main-menu .mega-menu-mega_menu_1').forEach(node => node.remove());
+      if (!originalParent || !fallbackMarkup) return;
+      // The new menu takes precedence when it specifically targets this item.
+      if (originalParent.querySelector(':scope > .lpm-mega-menu')) return;
+      if (!originalParent.querySelector(':scope > .submenu')) {
+        originalParent.appendChild(fallbackMarkup.cloneNode(true));
+        if (window.$s && typeof $s.setHeaderSubmenus === 'function') $s.setHeaderSubmenus();
+      }
+    }
+    preserveNewNavigation();
+    document.querySelectorAll('.header-main-menu').forEach(navigation => {
+      new MutationObserver(preserveNewNavigation).observe(navigation, { childList: true, subtree: true });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Navigation bar",
+  "blocks": [
+    {
+      "type": "_mega-menu"
+    },
+    {
+      "type": "_side-cart"
+    },
+    {
+      "type": "_account-popup"
+    }
+  ]
+}
+{% endschema %}

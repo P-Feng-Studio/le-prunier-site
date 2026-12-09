@@ -1,0 +1,400 @@
+{%- liquid
+  assign card = block.settings
+  assign selected_product = card.product_target
+  assign render_card = false
+  if card.display_mode == 'product'
+    if selected_product != blank
+      assign render_card = true
+    endif
+  else
+    if card.image1 != blank or card.image2 != blank or card.title1 != blank or card.title2 != blank or card.text1 != blank or card.text2 != blank or card.button1 != blank or card.button2 != blank or card.linklist1 != blank or card.linklist2 != blank or card.featured_product1 != blank or card.featured_product2 != blank
+      assign render_card = true
+    endif
+  endif
+-%}
+{%- if render_card or request.design_mode -%}
+<div class="lpm-mega-card column text-{{ card.text_align }}{% if card.display_mode == 'product' %} lpm-mega-card--product{% endif %}" style="--img-simple-border-radius: {{ card.images_border_radius }}em;" {{ block.shopify_attributes }}>
+  {%- if card.display_mode == 'product' -%}
+    {%- if selected_product != blank -%}
+      {%- assign selected_image = card.product_image | default: selected_product.featured_image -%}
+      <div class="lpm-mega-featured-product">
+        {%- if selected_image != blank -%}
+          <a class="lpm-mega-product-image" href="{{ selected_product.url }}">
+            <img
+              src="{{ selected_image | image_url: width: 640 }}"
+              alt="{{ selected_image.alt | default: selected_product.title | escape }}"
+              width="{{ selected_image.width }}"
+              height="{{ selected_image.height }}"
+              loading="lazy"
+            >
+          </a>
+        {%- endif -%}
+        <div class="lpm-mega-product-rating">
+          {%- render 'okendo-reviews-product-rating-summary', product: selected_product -%}
+        </div>
+        <a class="lpm-mega-product-title" href="{{ selected_product.url }}">{{ selected_product.metafields.custom.card_title | default: selected_product.title | escape }}</a>
+        {% comment %} <div class="lpm-mega-product-price">
+          {%- assign displayed_variant = selected_product.selected_or_first_available_variant -%}
+          {%- if displayed_variant.compare_at_price > displayed_variant.price -%}
+            <s>{{ displayed_variant.compare_at_price | money_without_trailing_zeros }}</s>
+          {%- endif -%}
+          {{ displayed_variant.price | money_without_trailing_zeros }}
+        </div> {% endcomment %}
+      </div>
+    {%- elsif request.design_mode -%}
+      <div class="lpm-mega-product-placeholder">Select a product in this Mega menu card.</div>
+    {%- endif -%}
+  {%- else -%}
+  <div class="custom">
+    {%- if request.design_mode and render_card == false -%}
+      <div class="lpm-mega-product-placeholder">Choose an image or content for this Mega menu card.</div>
+    {%- endif -%}
+    {%- for i in (1..2) -%}
+      {%- liquid
+        assign title = 'title' | append: i
+        assign text = 'text' | append: i
+        assign button = 'button' | append: i
+        assign buttonLink = 'button_link' | append: i
+        assign ctaStyle = 'cta_style' | append: i
+        assign image = 'image' | append: i
+        assign imageText = 'image_text' | append: i
+        assign imageTextShadow = 'image_text_shadow' | append: i
+        assign imageTextPosition = 'image_text_position' | append: i
+        assign imageLink = 'image_link' | append: i
+        assign linklist = 'linklist' | append: i
+        assign linklistFilter = 'linklist_filter' | append: i
+        assign linklistFilterHandle = card[linklistFilter] | handle
+        assign featuredProduct = 'featured_product' | append: i
+        assign featuredProductInline = 'featured_product_inline' | append: i
+      -%}
+      {%- if card[title] != blank -%}
+        <div class="mm-title lpm-mega-card-title">{{ card[title] }}</div>
+      {%- endif -%}
+      {%- if card[image] != blank -%}
+        <div class="module">
+          {% render 'img_simple_overlay', imageLink: card[imageLink], image: card[image], text: card[imageText], textShadow: card[imageTextShadow], textPosition: card[imageTextPosition] %}
+        </div>
+      {%- endif -%}
+      {%- if card[text] != blank and card[text] != '<p></p>' -%}
+        <div class="text module lpm-mega-card-text">{{ card[text] }}</div>
+      {%- endif -%}
+      {%- if card[button] != blank -%}
+        {%- assign linkIcon = blank -%}
+        {%- if card[ctaStyle] contains 'link' and settings.links_arrow != 'none' -%}
+          {%- capture linkIcon -%}{%- render 'icons', icon: settings.links_arrow -%}{%- endcapture -%}
+        {%- endif -%}
+        <div class="button module">
+          <a class="{{ card[ctaStyle] }}" href="{{ card[buttonLink] }}">{{ card[button] }}{{ linkIcon }}</a>
+        </div>
+      {%- endif -%}
+      {%- if card[linklist] != blank -%}
+        <div class="links module">
+          {%- liquid
+            for card_link in linklists[card[linklist]].links
+              if card[linklistFilter] != blank
+                if card_link.handle == linklistFilterHandle
+                  render 'simple_link', link: card_link
+                  break
+                elsif card_link.links != blank
+                  for sublink in card_link.links
+                    if sublink.handle == linklistFilterHandle
+                      render 'simple_link', link: sublink
+                      break
+                    endif
+                  endfor
+                endif
+              else
+                render 'simple_link', link: card_link, printFirstLink: true
+              endif
+            endfor
+          -%}
+        </div>
+      {%- endif -%}
+      {%- if card[featuredProduct] != blank -%}
+        <div class="featured-product module inline-{{ card[featuredProductInline] }}">
+          {%- render 'product_card_atc', productCard: card[featuredProduct], quickView: false -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  {%- endif -%}
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Mega menu card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "display_mode",
+      "label": "Card content",
+      "options": [
+        {
+          "value": "custom",
+          "label": "Custom image/content"
+        },
+        {
+          "value": "product",
+          "label": "Selected product"
+        }
+      ],
+      "default": "custom"
+    },
+    {
+      "type": "product",
+      "id": "product_target",
+      "label": "Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product image override (optional)"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Alignment (Desktop)",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "images_border_radius",
+      "min": 0,
+      "max": 10,
+      "step": 0.2,
+      "unit": "em",
+      "label": "Images border radius",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Top content"
+    },
+    {
+      "type": "text",
+      "id": "title1",
+      "label": "Column title",
+      "default": "Custom title"
+    },
+    {
+      "type": "richtext",
+      "id": "text1",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button1",
+      "label": "Button"
+    },
+    {
+      "type": "url",
+      "id": "button_link1",
+      "label": "Button url"
+    },
+    {
+      "type": "select",
+      "id": "cta_style1",
+      "label": "Button style",
+      "options": [
+        {
+          "value": "link",
+          "label": "Link"
+        },
+        {
+          "value": "btn",
+          "label": "Button"
+        },
+        {
+          "value": "btn v2",
+          "label": "Button V2"
+        }
+      ],
+      "default": "btn"
+    },
+    {
+      "type": "image_picker",
+      "id": "image1",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "image_link1",
+      "label": "Image link"
+    },
+    {
+      "type": "richtext",
+      "id": "image_text1",
+      "label": "Image caption",
+      "default": "<p><em>Eyebrow</em></p><p><strong>Title here</strong></p><p>This is a text lorem ipsum.</p>",
+      "info": "Use italic for the eyebrow and bold for the title."
+    },
+    {
+      "type": "select",
+      "id": "image_text_position1",
+      "label": "Caption position",
+      "options": [
+        {
+          "value": "inside",
+          "label": "Inside"
+        },
+        {
+          "value": "outside",
+          "label": "Outside"
+        }
+      ],
+      "default": "inside"
+    },
+    {
+      "type": "checkbox",
+      "id": "image_text_shadow1",
+      "label": "Shadow behind caption",
+      "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "linklist1",
+      "label": "Menu"
+    },
+    {
+      "type": "text",
+      "id": "linklist_filter1",
+      "label": "Menu filter",
+      "info": "Filter the above menu by writing the title of a specific link (first level). Only the sub-links (second level) of this link will be displayed here, instead of the whole menu."
+    },
+    {
+      "type": "product",
+      "id": "featured_product1",
+      "label": "Choose Featured Product"
+    },
+    {
+      "type": "checkbox",
+      "id": "featured_product_inline1",
+      "label": "Featured product inline"
+    },
+    {
+      "type": "header",
+      "content": "Bottom content"
+    },
+    {
+      "type": "text",
+      "id": "title2",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "text2",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button2",
+      "label": "Button"
+    },
+    {
+      "type": "url",
+      "id": "button_link2",
+      "label": "Button url"
+    },
+    {
+      "type": "select",
+      "id": "cta_style2",
+      "label": "Button style",
+      "options": [
+        {
+          "value": "link",
+          "label": "Link"
+        },
+        {
+          "value": "btn",
+          "label": "Button"
+        },
+        {
+          "value": "btn v2",
+          "label": "Button V2"
+        }
+      ],
+      "default": "btn"
+    },
+    {
+      "type": "image_picker",
+      "id": "image2",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "image_link2",
+      "label": "Image link"
+    },
+    {
+      "type": "richtext",
+      "id": "image_text2",
+      "label": "Image caption",
+      "info": "Use italic for the eyebrow and bold for the title."
+    },
+    {
+      "type": "select",
+      "id": "image_text_position2",
+      "label": "Caption position",
+      "options": [
+        {
+          "value": "inside",
+          "label": "Inside"
+        },
+        {
+          "value": "outside",
+          "label": "Outside"
+        }
+      ],
+      "default": "inside"
+    },
+    {
+      "type": "checkbox",
+      "id": "image_text_shadow2",
+      "label": "Shadow behind caption",
+      "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "linklist2",
+      "label": "Menu"
+    },
+    {
+      "type": "text",
+      "id": "linklist_filter2",
+      "label": "Menu filter",
+      "info": "Filter the above menu by writing the title of a specific link (first level). Only the sub-links (second level) of this link will be displayed here, instead of the whole menu."
+    },
+    {
+      "type": "product",
+      "id": "featured_product2",
+      "label": "Choose Featured Product"
+    },
+    {
+      "type": "checkbox",
+      "id": "featured_product_inline2",
+      "label": "Featured product inline"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mega menu card"
+    }
+  ]
+}
+{% endschema %}

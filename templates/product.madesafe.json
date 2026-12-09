@@ -151,11 +151,11 @@
             "css_code": ".stayai-subscriptions {margin-top:-20px;}"
           }
         },
-        "button": {
+        "button_BPqPME": {
           "type": "button",
           "settings": {
             "buy_now": false,
-            "margin_bottom": 1.5
+            "margin_bottom": 3
           }
         },
         "afterpay_on_site_messaging_payments_messaging_wY3jFP": {
@@ -266,7 +266,7 @@
         "variants",
         "selling_plans_ebF9iE",
         "stay_ai_subscription_buy_box_extended_Xyxj4m",
-        "button",
+        "button_BPqPME",
         "afterpay_on_site_messaging_payments_messaging_wY3jFP",
         "richtext_hK8kmx",
         "benefits_Xqp3PC",

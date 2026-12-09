@@ -36,7 +36,7 @@
     if (self.isOpen()) {
       self.hide();
     } else {
-      self.show();
+      if (!self.dataset.staticPopup) self.show();
     }
   }
   self.show();

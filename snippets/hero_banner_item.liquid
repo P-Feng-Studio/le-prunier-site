@@ -119,7 +119,7 @@
                     {{ block.settings.button }}{{linkIcon}}
                   </a>
                   {%- if block.settings.additional_text_button_1 != blank -%}
-                    <div class="additional-text"><p class="{{ block.settings.additional_text_size_1 | prepend: 'p' }}">{{ block.settings.additional_text_button_1 }}</p></div>
+                    <div class="additional-text {{ block.settings.additional_text_size_1 | prepend: 'p' }}">{{ block.settings.additional_text_button_1 }}</div>
                   {%- endif -%}
                 {%- endif -%}
                 {%- if block.settings.button2 != blank -%}
@@ -130,7 +130,7 @@
                     {{ block.settings.button2 }}{{linkIcon2}}
                   </a>
                   {%- if block.settings.additional_text_button_2 != blank -%}
-                    <div class="additional-text"><p class="{{ block.settings.additional_text_size_2 | prepend: 'p' }}">{{ block.settings.additional_text_button_2 }}</p></div>
+                    <div class="additional-text {{ block.settings.additional_text_size_2 | prepend: 'p' }}">{{ block.settings.additional_text_button_2 }}</div>
                   {%- endif -%}
                 {%- endif -%}
               </div>

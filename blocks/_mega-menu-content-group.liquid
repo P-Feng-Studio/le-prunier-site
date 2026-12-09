@@ -1,0 +1,45 @@
+<aside class="lpm-mega-card-group lpm-mega-card-group--{{ block.settings.position }}" style="--lpm-card-group-width: {{ block.settings.width }}%;" {{ block.shopify_attributes }}>
+  <div class="lpm-mega-card-track">
+    {% content_for 'blocks' %}
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "Mega menu card group",
+  "tag": null,
+  "settings": [
+    {
+      "type": "range",
+      "id": "width",
+      "min": 10,
+      "max": 70,
+      "step": 5,
+      "unit": "%",
+      "label": "Group width",
+      "default": 25
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Group position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "right"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_mega-menu-card"
+    }
+  ]
+}
+{% endschema %}

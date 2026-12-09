@@ -1082,7 +1082,7 @@ $s = new function() {
     var mobileMenuLoaded = false;
     function loadMobileMenu() {
       if ($s.media.isMediumDown) {
-        if (!mobileMenuLoaded && !document.getElementById('shopify-section-mobile_menu')) {
+        if (!mobileMenuLoaded && !document.getElementById('shopify-section-mobile_menu') && !document.getElementById('mobile-menu')) {
           mobileMenuLoaded = true;
           window.removeEventListener('mediaChange', loadMobileMenu);
           $s.getJson({url: location.pathname + location.search  + (location.search ? '&':'?') + 'sections=mobile_menu', success: function(data){
@@ -1109,6 +1109,7 @@ $s = new function() {
         })
       });
 
+      if (document.getElementById('side-cart')) return;
       $s.getJson({url: location.pathname + location.search + (location.search ? '&':'?') + 'sections=side_cart', success: function(data){
         if(data["side_cart"]) {
           var section = document.getElementById('shopify-section-side_cart');
@@ -1153,6 +1154,8 @@ $s = new function() {
       {%- endif -%}
     {%- endfor -%}
     {% if hasMegaMenu %}
+    // Only initialize legacy mega-menu AJAX when the legacy header is rendered.
+    if (document.querySelector('[data-load-legacy-mega-menus]')) {
     var megaMenuLoaded = false;
     function loadMegaMenu() {
       if (!megaMenuLoaded && $s.media.isLarge) {
@@ -1176,6 +1179,7 @@ $s = new function() {
     }
     window.addEventListener('mediaChange', loadMegaMenu);
     loadMegaMenu();
+    }
     {% endif %}
 
     {% if settings.newsletter_popup_enabled %}

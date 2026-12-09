@@ -149,3 +149,21 @@
     </div>
   </div>
 </div>
+
+{% if template.suffix == 'sale' %}
+  {% style %}
+  @media (max-width: {{settings.breakpoint_tablet}}){
+    .page-hero .wrap { padding-top: 0 !important; padding-bottom: 0 !important; }
+    .page-hero.background-image-desktop .media-column {position: relative; top: 0; left: 0; width: 100%; height: 250px; padding: 0 !important;}
+    .page-hero.background-image-desktop .large--container-right, .page-hero.background-image-desktop .large--container-left {padding: 0 !important;}
+    .page-hero.background-image-mobile .captions-wrap {
+      padding: var(--container-padding)!important;
+    }
+    .page-hero.background-image-mobile .captions-wrap .title,
+    .page-hero.background-image-mobile .captions-wrap .text {
+      text-align: center!important;
+      color: #000;
+    }
+  }
+  {% endstyle %}
+{% endif %}

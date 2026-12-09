@@ -34,3 +34,171 @@
     }
   });
 </script>
+
+<!-- Waitlist form for Plumscreen OOS -->
+{% if request.page_type == 'product' %}
+  {% if product.title contains 'Plumscreen' %}
+    <div id="ps-bis-popup" class="ps-bis-popup" hidden>
+      <div
+        class="ps-bis-popup__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Back in stock notification"
+        tabindex="-1"
+      >
+        <button
+          type="button"
+          class="ps-bis-popup__close"
+          aria-label="Close popup"
+        >
+          &times;
+        </button>
+
+        <div class="klaviyo-form-Rw992s"></div>
+      </div>
+    </div>
+
+    <style>
+      .ps-bis-popup[hidden], .klaviyo-bis-trigger{
+        display: none !important;
+      }
+
+      .ps-bis-popup {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.6);
+      }
+
+      .ps-bis-popup__dialog {
+        position: relative;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 520px;
+        max-height: calc(100dvh - 40px);
+        overflow-y: auto;
+        padding: 40px 20px 24px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .ps-bis-popup__close {
+        position: absolute;
+        top: 8px;
+        right: 12px;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #111;
+        font-size: 28px;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      .ps-bis-popup__close:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+    </style>
+
+    <script>
+      (() => {
+        const popup = document.getElementById("ps-bis-popup");
+        const dialog = popup.querySelector(".ps-bis-popup__dialog");
+        const closeButton = popup.querySelector(".ps-bis-popup__close");
+
+        let previousFocus = null;
+        let previousOverflow = "";
+
+        function openPopup(trigger) {
+          if (!popup.hidden) return;
+
+          previousFocus = trigger;
+          previousOverflow = document.body.style.overflow;
+
+          popup.hidden = false;
+          document.body.style.overflow = "hidden";
+          closeButton.focus();
+        }
+
+        function closePopup() {
+          if (popup.hidden) return;
+
+          popup.hidden = true;
+          document.body.style.overflow = previousOverflow;
+
+          if (previousFocus && previousFocus.isConnected) {
+            previousFocus.focus();
+          }
+        }
+
+        // Delegation also handles triggers added dynamically.
+        document.addEventListener("click", (event) => {
+          const trigger = event.target.closest(".ps-bis-trigger");
+
+          if (!trigger) return;
+
+          event.preventDefault();
+          openPopup(trigger);
+        });
+
+        closeButton.addEventListener("click", closePopup);
+
+        popup.addEventListener("click", (event) => {
+          if (event.target === popup) closePopup();
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (popup.hidden) return;
+
+          if (event.key === "Escape") {
+            event.preventDefault();
+            closePopup();
+            return;
+          }
+
+          // Keep keyboard focus inside the popup.
+          if (event.key === "Tab") {
+            const focusable = [...dialog.querySelectorAll(
+              'a[href], button, input, select, textarea, iframe, ' +
+              '[tabindex]:not([tabindex="-1"])'
+            )].filter((element) =>
+              !element.disabled &&
+              element.tabIndex >= 0 &&
+              element.getClientRects().length > 0
+            );
+
+            if (!focusable.length) {
+              event.preventDefault();
+              dialog.focus();
+              return;
+            }
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            const active = document.activeElement;
+
+            if (event.shiftKey && (active === first || !focusable.includes(active))) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && (active === last || !focusable.includes(active))) {
+              event.preventDefault();
+              first.focus();
+            }
+          }
+        });
+      })();
+    </script>
+  {% endif %}
+{% endif %}

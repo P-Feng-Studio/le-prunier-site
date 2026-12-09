@@ -131,6 +131,15 @@
 ******************** FONTS ********************
 */
 
+@font-face {
+  font-family: 'Louize Display';
+  src: url('{{ "Louize Display - Italic-205TF.otf" | asset_url }}') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+
 {% comment %}
 /******* Use all this commented code if you want to use the "type": "font_picker" input from Shopify. 
 In that case, use these two fields instead of the font_family, font_weight and font_style fields for both Body and Heading:
@@ -164,6 +173,7 @@ In that case, use these two fields instead of the font_family, font_weight and f
 {%- else -%}
   {{ heading_font | font_modify: 'weight', 'normal' | font_face: font_display: 'swap' }}
 {%- endif -%}
+
 
 :root {
   --body-font-family: {{body_font.family}}, {{body_font.fallback_families}};
@@ -272,7 +282,7 @@ ul:last-child, ol:last-child {margin-bottom: 0;}
 h1, h2, h3, h4, h5, h6, .h1-xxl, .h1-xl, .h1, .h2, .h3, .h4, .h5, .h6 {margin: 0 0 0.5em;}
 h1:last-child, h2:last-child, h3:last-child, h4:last-child, h5:last-child, h6:last-child, 
 .h1:last-child, .h1-xl:last-child, .h1-xxl:last-child, .h2:last-child, .h3:last-child, .h4:last-child, .h5:last-child, .h6:last-child {margin: 0;}
-h1 em, h2 em, h3 em, h4 em, h5 em, h6 em, .h1 em, .h1-xl em, .h1-xxl em, .h2 em, .h3 em, .h4 em, .h5 em, .h6 em {color: var(--scheme-highlights);}
+/* h1 em, h2 em, h3 em, h4 em, h5 em, h6 em, .h1 em, .h1-xl em, .h1-xxl em, .h2 em, .h3 em, .h4 em, .h5 em, .h6 em {color: var(--scheme-highlights);} */
 
 .h1-xxl {font-size: calc(var(--font-heading-scale) * 7.2rem);}
 .h1-xl {font-size: calc(var(--font-heading-scale) * 5.6rem);}

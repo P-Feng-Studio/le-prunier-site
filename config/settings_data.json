@@ -50,6 +50,7 @@
     "free_shipping_threshold": 150,
     "free_shipping_default": "<p>You're <strong>[value]</strong> away from Free Shipping!</p>",
     "free_shipping_success": "<p>You’ve qualified for Free Shipping!</p>",
+    "cart_custom_title1": "",
     "cart_popuplink_title1": "Shipping Calculator",
     "cart_popuplink_link1": "/?section_id=shipping_calculator",
     "cart_popuplink_icon1": "<svg aria-hidden=\"true\" role=\"presentation\" class=\"icon icon-shipping\" viewbox=\"0 0 32 32\"><path d=\"M11.3,24.8a3.7,3.7,0,0,1-3.7,3.7,3.6,3.6,0,0,1-3.7-3.7,3.7,3.7,0,0,1,3.7-3.7A3.8,3.8,0,0,1,11.3,24.8Zm13.4-3.7A3.8,3.8,0,0,0,21,24.8a3.7,3.7,0,0,0,3.7,3.7,3.6,3.6,0,0,0,3.7-3.7A3.7,3.7,0,0,0,24.7,21.1ZM11.3,24.4H21V3.5H0V24.4H3.9m24.5,0H32V17.3l-4.9-7H21M10,7.4,5.8,11.5m8.6-3.3L6.7,15.9m8.5-3.3-4.1,4.1\"></path></svg>",
@@ -58,7 +59,7 @@
     "product_color_swatches": "Color",
     "product_label_swatches": "Size, Title",
     "badge_percentoff_text": "",
-    "badge_custom_tags": "Best Seller, New Arrival, New, Award-Winner, Instagram Viral,",
+    "badge_custom_tags": "Best Seller, New Arrival, New, Award-Winner, Instagram Viral, 25% Off",
     "color_badges_css": ".sold-out {-webkit-filter: grayscale(1); filter: grayscale(1); opacity: .7;}",
     "product_card_quick_view": false,
     "product_card_quick_add": false,
@@ -81,6 +82,7 @@
     "social_tiktok": "https://www.tiktok.com/@leprunier",
     "social_youtube": "https://www.youtube.com/@leprunier?app=desktop",
     "subscriptions_enabled": true,
+    "subscriptions_default_option": "onetime",
     "recharge": false,
     "subscription_portal": "/apps/retextion/",
     "promo_enable_addon": true,
@@ -92,7 +94,8 @@
     "promo_condition_min_amount_1": 100,
     "promo_condition_required_products_1": [],
     "promo_condition_required_variant_ids_1": "",
-    "promo_action_variants_id_1": "8769970929829_44036038918309:1",
+    "promo_action_variants_id_1": "",
+    "promo_action_max_uses_1": 0,
     "promo_action_samples_collection_1": "",
     "promo_action_max_samples_1": 2,
     "promo_name_2": "",
@@ -433,11 +436,11 @@
       "announcement_bar": {
         "type": "announcement_bar",
         "blocks": {
-          "announcement_znUcAj": {
+          "announcement_HiV8Gi": {
             "type": "announcement",
             "settings": {
-              "text": "<p>SPEND $100+ TO RECEIVE A FREE PLUMTOX 15ML. SPEND $150+ TO RECEIVE A PLUMBODY 15ML + PLUMTOX 15ML.</p>",
-              "link": "shopify://collections/bestsellers"
+              "text": "<p>BUY ONE, GET ONE 50% OFF</p>",
+              "link": ""
             }
           },
           "announcement_GmePee": {
@@ -446,56 +449,11 @@
               "text": "<p>FREE SHIPPING ON ORDERS $150+</p>",
               "link": ""
             }
-          },
-          "announcement_MzkRDb": {
-            "type": "announcement",
-            "disabled": true,
-            "settings": {
-              "text": "<p>THE LAST-MINUTE GIFT | GIVE $100, GET $25 MORE</p>",
-              "link": "shopify://products/gift-card"
-            }
-          },
-          "announcement_bhbEiA": {
-            "type": "announcement",
-            "disabled": true,
-            "settings": {
-              "text": "<p>25% OFF SINGLE ITEMS + BUY ONE GIFT SET, GET SECOND HALF OFF</p>",
-              "link": "shopify://collections/mothers-day"
-            }
-          },
-          "announcement_Ngze43": {
-            "type": "announcement",
-            "disabled": true,
-            "settings": {
-              "text": "<p>FREE MINI PLUMSCREEN WITH EVERY ORDER | NO CODE NEEDED</p>",
-              "link": ""
-            }
-          },
-          "announcement_wNmyX8": {
-            "type": "announcement",
-            "disabled": true,
-            "settings": {
-              "text": "<p>FREE SHIPPING ON ALL ORDERS ENDS 7.31</p>",
-              "link": "shopify://collections/all"
-            }
-          },
-          "announcement_LiDE6J": {
-            "type": "announcement",
-            "disabled": true,
-            "settings": {
-              "text": "<p>FREE KOALA ECO DISH SOAP WITH YOUR PURCHASE OF $100+</p>",
-              "link": ""
-            }
           }
         },
         "block_order": [
-          "announcement_znUcAj",
-          "announcement_GmePee",
-          "announcement_MzkRDb",
-          "announcement_bhbEiA",
-          "announcement_Ngze43",
-          "announcement_wNmyX8",
-          "announcement_LiDE6J"
+          "announcement_HiV8Gi",
+          "announcement_GmePee"
         ],
         "settings": {
           "color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
@@ -839,7 +797,7 @@
               "image_text_shadow2": true,
               "linklist2": "",
               "linklist_filter2": "",
-              "featured_product2": "plum-beauty-oil-reserve",
+              "featured_product2": "the-plum-beauty-oil-duo",
               "featured_product_inline2": false
             }
           },
@@ -1495,6 +1453,51 @@
           "buttons_background_hover": "#ffffff",
           "buttons_border_hover": "#ffffff",
           "buttons_label_hover": "#000000",
+          "buttons_background2": "rgba(0,0,0,0)",
+          "buttons_border2": "#000000",
+          "buttons_label2": "#000000",
+          "buttons_background_hover2": "rgba(0,0,0,0)",
+          "buttons_border_hover2": "#000000",
+          "buttons_label_hover2": "#000000",
+          "fields_background": "linear-gradient(90deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 1) 100%)",
+          "fields_border": "linear-gradient(90deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.25) 100%)",
+          "fields_label": "#000000",
+          "errors": "#d50000",
+          "success": "#009b1a",
+          "carousel_arrows_background": "linear-gradient(90deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7) 100%)",
+          "carousel_arrows_border": "linear-gradient(90deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2) 100%)",
+          "carousel_arrows_label": "#000000",
+          "carousel_dots_off": "linear-gradient(90deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3) 100%)",
+          "carousel_dots_on": "linear-gradient(90deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1) 100%)",
+          "badges_background": "#ffffff",
+          "badges_border": "#ffffff",
+          "badges_label": "#502b3a",
+          "tabs_background_on": "#d92e4f",
+          "tabs_border_on": "#d92e4f",
+          "tabs_label_on": "#ffffff",
+          "tabs_background_off": "#eeeeee",
+          "tabs_border_off": "#eeeeee",
+          "tabs_label_off": "#666666",
+          "tabs_border_on2": "#000000",
+          "tabs_label_on2": "#000000",
+          "tabs_border_off2": "#cccccc",
+          "tabs_label_off2": "#aaaaaa"
+        }
+      },
+      "scheme-11329dea-98b1-4c85-b73f-9023e326e7fa": {
+        "settings": {
+          "background": "#ffffff",
+          "background_gradient": "",
+          "global_borders": "linear-gradient(90deg, rgba(0, 0, 0, 0.13), rgba(0, 0, 0, 0.13) 100%)",
+          "highlights": "#502b3a",
+          "headings": "#ffffff",
+          "text": "#ffffff",
+          "buttons_background": "#502b3a",
+          "buttons_border": "#502b3a",
+          "buttons_label": "#ffffff",
+          "buttons_background_hover": "#000000",
+          "buttons_border_hover": "#000000",
+          "buttons_label_hover": "#ffffff",
           "buttons_background2": "rgba(0,0,0,0)",
           "buttons_border2": "#000000",
           "buttons_label2": "#000000",
