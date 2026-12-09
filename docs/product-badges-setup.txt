@@ -43,7 +43,8 @@ meaningful image alt text, or supply Badge label as the accessible fallback.
 Entries without an image and without a label are skipped.
 
 Background/width conditions are storefront behavior: the admin fields are not
-conditionally hidden. Left/right fields default to left when omitted/invalid.
+conditionally hidden. Position ignores capitalization and surrounding spaces;
+Left and Right are accepted. Empty or invalid positions default to left.
 
 Keep the registry at 50 entries or fewer. Shopify's ordinary Liquid values
 loop exposes at most 50 entries. More entries require a separate strategy;

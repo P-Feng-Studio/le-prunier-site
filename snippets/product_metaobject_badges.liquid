@@ -38,7 +38,7 @@
       if badge_image == blank and badge_label == blank
         continue
       endif
-      assign position = entry.position.value | default: 'left'
+      assign position = entry.position.value | default: 'left' | strip | downcase
     -%}
     {%- capture badge_html -%}
       {%- if badge_image != blank -%}
