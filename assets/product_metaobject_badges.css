@@ -77,3 +77,7 @@ product-thumbs .lpm-badge-stack--right {
     height: 20px !important;
     width: auto !important;
 }
+.product-thumbs .lpm-meta-badge__image {
+    height: 100% !important;
+    width: auto !important;
+}
