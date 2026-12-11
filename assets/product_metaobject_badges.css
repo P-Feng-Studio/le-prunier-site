@@ -8,7 +8,7 @@ product-thumbs .thumb-wrap {
 
 .lpm-badge-stack {
   position: absolute;
-  top: 0.5em;
+  top: 5%;
   z-index: 2;
   display: flex;
   flex-direction: column;
@@ -19,11 +19,11 @@ product-thumbs .thumb-wrap {
 }
 
 .lpm-badge-stack--left {
-  left: 0.5em;
+  left: 5%;
 }
 
 .lpm-badge-stack--right {
-  right: 0.5em;
+  right: 5%;
   align-items: flex-end;
 }
 
