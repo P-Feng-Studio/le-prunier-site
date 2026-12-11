@@ -58,15 +58,22 @@ product-thumbs .lpm-meta-badge__image {
 }
 
 product-thumbs .lpm-badge-stack {
-  top: 0.25em;
+  top: 5%;
   gap: 0.25em;
   font-size: 50%;
 }
 
 product-thumbs .lpm-badge-stack--left {
-  left: 0.25em;
+  left: 5%;
 }
 
 product-thumbs .lpm-badge-stack--right {
-  right: 0.25em;
+  right: 5%;
+}
+
+.thumb-wrap .lpm-meta-badge {
+    --badge-image-width: 20px !important;
+    max-height: 20px !important;
+    height: 20px !important;
+    width: auto !important;
 }
