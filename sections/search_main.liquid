@@ -1,3 +1,4 @@
+{%- assign badge_entries = shop.metaobjects.product_badge.values -%}
 {%- liquid
   assign firstBlock = section.blocks.first
   if firstBlock.type == 'breadcrumb' and firstBlock.settings.placement == 'outside'
@@ -132,7 +133,7 @@
                           {%- when 'product' -%}
                             {% assign product = item %}
                             <div class="grid-item product-item" style="order: {{orderIndex}}" data-page="{{paginate.current_page}}">
-                                {%- render 'product_card_atc', productCard: product -%}
+                                {%- render 'product_card_atc', badge_entries: badge_entries, productCard: product -%}
                             </div>
                           {%- when 'article' -%}
                             <div class="grid-item result-item article-item" style="order: {{orderIndex}}" data-page="{{paginate.current_page}}">

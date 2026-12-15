@@ -1,3 +1,4 @@
+{%- assign badge_entries = shop.metaobjects.product_badge.values -%}
 {%- liquid
   assign collectionSelectorItems = ''
   assign customizerAttributes = ''
@@ -40,7 +41,7 @@
 
     {%- for product in colobj.products limit:10 -%}
       <div class="keen-slider-slide" data-collection="{{colobj.handle}}" {% if colIndex > 1 %}style="display: none"{% endif %}>
-        {%- render 'product_card_atc', productCard: product, section: section -%}
+        {%- render 'product_card_atc', badge_entries: badge_entries, productCard: product, section: section -%}
       </div>
     {%- endfor -%}
   {%- endfor -%}

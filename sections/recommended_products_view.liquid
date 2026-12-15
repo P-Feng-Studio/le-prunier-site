@@ -1,8 +1,9 @@
+{%- assign badge_entries = shop.metaobjects.product_badge.values -%}
 <div class="recommended-view">
   {%- if recommendations.products_count > 0 -%}
     {%- for product in recommendations.products -%}
       <div class="keen-slider-slide" data-recommendation-type="{{ recommendations.intent | default: 'related' }}">
-        {%- render 'product_card_atc', productCard: product -%}
+        {%- render 'product_card_atc', badge_entries: badge_entries, productCard: product -%}
       </div>
     {%- endfor -%}
   {%- endif -%}
