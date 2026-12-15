@@ -1,3 +1,4 @@
+{%- assign badge_entries = shop.metaobjects.product_badge.values -%}
 {%- if settings.cart_featured_collection -%}
   <script src="{{ 'component_carousel.js' | asset_url }}" defer="defer"></script>
 
@@ -10,7 +11,7 @@
       {%- unless productsInCart contains product.id -%}
         {%- assign featuredProductsCount = featuredProductsCount | plus: 1 -%}
         <div class="keen-slider-slide">
-          {%- render 'product_card_atc', productCard: product, border: false -%}
+          {%- render 'product_card_atc', badge_entries: badge_entries, productCard: product, border: false -%}
         </div>
       {%- endunless -%}
     {%- endfor -%}

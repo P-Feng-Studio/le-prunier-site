@@ -1,3 +1,4 @@
+{%- assign badge_entries = shop.metaobjects.product_badge.values -%}
 {%- assign collection = collections[section.settings.collection_handle] | default: section.settings.collection -%}
 
 {% assign title = section.settings.title | default: collection.title %}
@@ -5,12 +6,12 @@
 {%- capture itemsHtml -%}
   {%- for product in section.settings.custom_products -%}
   <div class="keen-slider-slide">
-    {%- render 'product_card_atc', productCard: product -%}
+    {%- render 'product_card_atc', badge_entries: badge_entries, productCard: product -%}
   </div>
   {%- endfor -%}
   {%- for product in collection.products limit: section.settings.product_limit -%}
   <div class="keen-slider-slide">
-    {%- render 'product_card_atc', productCard: product -%}
+    {%- render 'product_card_atc', badge_entries: badge_entries, productCard: product -%}
   </div>
   {%- endfor -%}
 {%- endcapture -%}

@@ -1,8 +1,9 @@
+{%- assign badge_entries = shop.metaobjects.product_badge.values -%}
 {%- if section.settings.custom_products != blank -%}
   {%- capture itemsHtml -%}
     {%- for product in section.settings.custom_products -%}
     <div class="keen-slider-slide">
-      {%- render 'product_card_atc', productCard: product -%}
+      {%- render 'product_card_atc', badge_entries: badge_entries, productCard: product -%}
     </div>
     {%- endfor -%}
   {%- endcapture -%}
