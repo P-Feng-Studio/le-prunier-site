@@ -17,7 +17,7 @@
         "announcement_GmePee": {
           "type": "announcement",
           "settings": {
-            "text": "<p>FREE SHIPPING ON ORDERS $150+</p>",
+            "text": "<p>LIMITED TIME: FREE 2-DAY DOMESTIC SHIPPING ON ORDERS $150+</p>",
             "link": ""
           }
         }
@@ -26,7 +26,7 @@
         "announcement_GmePee"
       ],
       "settings": {
-        "color_scheme": "scheme-85ddc66f-8e6d-4c79-961d-9e0e76aa7fce",
+        "color_scheme": "scheme-3",
         "border": false,
         "text_alignment": "text-center",
         "text_size": 5,

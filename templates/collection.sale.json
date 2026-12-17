@@ -37,14 +37,14 @@
         "title": {
           "type": "title",
           "settings": {
-            "title": "[Collection Title]",
+            "title": "FREE 2-DAY SHIPPING",
             "title_size": 0
           }
         },
         "richtext_rbjVUh": {
           "type": "richtext",
           "settings": {
-            "text": "<p>[Collection Description]</p>",
+            "text": "<p>For one weekend only, enjoy 2-day domestic shipping on eligible orders of $150+.</p>",
             "text_style": "normal",
             "text_size": 4
           }
@@ -91,8 +91,8 @@
       "custom_css": [],
       "settings": {
         "show_image": true,
-        "image": "shopify://shop_images/Collections-BlackFriday-Mobile_a7be3299-dec8-4478-8fde-e26d0aea36ee.jpg",
-        "image_mobile": "shopify://shop_images/Collections-BlackFriday-Mobile.jpg",
+        "image": "shopify://shop_images/20261218-Free2DayShipping-PLP-Desktop.jpg",
+        "image_mobile": "shopify://shop_images/20261218-Free2DayShipping-PLP-Mobile.jpg",
         "section_color_scheme": "scheme-1",
         "content_color_scheme": "scheme-1",
         "image_position": "row-reverse",
@@ -111,7 +111,7 @@
         "text_border_radius": 0,
         "background_image_desktop": true,
         "background_image_mobile": true,
-        "text_color": "#FFFFFF",
+        "text_color": "#ffffff",
         "tint_type": "shadow",
         "tint_color": "#0f0e0e",
         "tint_opacity": 0,
