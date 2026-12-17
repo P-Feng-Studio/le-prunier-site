@@ -111,7 +111,7 @@
         "text_border_radius": 0,
         "background_image_desktop": true,
         "background_image_mobile": true,
-        "text_color": "#ffffff",
+        "text_color": "#000000",
         "tint_type": "shadow",
         "tint_color": "#0f0e0e",
         "tint_opacity": 0,
